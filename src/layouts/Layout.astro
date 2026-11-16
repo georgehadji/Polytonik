@@ -1,0 +1,38 @@
+---
+import '../styles/site.css';
+import { strings, otherLangPath, type Lang } from '../i18n/util';
+
+interface Props { lang: Lang; title?: string; description?: string; image?: string }
+const { lang, title, description, image = '/images/specimen-asolani.webp' } = Astro.props;
+const s = strings[lang];
+const pageTitle = title ?? s.meta.title;
+const desc = description ?? s.meta.description;
+const canonical = new URL(Astro.url.pathname, Astro.site);
+const alt = new URL(otherLangPath(lang, Astro.url.pathname), Astro.site);
+---
+<!doctype html>
+<html lang={lang} id="top">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{pageTitle}</title>
+    <meta name="description" content={desc} />
+    <link rel="canonical" href={canonical} />
+    <link rel="alternate" hreflang={lang} href={canonical} />
+    <link rel="alternate" hreflang={lang === 'en' ? 'el' : 'en'} href={alt} />
+    <meta property="og:title" content={pageTitle} />
+    <meta property="og:description" content={desc} />
+    <meta property="og:image" content={new URL(image, Astro.site)} />
+    <meta property="og:type" content="website" />
+    <meta name="theme-color" content="#232323" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="preload" href="/fonts/PNSyngramma-Bold.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/PNSyngramma-Regular.woff2" as="font" type="font/woff2" crossorigin />
+    <script is:inline>document.documentElement.classList.add('js');</script>
+  </head>
+  <body>
+    <a class="skip" href="#main">{lang === 'el' ? 'Μετάβαση στο περιεχόμενο' : 'Skip to content'}</a>
+    <slot />
+    <script is:inline src="/site.js" defer></script>
+  </body>
+</html>

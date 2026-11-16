@@ -1,0 +1,152 @@
+---
+import { getCollection } from 'astro:content';
+import Layout from '../layouts/Layout.astro';
+import Nav from './Nav.astro';
+import Footer from './Footer.astro';
+import { strings, href, marks, areas, type Lang } from '../i18n/util';
+import { site } from '../data/site';
+import passages from '../data/passages.json';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const s = strings[lang];
+const projects = (await getCollection('projects')).sort((a, b) => a.data.order - b.data.order);
+const byArea = areas.flatMap((a) => projects.filter((p) => p.data.area === a));
+const first = projects[0].data;
+const mail = `mailto:${site.email}?subject=${encodeURIComponent(s.contact.subject)}`;
+const [user, domain] = site.email.split('@');
+const [h2a, h2b] = s.work.h2.split(', ');
+
+// The name; a transparent copy over it carries the four area marks on four vowels.
+const word = (text: string, accents: Record<number, (typeof areas)[number]>) =>
+  [...text].map((ch, i) => ({ ch, mark: accents[i] ? marks[accents[i]].char : '' }));
+const poly = word('POLY', { 1: 'web', 3: 'ai' });
+const tonik = word('TONIK', { 1: 'greek', 3: 'science' });
+
+// Split a Polytone result into word spans that carry both spellings.
+const tokens = (p: (typeof passages)[number]) => {
+  const out: { t: string; mono?: string; flag?: boolean }[] = [];
+  let rest = p.polytonic;
+  for (const w of p.words) {
+    const at = rest.indexOf(w.out);
+    if (at > 0) out.push({ t: rest.slice(0, at) });
+    out.push({ t: w.out, mono: w.word, flag: w.status !== 'ok' });
+    rest = rest.slice(at + w.out.length);
+  }
+  if (rest) out.push({ t: rest });
+  return out;
+};
+---
+<Layout lang={lang}>
+  <header class="hero dark">
+    <Nav lang={lang} />
+    <div class="hero-body">
+      <h1 class="monument">
+        <span class="line"><span data-line style="--i:0">POLY<span class="ghost" aria-hidden="true">{poly.map((l, i) => <span class="ch">{l.ch}{l.mark && <span class="acc" style={`--d:${i}`}>{l.mark}</span>}</span>)}</span></span></span>
+        <span class="line l2"><span data-line style="--i:1">TONIK<span class="ghost" aria-hidden="true">{tonik.map((l, i) => <span class="ch">{l.ch}{l.mark && <span class="acc" style={`--d:${i + 4}`}>{l.mark}</span>}</span>)}</span></span></span>
+        <span class="sr-only">{s.hero.h1.replace('POLYTONIK', '')}</span>
+      </h1>
+      <div class="hero-foot">
+        <div class="say" data-hero-after>
+          <p>{s.hero.line}</p>
+          <div class="act">
+            <a class="btn" href={mail}>{s.hero.cta}</a>
+            <a class="link" href="#work">{s.nav.work}</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="demo" id="polytone" aria-labelledby="demo-h">
+      <div class="plate-wrap">
+        <figure class="plate" data-reveal>
+          <div>
+            {passages.map((p, n) => (
+              <div class="passage" data-passage={p.id} hidden={n !== 0}>
+                <p class="greek" lang="el">{tokens(p).map((k, i) => k.mono
+                  ? <span class={k.flag ? 'w flag' : 'w'} data-mono={k.mono} data-poly={k.t} style={`--k:${i}`}>{k.t}</span>
+                  : k.t)}</p>
+                <figcaption class="src">{p.author[lang]}</figcaption>
+              </div>
+            ))}
+          </div>
+          <p class="key"><i aria-hidden="true"></i>{s.demo.flagged}</p>
+        </figure>
+      </div>
+      <div class="demo-side">
+        <div class="tabs" role="tablist" aria-label={s.demo.h2} data-reveal>
+          {passages.map((p, n) => <button type="button" role="tab" aria-selected={n === 0 ? 'true' : 'false'} data-tab={p.id}>{p.author[lang].split(',')[0]}</button>)}
+        </div>
+        <div data-reveal style="--r:1">
+          <h2 id="demo-h">{s.demo.h2}</h2>
+          <p class="intro">{s.demo.intro}</p>
+          <p class="more"><a class="link" href={href(lang, '/work/polytone/')}>{s.demo.open}</a></p>
+        </div>
+        <div class="toggles" data-reveal style="--r:2">
+          <button type="button" data-show="mono" aria-pressed="false">{s.demo.mono}</button>
+          <button type="button" data-show="poly" aria-pressed="true">{s.demo.poly}</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="work tone" id="work" aria-labelledby="work-h">
+      <h2 id="work-h" data-reveal><span class="ind">{h2a},</span><br />{h2b}</h2>
+      <div class="work-body grid">
+        <figure class="work-figure" data-reveal>
+          <img id="work-img" src={first.image.src} alt={first.image.alt[lang]} width="800" height="1000" loading="lazy" decoding="async" />
+          <figcaption id="work-cap">{first.title[lang]}</figcaption>
+        </figure>
+        <div class="work-index">
+          <div class="filters" role="group" aria-label={s.work.filter} data-reveal>
+            <button type="button" data-area="all" aria-pressed="true">{s.work.all}</button>
+            {areas.map((a) => <button type="button" data-area={a} aria-pressed="false"><span class="m" aria-hidden="true">{marks[a].char}</span>{s.work.areas[a]}</button>)}
+          </div>
+          <ul class="rows">
+            {byArea.map((p, i) => (
+              <li class={i > 0 && byArea[i - 1].data.area !== p.data.area ? 'grp' : undefined} data-area={p.data.area}>
+                <a href={href(lang, `/work/${p.id}/`)} data-img={p.data.image.src} data-alt={p.data.image.alt[lang]} data-title={p.data.title[lang]}>
+                  <span class="m" aria-hidden="true">{marks[p.data.area].char}</span>
+                  <span class="t">{p.data.title[lang]}</span>
+                  <span class="y">{p.data.status[lang]}</span>
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="principle grid" aria-labelledby="pr-h">
+      <dl class="facts" data-reveal>
+        <div><dt>{s.principle.facts.since}</dt><dd>{s.principle.facts.sinceValue}</dd></div>
+        <div><dt>{s.principle.facts.langs}</dt><dd>{s.principle.facts.langsValue}</dd></div>
+        <div><dt>{s.principle.facts.reach}</dt><dd>{s.principle.facts.reachValue}</dd></div>
+      </dl>
+      <div class="text" data-reveal style="--r:1">
+        <img class="cap drift" src="/images/ocr-scan.webp" alt={lang === 'el' ? 'Λεπτομέρεια σαρωμένης σελίδας πολυτονικού κειμένου' : 'Detail of a scanned polytonic page'} width="400" height="400" loading="lazy" decoding="async" />
+        <h2 id="pr-h">{s.principle.lead}</h2> <p class="p1">{s.principle.body}</p>
+        <p class="p2">{s.principle.body2}</p>
+      </div>
+    </section>
+
+    <section class="gallery tone" aria-labelledby="gal-h">
+      <h2 id="gal-h" data-reveal>{s.gallery.h2}</h2>
+      <ul class="strip">
+        {projects.map((p) => (
+          <li data-reveal><a href={href(lang, `/work/${p.id}/`)}><div class="f"><img src={p.data.image.src} alt={p.data.image.alt[lang]} width="300" height="400" loading="lazy" decoding="async" /></div><span>{p.data.title[lang]}</span></a></li>
+        ))}
+      </ul>
+    </section>
+
+    <section class="contact dark" id="contact" aria-labelledby="ct-h">
+      <div data-reveal>
+        <h2 id="ct-h">{s.contact.h2}</h2>
+        <p class="lead">{s.contact.lead}</p>
+      </div>
+      <a class="email" href={mail} data-reveal>{user}<span class="at">@{domain}</span></a>
+    </section>
+  </main>
+  <Footer lang={lang} />
+</Layout>

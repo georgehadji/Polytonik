@@ -1,0 +1,46 @@
+---
+import { getCollection } from 'astro:content';
+import { strings, href, marks, areas, otherLangPath, type Lang } from '../i18n/util';
+import { site } from '../data/site';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const s = strings[lang];
+const other = lang === 'en' ? 'el' : 'en';
+const flagships = (await getCollection('projects')).filter((p) => p.data.flagship).sort((a, b) => a.data.order - b.data.order);
+---
+<footer class="footer mint">
+  <p class="wordmark" aria-hidden="true">POLYTONIK</p>
+  <div class="row grid">
+    <ul class="places">
+      <li><a href={`mailto:${site.email}`}>{site.email}</a></li>
+      <li><a href={site.github}>GitHub</a></li>
+      <li><a href={site.linkedin}>LinkedIn</a></li>
+    </ul>
+    <div class="cols">
+      <div>
+        <h3>{s.footer.areas}</h3>
+        <ul>
+          {areas.map((a) => <li><a href={href(lang, `/?area=${a}#work`)}>{marks[a].char} {s.work.areas[a]}</a></li>)}
+        </ul>
+      </div>
+      <div>
+        <h3>{s.footer.site}</h3>
+        <ul>
+          {flagships.map((p) => <li><a href={href(lang, `/work/${p.id}/`)}>{p.data.title[lang]}</a></li>)}
+          <li><a href={otherLangPath(lang, Astro.url.pathname)} hreflang={other} lang={other}>{s.nav.lang}</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>{s.footer.also}</h3>
+        <ul>
+          {site.forks.map((f) => <li>{f.name}, {f.note[lang]}</li>)}
+        </ul>
+      </div>
+    </div>
+  </div>
+  <div class="legal">
+    <p>© 2026 {s.footer.legal}</p>
+    <a href="#top">{s.footer.top}</a>
+  </div>
+</footer>

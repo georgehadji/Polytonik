@@ -1,0 +1,444 @@
+# POLYTONIK project catalogue. One entry per project, English and Greek side by side.
+# Facts come from each project's README / git history (see docs/project-catalog.md).
+# Read by src/content.config.ts (Astro) and tests/content.test.ts.
+
+- id: omniocr
+  title: { en: OmniOCR, el: OmniOCR }
+  area: greek
+  order: 1
+  flagship: true
+  years: "2026"
+  status: { en: "Working tool, heading to product", el: "Λειτουργικό εργαλείο, πορεία προς προϊόν" }
+  summary:
+    en: OCR for printed Greek in every form it was printed in, modern, polytonic, Ancient, Byzantine and Pontian.
+    el: OCR για τυπωμένα ελληνικά σε κάθε μορφή τους, νέα, πολυτονικά, αρχαία, βυζαντινά και ποντιακά.
+  problem:
+    en: General OCR engines read polytonic Greek badly and then “fix” what they read, so a scholarly or liturgical text comes back fluent and wrong. Editors need a transcription they can trust line by line, not a guess that reads well.
+    el: Οι γενικές μηχανές OCR διαβάζουν άσχημα το πολυτονικό και μετά «διορθώνουν» ό,τι διάβασαν, οπότε ένα επιστημονικό ή λειτουργικό κείμενο επιστρέφει ευανάγνωστο και λάθος. Οι επιμελητές χρειάζονται μεταγραφή που ελέγχεται γραμμή προς γραμμή, όχι εικασία που διαβάζεται ωραία.
+  built:
+    en: A diplomatic-transcription pipeline. Tesseract and Kraken produce text that traces back to regions of the page; post-correction only suggests and never rewrites; vision-model output is opt-in and checked against the OCR. It exports DOCX, Markdown, searchable PDF, TXT, ALTO-XML and PAGE-XML, and runs on a CPU.
+    el: Μια ροή διπλωματικής μεταγραφής. Τα Tesseract και Kraken δίνουν κείμενο που αντιστοιχεί σε περιοχές της σελίδας· η μετα-διόρθωση μόνο προτείνει και δεν ξαναγράφει· η έξοδος μοντέλων όρασης είναι προαιρετική και ελέγχεται απέναντι στο OCR. Εξάγει DOCX, Markdown, PDF με αναζήτηση, TXT, ALTO-XML και PAGE-XML, και τρέχει σε CPU.
+  stack: [Python 3.11, Tesseract, Kraken, OpenCV, mypy strict]
+  facts:
+    - { value: "401", label: { en: tests in 56 files, el: τεστ σε 56 αρχεία } }
+    - { value: "6", label: { en: export formats, el: μορφές εξαγωγής } }
+    - { value: "≥80%", label: { en: coverage gate in CI, el: όριο κάλυψης στο CI } }
+  repo: https://github.com/georgehadji/ocr
+  repoPublic: true
+  image: { src: /images/ocr-scan.webp, alt: { en: A scanned page of polytonic Greek from the OmniOCR test corpus, el: Σαρωμένη σελίδα πολυτονικού κειμένου από το σώμα δοκιμών του OmniOCR } }
+
+- id: polytone
+  title: { en: Polytone, el: Polytone }
+  area: greek
+  order: 2
+  flagship: true
+  years: "2026"
+  status: { en: Working tool, el: Λειτουργικό εργαλείο }
+  summary:
+    en: Turns modern monotonic Greek into polytonic, offline, word by word, and says where it is unsure.
+    el: Μετατρέπει το μονοτονικό σε πολυτονικό, χωρίς σύνδεση, λέξη προς λέξη, και λέει πού δεν είναι βέβαιο.
+  problem:
+    en: Publishers of classical, ecclesiastical and literary Greek still set polytonic text, and accenting it by hand is slow and error-prone. A dictionary alone cannot decide graves, enclitic stress, or whether μου is a clitic or a possessive.
+    el: Οι εκδότες κλασικών, εκκλησιαστικών και λογοτεχνικών κειμένων στοιχειοθετούν ακόμη σε πολυτονικό, και ο τονισμός με το χέρι είναι αργός και επιρρεπής σε λάθη. Ένα λεξικό μόνο του δεν αποφασίζει βαρείες, εγκλιτικά ή αν το «μου» είναι κλιτικό ή κτητικό.
+  built:
+    en: A lexicon of 739,955 word forms built from the el-polyton dictionary, plus a rule engine for what the dictionary cannot settle. Each word comes back flagged as a hit, a guess or ambiguous. The same engine runs as a command-line tool and as a browser page, and converts .docx files in place without touching their formatting.
+    el: Λεξικό 739.955 τύπων από το λεξικό el-polyton, και μηχανή κανόνων για όσα το λεξικό δεν λύνει. Κάθε λέξη επιστρέφει με ένδειξη, βέβαιη, εικασία ή αμφίσημη. Η ίδια μηχανή τρέχει σε γραμμή εντολών και σε σελίδα browser, και μετατρέπει αρχεία .docx επί τόπου χωρίς να αγγίζει τη μορφοποίηση.
+  stack: [Node.js, JavaScript, HTML]
+  facts:
+    - { value: "739,955", label: { en: word forms in the lexicon, el: τύποι λέξεων στο λεξικό } }
+    - { value: "0", label: { en: network calls, el: κλήσεις δικτύου } }
+  repo: https://github.com/georgehadji/Polytone
+  repoPublic: false
+  image: { src: /images/polytone-ui.webp, alt: { en: The Polytone browser page with input and output panes, el: Η σελίδα του Polytone με πεδία εισόδου και εξόδου } }
+
+- id: pn-typefaces
+  title: { en: PN typefaces, el: Γραμματοσειρές PN }
+  area: greek
+  order: 3
+  flagship: true
+  years: "2026"
+  status: { en: Released under the SIL Open Font License, el: Διαθέσιμες με άδεια SIL Open Font License }
+  summary:
+    en: Open Greek type families revived, re-kerned and extended by the POLYTONIK foundry. This site is set in one of them.
+    el: Ανοιχτές ελληνικές οικογένειες γραμμάτων, αναθεωρημένες, με νέο kerning και νέα βάρη από το χυτήριο POLYTONIK. Αυτός ο ιστότοπος είναι στοιχειοθετημένος σε μία από αυτές.
+  problem:
+    en: Many fine Greek typefaces are free but unfinished for book work. Kerning between Greek pairs is missing, italics or bolds do not exist, and polytonic marks collide.
+    el: Πολλές καλές ελληνικές γραμματοσειρές είναι ελεύθερες αλλά ημιτελείς για βιβλίο. Λείπει το kerning ανάμεσα σε ελληνικά ζεύγη, δεν υπάρχουν πλάγια ή έντονα, και τα σημάδια του πολυτονικού συγκρούονται.
+  built:
+    en: Kerning research and diagnostics in Python, then revised families with the PN prefix. PN Syngramma adds Greek to Libre Caslon Text; PN Ephesia gives GFS Heraklit new kerning, an italic and a bold; PN Myrtia, PN Korais and PN Asolani follow the same method. Upstream copyrights are kept and reserved names respected.
+    el: Έρευνα και διαγνωστικά kerning σε Python, και έπειτα αναθεωρημένες οικογένειες με πρόθεμα PN. Το PN Syngramma προσθέτει ελληνικά στη Libre Caslon Text· το PN Ephesia δίνει στη GFS Heraklit νέο kerning, πλάγια και έντονα· τα PN Myrtia, PN Korais και PN Asolani ακολουθούν την ίδια μέθοδο. Τα αρχικά δικαιώματα διατηρούνται και τα δεσμευμένα ονόματα τηρούνται.
+  stack: [Python, fontTools, FreeType, OpenType]
+  facts:
+    - { value: "~12,500", label: { en: kern pairs audited in GFS Elpis, el: ζεύγη kerning ελέγχθηκαν στη GFS Elpis } }
+    - { value: "233", label: { en: polytonic glyphs in PN Syngramma, el: πολυτονικοί χαρακτήρες στο PN Syngramma } }
+  image: { src: /images/specimen-asolani.webp, alt: { en: PN Asolani Greek specimen in every weight, el: Δείγμα του PN Asolani σε όλα τα βάρη } }
+  more:
+    - { src: /images/kerning-elpis.webp, alt: { en: Kerning test lines for GFS Elpis in Latin and Greek, el: Γραμμές ελέγχου kerning για τη GFS Elpis σε λατινικά και ελληνικά } }
+
+- id: reasoner
+  title: { en: Reasoner, el: Reasoner }
+  area: ai
+  order: 4
+  flagship: true
+  years: "2026"
+  status: { en: "Polished, v2.1", el: "Ώριμο, έκδοση 2.1" }
+  summary:
+    en: A multi-agent reasoning engine that returns answers with every claim labelled verified, hypothesis or unresolved.
+    el: Μηχανή συλλογισμού πολλών πρακτόρων που απαντά με κάθε ισχυρισμό σημειωμένο ως επαληθευμένο, υπόθεση ή ανοιχτό.
+  problem:
+    en: A single model answers hard questions fluently and hides where it is guessing. Decisions built on those answers inherit the guesses.
+    el: Ένα μοντέλο απαντά σε δύσκολες ερωτήσεις με ευφράδεια και κρύβει πού μαντεύει. Όποια απόφαση στηρίζεται εκεί κληρονομεί τις εικασίες.
+  built:
+    en: An eight-phase pipeline, from classifying and decomposing the question through deep reading, generation, critique and a stress test to synthesis. It routes to one of 24 reasoning methods, has models from rival labs check each other, and streams the run to a Next.js interface where every claim keeps its label and its record.
+    el: Ροή οκτώ φάσεων, από την ταξινόμηση και την ανάλυση της ερώτησης, μέσα από ανάγνωση, παραγωγή, κριτική και δοκιμή αντοχής, ως τη σύνθεση. Επιλέγει μία από 24 μεθόδους συλλογισμού, βάζει μοντέλα ανταγωνιστικών εργαστηρίων να ελέγχουν το ένα το άλλο, και μεταδίδει την εκτέλεση σε περιβάλλον Next.js όπου κάθε ισχυρισμός κρατά την ετικέτα και το ιστορικό του.
+  stack: [Python 3.12, FastAPI, Next.js 16, Server-sent events]
+  facts:
+    - { value: "1,316", label: { en: commits since March 2026, el: commits από τον Μάρτιο 2026 } }
+    - { value: "24", label: { en: reasoning methods, el: μέθοδοι συλλογισμού } }
+    - { value: "8", label: { en: pipeline phases, el: φάσεις } }
+  repo: https://github.com/georgehadji/reasoner
+  repoPublic: true
+  image: { src: /images/reasoner-ui.webp, alt: { en: Reasoner’s interface showing one run with verified and hypothesis labels, el: Το περιβάλλον του Reasoner με μία εκτέλεση και ετικέτες επαληθευμένο και υπόθεση } }
+
+- id: chaoslab
+  title: { en: Chaoslab, el: Chaoslab }
+  area: science
+  order: 5
+  flagship: true
+  years: "2026"
+  status: { en: "Working library, v0.2", el: "Λειτουργική βιβλιοθήκη, έκδοση 0.2" }
+  summary:
+    en: A Julia library for Lyapunov exponents and chaos indicators that records whether each number can be trusted.
+    el: Βιβλιοθήκη Julia για εκθέτες Lyapunov και δείκτες χάους που καταγράφει αν κάθε αριθμός είναι αξιόπιστος.
+  problem:
+    en: Chaos indicators are sensitive to round-off, so two estimators can disagree and neither says why. Published results are hard to reproduce.
+    el: Οι δείκτες χάους είναι ευαίσθητοι στη στρογγυλοποίηση, οπότε δύο εκτιμητές διαφωνούν χωρίς κανείς να εξηγεί γιατί. Τα δημοσιευμένα αποτελέσματα αναπαράγονται δύσκολα.
+  built:
+    en: Several estimators run on the same orbits of symplectic maps in Float64, Double64 or BigFloat, on a CPU or a CUDA GPU. Every run stores the residuals that show whether it holds, and releases are archived with a DOI.
+    el: Πολλοί εκτιμητές τρέχουν στις ίδιες τροχιές συμπλεκτικών απεικονίσεων σε Float64, Double64 ή BigFloat, σε CPU ή GPU CUDA. Κάθε εκτέλεση αποθηκεύει τα υπόλοιπα που δείχνουν αν στέκει, και οι εκδόσεις αρχειοθετούνται με DOI.
+  stack: [Julia 1.13, CUDA, Documenter]
+  facts:
+    - { value: "339", label: { en: commits, el: commits } }
+    - { value: "3", label: { en: number precisions per run, el: ακρίβειες αριθμών ανά εκτέλεση } }
+  repo: https://github.com/georgehadji/Chaos
+  repoPublic: true
+  image: { src: /images/chaos-analysis.webp, alt: { en: Stored Lyapunov exponents plotted against a closed form, el: Αποθηκευμένοι εκθέτες Lyapunov απέναντι σε κλειστό τύπο } }
+  more:
+    - { src: /images/chaos-orbits.webp, alt: { en: Convergence diagnostics for coupled maps, el: Διαγνωστικά σύγκλισης για συζευγμένες απεικονίσεις } }
+
+- id: kohortes
+  title: { en: Kohortes, el: Κοόρτες }
+  area: science
+  order: 6
+  flagship: true
+  years: "2026"
+  status: { en: Pre-publication, el: Πριν τη δημοσίευση }
+  summary:
+    en: An open-data study of Greece’s population against Europe, where every number must trace to its source.
+    el: Ανοιχτή μελέτη δεδομένων για τον πληθυσμό της Ελλάδας σε σύγκριση με την Ευρώπη, όπου κάθε αριθμός οφείλει να έχει πηγή.
+  problem:
+    en: Public debate on Greek demographics runs on numbers nobody can check. Charts are copied without source, year or definition.
+    el: Η δημόσια συζήτηση για το δημογραφικό στηρίζεται σε αριθμούς που κανείς δεν ελέγχει. Τα γραφήματα αντιγράφονται χωρίς πηγή, έτος ή ορισμό.
+  built:
+    en: A reproducible Python pipeline, projections, and editorial charts in Observable Plot and Quarto with a shared design system. The build fails if any figure lacks a traceable source. Charts are tested visually in light, dark and print.
+    el: Αναπαραγώγιμη ροή σε Python, προβολές και γραφήματα έκδοσης σε Observable Plot και Quarto με κοινό σύστημα σχεδίασης. Το build αποτυγχάνει αν οποιοσδήποτε αριθμός δεν έχει ανιχνεύσιμη πηγή. Τα γραφήματα ελέγχονται οπτικά σε φωτεινό, σκοτεινό και εκτυπωτικό θέμα.
+  stack: [Python, Observable Plot, Quarto, Playwright]
+  facts:
+    - { value: "168", label: { en: commits, el: commits } }
+    - { value: "3", label: { en: tested themes per chart, el: θέματα ελέγχου ανά γράφημα } }
+  repo: https://github.com/georgehadji/Demographics
+  repoPublic: false
+  image: { src: /images/demo-pyramid.webp, alt: { en: Population pyramid of Greece by sex and age, el: Πληθυσμιακή πυραμίδα της Ελλάδας κατά φύλο και ηλικία } }
+  more:
+    - { src: /images/demo-lexis.webp, alt: { en: Lexis chart of births per woman by age and year, el: Διάγραμμα Lexis γεννήσεων ανά γυναίκα κατά ηλικία και έτος } }
+    - { src: /images/demo-choropleth.webp, alt: { en: Chart of regions shaded by value, el: Χαρτόγραμμα περιφερειών } }
+
+- id: publisher
+  title: { en: Publisher, el: Publisher }
+  area: greek
+  order: 7
+  years: "2026"
+  status: { en: Working, el: Λειτουργικό }
+  summary:
+    en: A build system that turns a DOCX manuscript into a press-ready book PDF, EPUB and ONIX metadata, without changing a word.
+    el: Σύστημα build που μετατρέπει ένα χειρόγραφο DOCX σε PDF βιβλίου έτοιμο για το τυπογραφείο, EPUB και μεταδεδομένα ONIX, χωρίς να αλλάξει λέξη.
+  problem:
+    en: Converters that make print files are unrepeatable, and a vendor rejection months later is impossible to trace. Worse, some quietly alter the author’s text.
+    el: Οι μετατροπείς που φτιάχνουν αρχεία εκτύπωσης δεν επαναλαμβάνονται, και μια απόρριψη από τον πάροχο μήνες μετά δεν εντοπίζεται. Χειρότερα, κάποιοι αλλάζουν σιωπηλά το κείμενο του συγγραφέα.
+  built:
+    en: A content-addressed pipeline whose graph is derived from what each stage declares. Pages are composed against trim profiles for KDP, IngramSpark, Lulu and Greek formats, then prepressed to PDF/X-1a. Two gates cannot be bypassed, text integrity and preflight, and neither has an override flag. A multi-tenant API and worker fleet run it in production shape.
+    el: Ροή με διευθυνσιοδότηση περιεχομένου, όπου ο γράφος προκύπτει από όσα δηλώνει κάθε στάδιο. Οι σελίδες στήνονται με προφίλ διαστάσεων για KDP, IngramSpark, Lulu και ελληνικά σχήματα, και περνούν σε PDF/X-1a. Δύο έλεγχοι δεν παρακάμπτονται, ακεραιότητα κειμένου και preflight, και κανένας δεν έχει διακόπτη. Ένα API πολλών πελατών με στόλο workers το τρέχει όπως σε παραγωγή.
+  stack: [TypeScript, Node 22, Python 3.12, Rust, Postgres, Docker]
+  facts:
+    - { value: "176", label: { en: commits, el: commits } }
+    - { value: "2", label: { en: gates with no override, el: έλεγχοι χωρίς παράκαμψη } }
+  repo: https://github.com/georgehadji/publisher
+  repoPublic: false
+  image: { src: /images/publisher-fragment.webp, alt: { en: A Publisher build with its stages and both gates passed, el: Ένα build του Publisher με τα στάδια και τους δύο ελέγχους επιτυχείς } }
+
+- id: editta
+  title: { en: Editta, el: Editta }
+  area: greek
+  order: 8
+  years: "2026"
+  status: { en: Pre-launch, el: Πριν την κυκλοφορία }
+  summary:
+    en: An AI editorial assistant for publishing houses that writes a structured report and leaves the verdict to the editor.
+    el: Βοηθός επιμέλειας με ΤΝ για εκδοτικούς οίκους που γράφει δομημένη αναφορά και αφήνει την κρίση στον επιμελητή.
+  problem:
+    en: Publishers receive more manuscripts than editors can read. Tools that score or reject manuscripts automatically are wrong often enough to be dangerous.
+    el: Οι εκδότες λαμβάνουν περισσότερα χειρόγραφα απ’ όσα προλαβαίνουν να διαβάσουν οι επιμελητές. Τα εργαλεία που βαθμολογούν ή απορρίπτουν αυτόματα κάνουν λάθος αρκετά συχνά ώστε να είναι επικίνδυνα.
+  built:
+    en: A multi-tenant service that reads an essay or book and reports on language and style, structure and argument, metadata and positioning, and a light integrity check. By design it gives no accept or reject verdict, no quality score and no AI-detection result. Invite-only accounts, Stripe credits and row-level security in Postgres.
+    el: Υπηρεσία πολλών πελατών που διαβάζει δοκίμιο ή βιβλίο και αναφέρει γλώσσα και ύφος, δομή και επιχειρηματολογία, μεταδεδομένα και τοποθέτηση, και έναν ελαφρύ έλεγχο ακεραιότητας. Εκ σχεδιασμού δεν δίνει ετυμηγορία, βαθμό ποιότητας ή ανίχνευση ΤΝ. Λογαριασμοί με πρόσκληση, μονάδες μέσω Stripe και ασφάλεια γραμμών στην Postgres.
+  stack: [Python 3.12, Postgres, Alembic, Docker, Claude]
+  facts:
+    - { value: "4", label: { en: report sections, el: ενότητες αναφοράς } }
+    - { value: "0", label: { en: automatic verdicts, el: αυτόματες ετυμηγορίες } }
+  repo: https://github.com/georgehadji/Editta
+  repoPublic: true
+  image: { src: /images/editta-fragment.webp, alt: { en: An Editta report outline with sample findings, el: Περίγραμμα αναφοράς του Editta με ενδεικτικά ευρήματα } }
+
+- id: greek-typesetting
+  title: { en: Greek Typesetting, el: Ελληνική τυπογραφία }
+  area: greek
+  order: 9
+  years: "2026"
+  status: { en: "Prototype, v0.9", el: "Πρωτότυπο, έκδοση 0.9" }
+  summary:
+    en: An InDesign script that checks and fixes Greek text before it goes to print.
+    el: Script για το InDesign που ελέγχει και διορθώνει ελληνικό κείμενο πριν πάει για εκτύπωση.
+  problem:
+    en: Greek manuscripts arrive with Latin lookalike letters, wrong final sigmas, English quotes and broken accents, and proofreaders catch them one by one.
+    el: Τα ελληνικά χειρόγραφα φτάνουν με λατινικά γράμματα που μοιάζουν ελληνικά, λάθος τελικά σίγμα, αγγλικά εισαγωγικά και χαλασμένους τόνους, και οι διορθωτές τα πιάνουν ένα ένα.
+  built:
+    en: Fifteen-plus rules covering normalisation, mixed scripts, polytonic accents, final sigma, «» quotes, dashes, no-break spaces and the ano teleia. It also sets Greek numeral folios and sorts indexes in Greek order. Each rule can be off, report or fix, and all fixes undo in one step.
+    el: Πάνω από δεκαπέντε κανόνες για κανονικοποίηση, μεικτά αλφάβητα, πολυτονικούς τόνους, τελικό σίγμα, εισαγωγικά «», παύλες, αδιάσπαστα κενά και άνω τελεία. Βάζει επίσης ελληνική αρίθμηση σελίδων και ταξινομεί ευρετήρια με ελληνική σειρά. Κάθε κανόνας είναι ανενεργός, αναφέρει ή διορθώνει, και όλες οι διορθώσεις αναιρούνται με ένα βήμα.
+  stack: [ExtendScript, Adobe InDesign]
+  facts:
+    - { value: "74", label: { en: tests, el: τεστ } }
+    - { value: "15+", label: { en: Greek text rules, el: κανόνες ελληνικού κειμένου } }
+  image: { src: /images/gts-p0.webp, alt: { en: Cover of the Greek user guide for the Greek Typesetting script, el: Εξώφυλλο του ελληνικού οδηγού για το script Ελληνική τυπογραφία } }
+  more:
+    - { src: /images/gts-p2.webp, alt: { en: Page of the guide listing the text checks, el: Σελίδα του οδηγού με τους ελέγχους κειμένου } }
+
+- id: isbn-barcodes
+  title: { en: ISBN barcodes, el: Γραμμωτοί κώδικες ISBN }
+  area: greek
+  order: 10
+  years: "2026"
+  status: { en: Finished tool, el: Ολοκληρωμένο εργαλείο }
+  summary:
+    en: An InDesign script that draws print-ready ISBN-13 and ISMN-13 barcodes straight onto the page.
+    el: Script για το InDesign που σχεδιάζει γραμμωτούς κώδικες ISBN-13 και ISMN-13 έτοιμους για εκτύπωση απευθείας στη σελίδα.
+  problem:
+    en: Barcode generators online produce images with the wrong size, no quiet zone or fonts the printer does not have.
+    el: Οι γεννήτριες στο διαδίκτυο βγάζουν εικόνες με λάθος μέγεθος, χωρίς περιθώριο ησυχίας ή με γραμματοσειρές που το τυπογραφείο δεν έχει.
+  built:
+    en: The script validates the number, converts ISBN-10, follows GS1 quiet zones and sizes, supports the EAN-5 price add-on, and outputs outlined vector art grouped as one object, so nothing depends on fonts at the printer.
+    el: Το script ελέγχει τον αριθμό, μετατρέπει ISBN-10, τηρεί τα περιθώρια και τα μεγέθη του GS1, υποστηρίζει το πρόσθετο τιμής EAN-5 και βγάζει διανυσματικό σχέδιο σε περιγράμματα, ομαδοποιημένο, ώστε τίποτα να μην εξαρτάται από γραμματοσειρές στο τυπογραφείο.
+  stack: [ExtendScript, Adobe InDesign]
+  facts:
+    - { value: "2", label: { en: "standards, ISBN and ISMN", el: "πρότυπα, ISBN και ISMN" } }
+  repo: https://github.com/georgehadji/ISBN
+  repoPublic: true
+  image: { src: /images/isbn-barcode.svg, alt: { en: A sample ISBN-13 barcode generated by the script, el: Δείγμα γραμμωτού κώδικα ISBN-13 από το script } }
+
+- id: typefaced
+  title: { en: Typefaced, el: Typefaced }
+  area: greek
+  order: 11
+  years: "2026"
+  status: { en: "Prototype, milestone M0", el: "Πρωτότυπο, ορόσημο M0" }
+  summary:
+    en: A desktop font editor with a guided studio for beginners and a workbench for professionals.
+    el: Επεξεργαστής γραμματοσειρών για υπολογιστή, με καθοδηγούμενο στούντιο για αρχάριους και πάγκο εργασίας για επαγγελματίες.
+  problem:
+    en: Professional font editors are expensive and steep; simple ones cannot export production fonts.
+    el: Οι επαγγελματικοί επεξεργαστές γραμματοσειρών είναι ακριβοί και δύσκολοι· οι απλοί δεν εξάγουν γραμματοσειρές για παραγωγή.
+  built:
+    en: A Rust workspace of thirteen crates behind a Tauri desktop app, exporting static and variable TrueType, CFF OpenType and WOFF2. Early days; the first milestone renders and inspects fonts.
+    el: Χώρος εργασίας Rust με δεκατρία crates πίσω από εφαρμογή Tauri, με εξαγωγή στατικών και μεταβλητών TrueType, CFF OpenType και WOFF2. Σε πρώιμο στάδιο· το πρώτο ορόσημο αποδίδει και ελέγχει γραμματοσειρές.
+  stack: [Rust, Tauri, WebAssembly]
+  facts:
+    - { value: "13", label: { en: Rust crates, el: crates σε Rust } }
+  repo: https://github.com/georgehadji/Typefaced
+  repoPublic: false
+  image: { src: /images/typefaced.webp, alt: { en: Typefaced rendering a font at several sizes, el: Το Typefaced αποδίδει μια γραμματοσειρά σε διάφορα μεγέθη } }
+
+- id: orchestrator
+  title: { en: Multi-LLM Orchestrator, el: Multi-LLM Orchestrator }
+  area: ai
+  order: 12
+  years: "2026"
+  status: { en: Working, el: Λειτουργικό }
+  summary:
+    en: Turns a project spec into a task graph and builds it with many models, under a gate of lint, type, build and security checks.
+    el: Μετατρέπει την προδιαγραφή ενός έργου σε γράφο εργασιών και το χτίζει με πολλά μοντέλα, κάτω από έλεγχο lint, τύπων, build και ασφάλειας.
+  problem:
+    en: Code written by one model and judged by the same model passes its own review. Without a deterministic check underneath, quality is whatever the model says it is.
+    el: Κώδικας που γράφει ένα μοντέλο και κρίνει το ίδιο μοντέλο περνά τον δικό του έλεγχο. Χωρίς ντετερμινιστικό έλεγχο από κάτω, ποιότητα είναι ό,τι πει το μοντέλο.
+  built:
+    en: An async orchestrator that decomposes a project, routes each task to a model from a pool of more than fifty across fifteen providers, and loops generate, critique, revise and evaluate. A deterministic gate sits under the model scoring. Modes for website generation, codebase analysis and changes with rollback.
+    el: Ασύγχρονος ενορχηστρωτής που αναλύει ένα έργο, στέλνει κάθε εργασία σε μοντέλο από πάνω από πενήντα, σε δεκαπέντε παρόχους, και επαναλαμβάνει παραγωγή, κριτική, αναθεώρηση και αξιολόγηση. Ένας ντετερμινιστικός έλεγχος βρίσκεται κάτω από τη βαθμολογία των μοντέλων. Λειτουργίες για παραγωγή ιστοτόπων, ανάλυση κώδικα και αλλαγές με επαναφορά.
+  stack: [Python, asyncio, import-linter, OpenTelemetry, SQLite]
+  facts:
+    - { value: "836", label: { en: commits, el: commits } }
+    - { value: "50+", label: { en: models from 15 providers, el: μοντέλα από 15 παρόχους } }
+  repo: https://github.com/georgehadji/multi-llm-orchestrator
+  repoPublic: true
+  image: { src: /images/orchestrator-site.webp, alt: { en: A demo barbershop website generated by the orchestrator, el: Ιστότοπος επίδειξης για κουρείο, παραγμένος από τον ενορχηστρωτή } }
+
+- id: weebot
+  title: { en: Weebot, el: Weebot }
+  area: ai
+  order: 13
+  years: "2026"
+  status: { en: Polished, el: Ώριμο }
+  summary:
+    en: An autonomous agent framework that plans, acts with sandboxed tools and checks its own work, with every step on record.
+    el: Πλαίσιο αυτόνομων πρακτόρων που σχεδιάζει, δρα με απομονωμένα εργαλεία και ελέγχει τη δουλειά του, με κάθε βήμα καταγεγραμμένο.
+  problem:
+    en: Agents that act without a record cannot be inspected, resumed or trusted with real work.
+    el: Πράκτορες που δρουν χωρίς αρχείο δεν ελέγχονται, δεν συνεχίζονται και δεν τους εμπιστεύεσαι πραγματική δουλειά.
+  built:
+    en: Event-sourced runs that can be inspected, resumed or exported; a hexagonal architecture with CQRS; four interfaces, web, command line, terminal and MCP server; and gateways for Telegram, Slack, WhatsApp, Signal and email.
+    el: Εκτελέσεις με πηγή γεγονότων που ελέγχονται, συνεχίζονται ή εξάγονται· εξαγωνική αρχιτεκτονική με CQRS· τέσσερα περιβάλλοντα, web, γραμμή εντολών, τερματικό και διακομιστής MCP· και πύλες για Telegram, Slack, WhatsApp, Signal και email.
+  stack: [Python 3.12, FastAPI, Next.js, Docker]
+  facts:
+    - { value: "1,354", label: { en: commits, el: commits } }
+    - { value: "4", label: { en: interfaces, el: περιβάλλοντα } }
+  repo: https://github.com/georgehadji/weebot
+  repoPublic: true
+  image: { src: /images/weebot-ui.webp, alt: { en: Weebot’s web interface during a run, el: Το περιβάλλον web του Weebot κατά την εκτέλεση } }
+
+- id: fane
+  title: { en: Fane, el: Fane }
+  area: ai
+  order: 14
+  years: "2026"
+  status: { en: Working tool, el: Λειτουργικό εργαλείο }
+  summary:
+    en: A headless command line and patches that turn a self-hosted AI search engine into a tool agents can call.
+    el: Γραμμή εντολών και διορθώσεις που κάνουν μια αυτο-φιλοξενούμενη μηχανή αναζήτησης ΤΝ εργαλείο για πράκτορες.
+  problem:
+    en: Self-hosted AI search answers in a browser tab, which agents and scripts cannot use.
+    el: Η αυτο-φιλοξενούμενη αναζήτηση ΤΝ απαντά σε καρτέλα browser, που οι πράκτορες και τα scripts δεν μπορούν να χρησιμοποιήσουν.
+  built:
+    en: A CLI that returns cited answers from a local Vane install, image generation in three price tiers, interface fixes for accessibility and contrast, and a static project page.
+    el: Γραμμή εντολών που επιστρέφει απαντήσεις με παραπομπές από τοπική εγκατάσταση του Vane, παραγωγή εικόνων σε τρεις κλίμακες κόστους, διορθώσεις προσβασιμότητας και αντίθεσης, και στατική σελίδα έργου.
+  stack: [Node.js, Docker, SearXNG]
+  facts:
+    - { value: "138", label: { en: commits, el: commits } }
+    - { value: "3", label: { en: image price tiers, el: κλίμακες κόστους εικόνας } }
+  repo: https://github.com/georgehadji/Fane
+  repoPublic: true
+  image: { src: /images/fane-premium-1.webp, alt: { en: An image from Fane’s premium generation tier, el: Εικόνα από την ακριβότερη κλίμακα παραγωγής του Fane } }
+  more:
+    - { src: /images/fane-value-1.webp, alt: { en: The same prompt at the value tier, el: Η ίδια εντολή στη μεσαία κλίμακα } }
+
+- id: stemteacher
+  title: { en: STEMTeacher, el: STEMTeacher }
+  area: science
+  order: 15
+  years: "2026"
+  status: { en: Near launch, el: Κοντά στην κυκλοφορία }
+  summary:
+    en: A tutoring website for maths, physics and computing, with interactive simulations for Greek secondary school.
+    el: Ιστότοπος ιδιαίτερων μαθημάτων μαθηματικών, φυσικής και πληροφορικής, με διαδραστικές προσομοιώσεις για το γυμνάσιο.
+  problem:
+    en: Students learn physics from static textbook figures. A tutor needs a site that explains and also lets students try.
+    el: Οι μαθητές μαθαίνουν φυσική από στατικά σχήματα του βιβλίου. Ένας καθηγητής χρειάζεται ιστότοπο που εξηγεί και αφήνει τον μαθητή να δοκιμάσει.
+  built:
+    en: Physics simulations and maths apps for the second and third year of gymnasium, animated clips, a pre-rendered page for search engines and structured data, built to the WCAG 2.2 AA target.
+    el: Προσομοιώσεις φυσικής και εφαρμογές μαθηματικών για τη Β΄ και Γ΄ Γυμνασίου, κινούμενα κλιπ, προαποδοσμένη σελίδα για μηχανές αναζήτησης και δομημένα δεδομένα, με στόχο WCAG 2.2 AA.
+  stack: [React, TypeScript, Vite, three.js]
+  facts:
+    - { value: "107", label: { en: commits, el: commits } }
+  repo: https://github.com/georgehadji/stemteacher
+  repoPublic: false
+  image: { src: /images/stemteacher-og.webp, alt: { en: STEMTeacher title card with a parabola, el: Κάρτα τίτλου του STEMTeacher με μια παραβολή } }
+
+- id: vlachavas-vet
+  title: { en: Vlachavas veterinary clinic, el: Κτηνιατρείο Βλαχάβας }
+  area: web
+  order: 16
+  years: "2026"
+  status: { en: Live, el: Σε λειτουργία }
+  summary:
+    en: Website for a small-animal veterinary clinic in Peraia and Trilofos, Thessaloniki.
+    el: Ιστότοπος για κτηνιατρείο μικρών ζώων στην Περαία και στον Τρίλοφο Θεσσαλονίκης.
+  problem:
+    en: Two clinic locations, opening hours that change by day, and pet owners searching on their phones in a hurry.
+    el: Δύο ιατρεία, ωράριο που αλλάζει ανά μέρα, και ιδιοκτήτες ζώων που ψάχνουν βιαστικά από το κινητό.
+  built:
+    en: A fast static site in Greek with services, both locations, articles, a live open-or-closed notice and one-tap calling.
+    el: Γρήγορος στατικός ιστότοπος στα ελληνικά με υπηρεσίες, τα δύο ιατρεία, άρθρα, ένδειξη ανοιχτό ή κλειστό σε πραγματικό χρόνο και κλήση με ένα πάτημα.
+  stack: [TypeScript, Vercel]
+  repo: https://github.com/georgehadji/Veterinarian
+  repoPublic: false
+  live: https://ktiniatreio-vlachavas.vercel.app/
+  image: { src: /images/ktiniatreio-vlachavas.webp, alt: { en: Home page of the Vlachavas veterinary clinic website, el: Αρχική σελίδα του ιστοτόπου του Κτηνιατρείου Βλαχάβας } }
+
+- id: dermatologos
+  title: { en: "Dermatology practice, Peraia", el: Δερματολογικό ιατρείο Περαίας }
+  area: web
+  order: 17
+  years: "2026"
+  status: { en: Live, el: Σε λειτουργία }
+  summary:
+    en: Website for a dermatologist’s practice in Peraia, Thessaloniki.
+    el: Ιστότοπος για δερματολογικό ιατρείο στην Περαία Θεσσαλονίκης.
+  problem:
+    en: Patients need the doctor’s credentials, the conditions treated and the evening hours, and they need them on a phone.
+    el: Οι ασθενείς χρειάζονται τα προσόντα του ιατρού, τις παθήσεις και το απογευματινό ωράριο, και τα χρειάζονται στο κινητό.
+  built:
+    en: A Greek site with the doctor’s profile, conditions, the practice, articles, opening status and direct calling.
+    el: Ελληνικός ιστότοπος με το προφίλ του ιατρού, παθήσεις, το ιατρείο, άρθρα, ένδειξη ωραρίου και άμεση κλήση.
+  stack: [TypeScript, Vercel]
+  repo: https://github.com/georgehadji/Dermatologos
+  repoPublic: false
+  live: https://dermatologos.vercel.app/
+  image: { src: /images/dermatologos.webp, alt: { en: Home page of the dermatology practice website, el: Αρχική σελίδα του ιστοτόπου του δερματολογικού ιατρείου } }
+
+- id: logotherapy
+  title: { en: Speech therapy centre, el: Κέντρο λογοθεραπείας }
+  area: web
+  order: 18
+  years: "2026"
+  status: { en: Live, el: Σε λειτουργία }
+  summary:
+    en: Website for a speech therapist for infants, children and teenagers in Nea Michaniona, Thessaloniki.
+    el: Ιστότοπος για λογοθεραπεύτρια βρεφών, παιδιών και εφήβων στη Νέα Μηχανιώνα Θεσσαλονίκης.
+  problem:
+    en: Worried parents arrive with a symptom, not a diagnosis, and need to know quickly whether to call.
+    el: Οι ανήσυχοι γονείς έρχονται με ένα σύμπτωμα, όχι διάγνωση, και θέλουν να ξέρουν γρήγορα αν πρέπει να τηλεφωνήσουν.
+  built:
+    en: A Greek site that starts from the parent’s concern, a list of everyday signs each linking to the page that explains it, then services, the centre and articles.
+    el: Ελληνικός ιστότοπος που ξεκινά από την ανησυχία του γονιού, μια λίστα καθημερινών σημαδιών που οδηγεί η καθεμία στη σελίδα που το εξηγεί, και έπειτα υπηρεσίες, το κέντρο και άρθρα.
+  stack: [TypeScript, Vercel]
+  repo: https://github.com/georgehadji/Logotherapy
+  repoPublic: false
+  live: https://logotherapeia-mpatsikosta.vercel.app/
+  image: { src: /images/logotherapeia-mpatsikosta.webp, alt: { en: Home page of the speech therapy website, el: Αρχική σελίδα του ιστοτόπου λογοθεραπείας } }
+
+- id: salonica-cup
+  title: { en: Salonica Armwrestling Cup 2026, el: Salonica Armwrestling Cup 2026 }
+  area: web
+  order: 19
+  years: "2026"
+  status: { en: Live, el: Σε λειτουργία }
+  summary:
+    en: Event website for an armwrestling tournament and training day in Thessaloniki.
+    el: Ιστότοπος εκδήλωσης για τουρνουά και προπονητική ημερίδα χειροπάλης στη Θεσσαλονίκη.
+  problem:
+    en: Athletes need categories, weigh-in times, registration and results in one place, in Greek and English.
+    el: Οι αθλητές θέλουν κατηγορίες, ώρες ζύγισης, εγγραφή και αποτελέσματα σε ένα σημείο, στα ελληνικά και στα αγγλικά.
+  built:
+    en: A bilingual one-page event site with the date and venue up front, then categories, weigh-in, entry, results and contact.
+    el: Δίγλωσσος ιστότοπος μίας σελίδας με την ημερομηνία και τον χώρο μπροστά, και έπειτα κατηγορίες, ζύγιση, συμμετοχή, αποτελέσματα και επικοινωνία.
+  stack: [HTML, CSS, Vercel]
+  repo: https://github.com/georgehadji/SAC2026
+  repoPublic: false
+  live: https://sac-2026.vercel.app/
+  image: { src: /images/sac-2026.webp, alt: { en: Home page of the Salonica Armwrestling Cup 2026 website, el: Αρχική σελίδα του ιστοτόπου του Salonica Armwrestling Cup 2026 } }

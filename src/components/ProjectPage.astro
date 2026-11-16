@@ -1,0 +1,83 @@
+---
+import { getCollection, type CollectionEntry } from 'astro:content';
+import Layout from '../layouts/Layout.astro';
+import Nav from './Nav.astro';
+import Footer from './Footer.astro';
+import { strings, href, marks, type Lang } from '../i18n/util';
+import { site } from '../data/site';
+
+interface Props { lang: Lang; project: CollectionEntry<'projects'> }
+const { lang, project } = Astro.props;
+const s = strings[lang];
+const p = project.data;
+const all = (await getCollection('projects')).sort((a, b) => a.data.order - b.data.order);
+const at = all.findIndex((x) => x.id === project.id);
+const others = [1, 2, 3, 4].map((k) => all[(at + k) % all.length]);
+const next = others[0];
+const ask = `mailto:${site.email}?subject=${encodeURIComponent(`${p.title.en} — POLYTONIK`)}`;
+const isSvg = p.image.src.endsWith('.svg');
+// Long names (or one long word, as in Greek) drop a size so they stay within two lines and the screen.
+const long = (t: string) => (t.length > 22 || Math.max(...t.split(' ').map((w) => w.length)) > 11 ? 'long' : undefined);
+---
+<Layout lang={lang} title={`${p.title[lang]} — POLYTONIK`} description={p.summary[lang]} image={isSvg ? undefined : p.image.src}>
+  <Nav lang={lang} />
+  <main id="main">
+    <header class="p-head">
+      <h1 class={long(p.title[lang])} data-reveal>{p.title[lang]}</h1>
+      <p class="sum" data-reveal style="--r:1">{p.summary[lang]}</p>
+      <div class="act" data-reveal style="--r:2">
+        <a class="btn" href={ask}>{s.project.ask}</a>
+        {p.live && <a class="link" href={p.live}>{s.project.live}</a>}
+        {p.repo && p.repoPublic && <a class="link" href={p.repo}>{s.project.repo}</a>}
+        <a class="link" href={href(lang, '/#work')}>{s.project.back}</a>
+      </div>
+    </header>
+
+    <figure class={`p-hero${isSvg ? ' svg' : ''}`} data-reveal>
+      <img src={p.image.src} alt={p.image.alt[lang]} width="1600" height="1000" decoding="async" fetchpriority="high" />
+    </figure>
+
+    {p.facts.length > 0 && (
+      <dl class="p-facts" data-reveal>
+        {p.facts.map((f) => <div><dd>{f.value}</dd><dt>{f.label[lang]}</dt></div>)}
+      </dl>
+    )}
+
+    <div class="p-text grid">
+      <section data-reveal><h2>{s.project.problem}</h2><p>{p.problem[lang]}</p></section>
+      <section data-reveal style="--r:1"><h2>{s.project.built}</h2><p>{p.built[lang]}</p></section>
+    </div>
+
+    <section class="p-spec grid" aria-labelledby="spec-h">
+      <h2 id="spec-h" data-reveal>{s.project.stack}</h2>
+      <dl data-reveal style="--r:1">
+        <dt>{s.project.area}</dt><dd>{marks[p.area].char} {s.work.areas[p.area]}</dd>
+        <dt>{s.project.years}</dt><dd>{p.years}</dd>
+        <dt>{s.project.status}</dt><dd>{p.status[lang]}</dd>
+        <dt>{s.project.stack}</dt><dd>{p.stack.join(', ')}</dd>
+        <dt>{s.project.repo}</dt>
+        <dd>{p.repo && p.repoPublic ? <a class="link" href={p.repo}>{p.repo.replace('https://', '')}</a> : s.project.repoPrivate}</dd>
+        {p.live && <><dt>{s.project.live}</dt><dd><a class="link" href={p.live}>{p.live.replace(/^https:\/\/|\/$/g, '')}</a></dd></>}
+      </dl>
+    </section>
+
+    {p.more.length > 0 && (
+      <div class={`p-more${p.more.length === 1 ? ' one' : ''}`}>
+        {p.more.map((m, i) => <figure data-reveal style={`--r:${i}`}><img src={m.src} alt={m.alt[lang]} width="1200" height="900" loading="lazy" decoding="async" /><figcaption>{m.alt[lang]}</figcaption></figure>)}
+      </div>
+    )}
+
+    <section class="p-next dark" aria-label={s.project.next}>
+      <a class="p-next-link" href={href(lang, `/work/${next.id}/`)}>
+        <strong class={long(next.data.title[lang])}>{next.data.title[lang]}</strong>
+        <span>{s.project.next}</span>
+      </a>
+      <ul class="p-others">
+        {others.map((o, i) => (
+          <li data-reveal style={`--r:${i}`}><a href={href(lang, `/work/${o.id}/`)}><img src={o.data.image.src} alt={o.data.image.alt[lang]} width="800" height="600" loading="lazy" decoding="async" /><span>{o.data.title[lang]}</span></a></li>
+        ))}
+      </ul>
+    </section>
+  </main>
+  <Footer lang={lang} />
+</Layout>

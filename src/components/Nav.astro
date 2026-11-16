@@ -1,0 +1,19 @@
+---
+import { strings, href, otherLangPath, type Lang } from '../i18n/util';
+import { site } from '../data/site';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const s = strings[lang];
+const other = lang === 'en' ? 'el' : 'en';
+const mail = `mailto:${site.email}?subject=${encodeURIComponent(s.contact.subject)}`;
+---
+<nav class="nav" aria-label={lang === 'el' ? 'Κύρια' : 'Main'}>
+  <a class="mono" href={href(lang, '/')}>POLYTONIK</a>
+  <ul>
+    <li class="hide-s"><a href={href(lang, '/#work')}>{s.nav.work}</a></li>
+    <li class="hide-s"><a href={href(lang, '/#polytone')}>{s.nav.demo}</a></li>
+    <li><a href={otherLangPath(lang, Astro.url.pathname)} hreflang={other} lang={other}>{s.nav.lang}</a></li>
+    <li><a class="btn" href={mail}>{s.hero.cta}</a></li>
+  </ul>
+</nav>
