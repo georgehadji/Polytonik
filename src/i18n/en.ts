@@ -2,9 +2,9 @@ export default {
   meta: {
     title: 'POLYTONIK · AI for human beings',
     description:
-      'An independent studio building AI apps, software for Greek text and books, websites and research tools. Greek and English.',
+      'An independent studio building AI apps, Android apps, software for Greek text and books, websites and research tools. Greek and English.',
   },
-  nav: { work: 'Work', demo: 'Polytone', principle: 'Principle', contact: 'Contact', lang: 'Ελληνικά', langLabel: 'Διαβάστε στα ελληνικά' },
+  nav: { work: 'Work', principle: 'Principle', contact: 'Contact', lang: 'Ελληνικά', langLabel: 'Διαβάστε στα ελληνικά' },
   hero: {
     h1: 'POLYTONIK, a software studio',
     motto: 'AI for human beings.',
@@ -21,9 +21,9 @@ export default {
     open: 'About Polytone',
   },
   work: {
-    h2: 'Nineteen projects, four kinds',
+    h2: 'Twenty-three projects, five kinds',
     table: 'Index',
-    areas: { ai: 'AI apps', apps: 'Apps', web: 'Websites', science: 'Scientific research' },
+    areas: { ai: 'AI apps', apps: 'Apps', android: 'Android apps', web: 'Websites', science: 'Scientific research' },
     all: 'All',
     filter: 'Show',
   },
@@ -31,16 +31,17 @@ export default {
     caption: 'From the studio',
     intro: { img: 'A polytonic page from a book on the Byzantine monuments of Thessaloniki, as OmniOCR reads it' },
     ai: { p: 'Reasoner puts a hard question to rival models and labels every claim verified, hypothesis or unresolved. You decide what to trust.', more: 'About Reasoner', img: 'Reasoner: an answer whose claims each carry a label' },
+    android: { p: 'Antoine saves videos from over 1,800 sites straight to an Android phone. On mobile data it asks before any download over 100 MB.', more: 'About Antoine', img: 'Antoine on an Android phone: the link screen and the mobile-data settings' },
     web: { p: 'Live websites for a vet, a dermatologist, a speech therapist and an armwrestling cup in Thessaloniki. Written for the people who walk in.', more: 'The vet clinic site', img: 'Home page of the Papadakis veterinary clinic website' },
     science: { p: 'Kohortes sets Greece’s population against Europe’s. The build fails when a number cannot be traced to its source.', more: 'About Kohortes', img: 'Kohortes: the population pyramid of Greece, 2024 against 2001, with its source line' },
   },
   principle: {
     lead: 'Why the marks',
     body2:
-      'Polytonic Greek writes many marks above its letters. The studio’s work comes in four kinds, with one habit: the machine proposes, a person checks.',
+      'Polytonic Greek writes many marks above its letters. The studio’s work comes in five kinds, with one habit: the machine proposes, a person checks.',
     facts: { since: 'Building since', sinceValue: 'February 2026', langs: 'Works in', langsValue: 'Greek and English', reach: 'Reach', reachValue: 'Email, any day' },
   },
-  gallery: { h2: 'Made here', all: 'All nineteen in the index' },
+  gallery: { h2: 'Made here', all: 'All twenty-three in the index' },
   contact: {
     h2: 'Write to the studio',
     lead: 'Say what you need built, for whom, and by when.',

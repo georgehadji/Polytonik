@@ -160,6 +160,9 @@ const p = project.data;
 - Site typeface: an OFL font with full polytonic coverage; PN families only if licence confirmed OFL.
 - Work categories (from the owner, 2026-12-08): AI apps, apps, websites, scientific research; each wears one polytonic mark (´ ῀ ᾿ ῾).
 - Design research for the motto and categories (2026-12-08): `docs/design-research.md`.
+- Fifth category (from the owner, 2026-12-08): Android apps, mark ` (βαρεία, U+1FEF). Polytone left the nav: it is one app among many.
+- Antoine (owner's decision, 2026-12-08): listed as own work with no credit line on the site, although it began as a fork of yoinks (MIT, Pablo Stanley). This overrides the forks rule above for Antoine only. The MIT notice stays in its repo.
+- Added 2026-12-08 from the local folders: Antoine, Snorty, Vote maps (Elector), Semantic paper search. Lessons is held back: its only data are real students' names. Synaxaristis is held back until it has an output to show.
 - Motto (from the owner, 2026-12-08): "AI for human beings" / «Τεχνητή νοημοσύνη για ανθρώπους». Used in the page title, the hero sentence and the principle statement. "Faithfulness over fluency" stays OmniOCR's own line.
 
 ## Open Questions (original)

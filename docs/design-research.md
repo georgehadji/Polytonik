@@ -159,6 +159,10 @@ Artifacts: `.taste-skill/before/` (screenshots), `.taste-skill/research/` (direc
   without a pointer and no longer opens on the intro scan. Inspector: the reel's swipe row reports
   `side-scroll` / `empty-middle` at 768 and 390 (intended).
 
+- Fifth kind (2026-12-08): Android apps join as the grave mark on the second K of TONIK, sharing the letter
+  with the research breathing (as in Ἳ). The story gains an Android panel (Antoine, two emulator screens);
+  the rail spaces its five marks at sixths. Polytone leaves the nav.
+
 Critique, round 2:
 ```
 Seen in one second: POLY / TONIK at opposite corners, "AI for human beings." in mint, a real scanned page.

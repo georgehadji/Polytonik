@@ -442,3 +442,96 @@
   repoPublic: false
   live: https://sac-2026.vercel.app/
   image: { src: /images/sac-2026.webp, alt: { en: Home page of the Salonica Armwrestling Cup 2026 website, el: Αρχική σελίδα του ιστοτόπου του Salonica Armwrestling Cup 2026 } }
+
+- id: antoine
+  title: { en: Antoine, el: Antoine }
+  area: android
+  order: 20
+  years: "2026"
+  status: { en: "In development, v0.0.1", el: "Σε ανάπτυξη, έκδοση 0.0.1" }
+  summary:
+    en: An Android app that saves videos from YouTube, X, Instagram, TikTok and over 1,800 other sites.
+    el: Εφαρμογή Android που αποθηκεύει βίντεο από YouTube, X, Instagram, TikTok και πάνω από 1.800 άλλους ιστότοπους.
+  problem:
+    en: Saving a video on a phone means pasting links into ad-filled websites. Big downloads can also use up a mobile data plan without warning.
+    el: Για να κρατήσεις ένα βίντεο στο κινητό, επικολλάς συνδέσμους σε ιστότοπους γεμάτους διαφημίσεις. Οι μεγάλες λήψεις μπορεί επίσης να εξαντλήσουν τα δεδομένα κινητής χωρίς προειδοποίηση.
+  built:
+    en: "A native app in Kotlin and Jetpack Compose that runs yt-dlp and ffmpeg on the phone itself. Links arrive by paste or from the share sheet; playlists and clips are supported. On mobile data it asks before any download over 100 MB, or waits for Wi-Fi if told to."
+    el: "Εγγενής εφαρμογή σε Kotlin και Jetpack Compose που τρέχει τα yt-dlp και ffmpeg πάνω στο ίδιο το κινητό. Οι σύνδεσμοι έρχονται με επικόλληση ή από το μενού κοινοποίησης· υποστηρίζονται λίστες και αποσπάσματα. Με δεδομένα κινητής ρωτά πριν από κάθε λήψη πάνω από 100 MB, ή περιμένει Wi-Fi αν του ζητηθεί."
+  stack: [Kotlin, Jetpack Compose, yt-dlp, ffmpeg]
+  facts:
+    - { value: "1,800+", label: { en: supported sites, el: υποστηριζόμενοι ιστότοποι } }
+    - { value: "0", label: { en: servers in between, el: διακομιστές στη μέση } }
+  repo: https://github.com/georgehadji/Android-Antoine
+  repoPublic: true
+  image: { src: /images/antoine-android.webp, alt: { en: "Antoine on an Android phone: the screen for pasting a video link, and the settings for downloads on mobile data", el: "Το Antoine σε κινητό Android: η οθόνη για επικόλληση συνδέσμου βίντεο και οι ρυθμίσεις για λήψεις με δεδομένα κινητής" } }
+
+- id: snorty
+  title: { en: Snorty, el: Snorty }
+  area: apps
+  order: 21
+  years: "2026"
+  status: { en: Working tool, el: Λειτουργικό εργαλείο }
+  summary:
+    en: A local dashboard for the Snort and Suricata intrusion detectors on a Windows PC.
+    el: Τοπικός πίνακας ελέγχου για τους ανιχνευτές εισβολών Snort και Suricata σε υπολογιστή Windows.
+  problem:
+    en: Snort and Suricata are powerful on one PC, but they are run from config files and logs. Updating their rules can quietly break the engine.
+    el: Τα Snort και Suricata είναι ισχυρά σε έναν υπολογιστή, αλλά δουλεύουν με αρχεία ρυθμίσεων και καταγραφές. Η ενημέρωση των κανόνων τους μπορεί να χαλάσει σιωπηλά τη μηχανή.
+  built:
+    en: "A dashboard on 127.0.0.1 with live alerts, an inbox to acknowledge them, and engine start and stop. Rule updates are tested with snort -T before they go live and roll back if they fail. It also shows Windows toasts for the worst alerts, writes a daily note to Obsidian, and has a rule lab that never touches the live sensor."
+    el: "Πίνακας ελέγχου στο 127.0.0.1 με ειδοποιήσεις σε πραγματικό χρόνο, εισερχόμενα για επιβεβαίωσή τους και εκκίνηση ή διακοπή της μηχανής. Οι ενημερώσεις κανόνων δοκιμάζονται με snort -T πριν μπουν σε λειτουργία και αναιρούνται αν αποτύχουν. Εμφανίζει επίσης ειδοποιήσεις Windows για τις σοβαρότερες περιπτώσεις, γράφει ημερήσια σημείωση στο Obsidian και έχει εργαστήριο κανόνων που δεν αγγίζει ποτέ τον ζωντανό αισθητήρα."
+  stack: [Python, Snort, Suricata, Server-Sent Events]
+  facts:
+    - { value: "53,332", label: { en: rules loaded, el: κανόνες φορτωμένοι } }
+    - { value: "1", label: { en: "address it listens on: this PC", el: "διεύθυνση όπου ακούει: αυτός ο υπολογιστής" } }
+  repo: https://github.com/georgehadji/Snorty
+  repoPublic: true
+  image: { src: /images/snorty-overview.webp, alt: { en: "Snorty overview page: sensor, detection engine, alert counts and rule status", el: "Η σελίδα επισκόπησης του Snorty: αισθητήρας, μηχανή ανίχνευσης, πλήθος ειδοποιήσεων και κατάσταση κανόνων" } }
+
+- id: elector
+  title: { en: Vote maps, el: Χάρτες Ψήφων }
+  area: science
+  order: 22
+  years: "2026"
+  status: { en: Live, el: Σε λειτουργία }
+  summary:
+    en: Maps of Greek election results, down to the single polling station.
+    el: Χάρτες των αποτελεσμάτων των ελληνικών εκλογών, μέχρι το κάθε εκλογικό τμήμα.
+  problem:
+    en: The ministry publishes results as tables per polling station. Nobody can see from a table where a candidate’s preference votes actually came from.
+    el: Το υπουργείο δημοσιεύει τα αποτελέσματα σε πίνακες ανά εκλογικό τμήμα. Από έναν πίνακα δεν φαίνεται από πού ήρθαν στην πράξη οι σταυροί ενός υποψηφίου.
+  built:
+    en: "Scripts fetch the Ministry of the Interior results and match each polling station to a 2021 census community. Each map is a standalone page with Leaflet over OpenStreetMap. The site covers the 2019, May 2023 and June 2023 national elections and the 2024 European election, with postal and overseas votes, a comparison between elections and a forecast."
+    el: "Scripts κατεβάζουν τα αποτελέσματα του Υπουργείου Εσωτερικών και αντιστοιχίζουν κάθε εκλογικό τμήμα σε κοινότητα της απογραφής 2021. Κάθε χάρτης είναι αυτόνομη σελίδα με Leaflet πάνω σε OpenStreetMap. Καλύπτει τις βουλευτικές του 2019, του Μαΐου και του Ιουνίου 2023 και τις ευρωεκλογές του 2024, με επιστολική ψήφο, ψήφο εξωτερικού, σύγκριση εκλογών και πρόβλεψη."
+  stack: [Python, Leaflet, OpenStreetMap, Vercel]
+  facts:
+    - { value: "4", label: { en: elections mapped, el: εκλογές σε χάρτες } }
+    - { value: "≈22,000", label: { en: polling stations per national election, el: εκλογικά τμήματα ανά βουλευτική εκλογή } }
+  repo: https://github.com/georgehadji/Elector
+  repoPublic: true
+  live: https://elector-eight.vercel.app/
+  image: { src: /images/elector-map.webp, alt: { en: "Map of Drama, May 2023: one candidate’s share of the party vote, community by community", el: "Χάρτης της Δράμας, Μάιος 2023: το ποσοστό ενός υποψηφίου επί των ψήφων του κόμματος, ανά κοινότητα" } }
+
+- id: paper-search
+  title: { en: Semantic paper search, el: Σημασιολογική αναζήτηση άρθρων }
+  area: science
+  order: 23
+  years: "2026"
+  status: { en: Working prototype, el: Λειτουργικό πρωτότυπο }
+  summary:
+    en: Search 3,000 recent exoplanet and planetary-science abstracts from arXiv by meaning, and get answers that cite their sources.
+    el: Αναζήτηση σε 3.000 πρόσφατες περιλήψεις του arXiv για εξωπλανήτες και πλανητική επιστήμη με βάση το νόημα, με απαντήσεις που παραπέμπουν στις πηγές τους.
+  problem:
+    en: Keyword search misses papers that use different words for the same idea. A chatbot answer is no use to a researcher unless every claim points to a paper.
+    el: Η αναζήτηση με λέξεις-κλειδιά χάνει άρθρα που λένε το ίδιο με άλλες λέξεις. Μια απάντηση chatbot δεν χρησιμεύει σε ερευνητή, αν κάθε ισχυρισμός δεν παραπέμπει σε άρθρο.
+  built:
+    en: "Each abstract becomes a 384-number vector with a local MiniLM model, and a BM25 keyword index sits beside it for comparison. A test of 20 queries measured both: semantic search scores 0.22 against 0.12 on plain-language questions, and BM25 is level or slightly ahead on technical terms. Answers come from Claude, only from the top five papers, cited as [1] to [5]."
+    el: "Κάθε περίληψη γίνεται διάνυσμα 384 αριθμών με τοπικό μοντέλο MiniLM, και δίπλα υπάρχει ευρετήριο λέξεων-κλειδιών BM25 για σύγκριση. Ένα τεστ 20 ερωτημάτων μέτρησε και τα δύο: η σημασιολογική αναζήτηση πετυχαίνει 0,22 έναντι 0,12 σε ερωτήσεις καθημερινής γλώσσας, ενώ στους τεχνικούς όρους το BM25 είναι ισόπαλο ή λίγο μπροστά. Οι απαντήσεις έρχονται από το Claude, μόνο από τα πέντε πρώτα άρθρα, με παραπομπές [1] έως [5]."
+  stack: [Python, sentence-transformers, BM25, Streamlit, Claude]
+  facts:
+    - { value: "3,000", label: { en: arXiv abstracts, el: περιλήψεις arXiv } }
+    - { value: "0.43 vs 0.40", label: { en: "precision@5, semantic vs BM25, 20 queries", el: "precision@5, σημασιολογική έναντι BM25, 20 ερωτήματα" } }
+  repo: https://github.com/georgehadji/semantic-paper-search
+  repoPublic: true
+  image: { src: /images/paper-search.webp, alt: { en: "The same question answered by semantic search and by BM25, side by side", el: "Η ίδια ερώτηση απαντημένη από σημασιολογική αναζήτηση και από BM25, δίπλα δίπλα" } }

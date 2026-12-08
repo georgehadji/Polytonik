@@ -3,7 +3,7 @@ import { z } from 'astro/zod';
 /** Text in both site languages. Both are required: the tests fail on a missing translation. */
 export const t = z.object({ en: z.string().min(1), el: z.string().min(1) });
 
-export const areas = ['ai', 'apps', 'web', 'science'] as const;
+export const areas = ['ai', 'apps', 'android', 'web', 'science'] as const;
 
 export const project = z.object({
   title: t,

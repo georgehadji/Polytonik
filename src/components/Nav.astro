@@ -12,7 +12,6 @@ const mail = `mailto:${site.email}?subject=${encodeURIComponent(s.contact.subjec
   <a class="mono" href={href(lang, '/')}>POLYTONIK</a>
   <ul>
     <li class="hide-s"><a href={href(lang, '/#work')}>{s.nav.work}</a></li>
-    <li class="hide-s"><a href={href(lang, '/#polytone')}>{s.nav.demo}</a></li>
     <li><a href={otherLangPath(lang, Astro.url.pathname)} hreflang={other} lang={other}>{s.nav.lang}</a></li>
     <li><a class="btn" href={mail}>{s.hero.cta}</a></li>
   </ul>

@@ -43,7 +43,7 @@ html { scrollbar-color: var(--accent) var(--dark); }
 .js .rail { display: block; position: fixed; top: 0; right: 0; bottom: 0; width: 22px; background: var(--dark); z-index: 5; pointer-events: none; }
 .rail::before, .rail .fill { content: ''; position: absolute; top: 0; bottom: 0; left: 10px; width: 2px; background: #4a4a4a; }
 .rail .fill { background: var(--accent); transform-origin: top; transform: scaleY(var(--p, 0)); }
-.rail .rm { position: absolute; left: 50%; top: calc(var(--i) * 20%); translate: -50% -50%; padding: 6px 0 0; background: var(--dark); color: #9a9a9a; font-size: 34px; line-height: 0.7; }
+.rail .rm { position: absolute; left: 50%; top: calc(var(--i) * 100% / var(--n)); translate: -50% -50%; padding: 6px 0 0; background: var(--dark); color: #9a9a9a; font-size: 34px; line-height: 0.7; }
 .rail .rm.on { color: var(--accent); }
 @media (max-width: 720px) { .js .rail { width: 14px; } .rail::before, .rail .fill { left: 6px; } .rail .rm { font-size: 24px; } }
 /* Inner rows on light grounds (the reel to swipe, the Polytone plate): a quiet ink thumb on no rail. */
@@ -108,16 +108,18 @@ p { text-wrap: pretty; }
 .monument .ghost { position: absolute; inset: 0; color: transparent; white-space: nowrap; }
 .monument .ch { position: relative; display: inline-block; }
 .monument .acc {
-  position: absolute; left: 50%; top: -0.28em; transform: translateX(-50%);
+  position: absolute; left: calc(50% + var(--x, 0em)); top: -0.28em; transform: translateX(-50%);
   font-size: 0.6em; font-weight: 400; line-height: 1; color: var(--accent); transition: color 300ms, opacity 300ms;
 }
 /* The lit mark names the kind of work on screen; the others rest. */
 .pin:not([data-on='all']) .acc { color: var(--dark-ink); opacity: 0.3; }
 .pin[data-on='ai'] .acc[data-a='ai'], .pin[data-on='apps'] .acc[data-a='apps'],
-.pin[data-on='web'] .acc[data-a='web'], .pin[data-on='science'] .acc[data-a='science'] { color: var(--accent); opacity: 1; }
+.pin[data-on='web'] .acc[data-a='web'], .pin[data-on='science'] .acc[data-a='science'],
+.pin[data-on='android'] .acc[data-a='android'] { color: var(--accent); opacity: 1; }
 @media (prefers-reduced-motion: no-preference) {
   .pin[data-on='ai'] .acc[data-a='ai'], .pin[data-on='apps'] .acc[data-a='apps'],
-  .pin[data-on='web'] .acc[data-a='web'], .pin[data-on='science'] .acc[data-a='science'] { clip-path: inset(-0.3em calc((1 - var(--a, 1)) * 100%) -0.3em -0.1em); }
+  .pin[data-on='web'] .acc[data-a='web'], .pin[data-on='science'] .acc[data-a='science'],
+  .pin[data-on='android'] .acc[data-a='android'] { clip-path: inset(-0.3em calc((1 - var(--a, 1)) * 100%) -0.3em -0.1em); }
 }
 
 .step {
@@ -138,13 +140,14 @@ p { text-wrap: pretty; }
 .frame.top img { object-position: center top; }
 .frame.left img { object-position: left center; }
 .frame.contain { background: #fff; } .frame.contain img { object-fit: contain; padding: 16px; }
+.frame.phones { background: #e9e7ef; } .frame.phones img { object-fit: contain; }
 .track { display: none; }
 .mini {
   position: sticky; top: 0; z-index: 2; margin: 0; padding: 26px var(--margin) 12px; background: var(--dark);
   font-weight: 700; font-size: 1.75rem; letter-spacing: -0.02em; line-height: 1;
 }
 .mini .ch { position: relative; display: inline-block; }
-.mini .acc { position: absolute; left: 50%; top: -0.36em; font-size: 0.9em; transform: translateX(-50%); font-weight: 400; color: var(--accent); transition: color 300ms, opacity 300ms; }
+.mini .acc { position: absolute; left: calc(50% + var(--x, 0em)); top: -0.36em; font-size: 0.9em; transform: translateX(-50%); font-weight: 400; color: var(--accent); transition: color 300ms, opacity 300ms; }
 
 /* Pinned only on wide screens, with script, with motion allowed, and until the visitor tabs (then it flows). */
 @media (min-width: 861px) and (prefers-reduced-motion: no-preference) {
@@ -161,7 +164,7 @@ p { text-wrap: pretty; }
   .js:not(.kbd) .story .frame { height: 100%; }
   .js:not(.kbd) .pin[data-on='all'] .step[data-step='all'], .js:not(.kbd) .pin[data-on='ai'] .step[data-step='ai'],
   .js:not(.kbd) .pin[data-on='apps'] .step[data-step='apps'], .js:not(.kbd) .pin[data-on='web'] .step[data-step='web'],
-  .js:not(.kbd) .pin[data-on='science'] .step[data-step='science'] { opacity: 1; transform: none; clip-path: none; transition-delay: 0s; }
+  .js:not(.kbd) .pin[data-on='android'] .step[data-step='android'], .js:not(.kbd) .pin[data-on='science'] .step[data-step='science'] { opacity: 1; transform: none; clip-path: none; transition-delay: 0s; }
   .js:not(.kbd) .story .track { display: block; }
   .js:not(.kbd) .story .mini { display: none; }
   /* The frame rises a little as the scroll passes through its block. */
