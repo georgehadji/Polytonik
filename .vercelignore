@@ -1,0 +1,6 @@
+.env*
+.claude
+.work
+.taste-skill
+node_modules
+dist

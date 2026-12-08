@@ -4,3 +4,6 @@ dist/
 .work/
 .taste-skill/inspect/
 .env
+
+.vercel
+.env*
