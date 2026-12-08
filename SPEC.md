@@ -158,7 +158,9 @@ const p = project.data;
   Publisher and the Orchestrator stay in the index. The Orchestrator's README (MIT) and
   LICENSE (all rights reserved) disagree; settle that before promoting it.
 - Site typeface: an OFL font with full polytonic coverage; PN families only if licence confirmed OFL.
-- Brand line: "faithfulness over fluency" used as a statement, not a slogan banner.
+- Work categories (from the owner, 2026-12-08): AI apps, apps, websites, scientific research; each wears one polytonic mark (´ ῀ ᾿ ῾).
+- Design research for the motto and categories (2026-12-08): `docs/design-research.md`.
+- Motto (from the owner, 2026-12-08): "AI for human beings" / «Τεχνητή νοημοσύνη για ανθρώπους». Used in the page title, the hero sentence and the principle statement. "Faithfulness over fluency" stays OmniOCR's own line.
 
 ## Open Questions (original)
 

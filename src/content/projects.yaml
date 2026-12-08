@@ -4,7 +4,7 @@
 
 - id: omniocr
   title: { en: OmniOCR, el: OmniOCR }
-  area: greek
+  area: ai
   order: 1
   flagship: true
   years: "2026"
@@ -29,7 +29,7 @@
 
 - id: polytone
   title: { en: Polytone, el: Polytone }
-  area: greek
+  area: apps
   order: 2
   flagship: true
   years: "2026"
@@ -53,7 +53,7 @@
 
 - id: pn-typefaces
   title: { en: PN typefaces, el: Γραμματοσειρές PN }
-  area: greek
+  area: apps
   order: 3
   flagship: true
   years: "2026"
@@ -155,7 +155,7 @@
 
 - id: publisher
   title: { en: Publisher, el: Publisher }
-  area: greek
+  area: apps
   order: 7
   years: "2026"
   status: { en: Working, el: Λειτουργικό }
@@ -178,7 +178,7 @@
 
 - id: editta
   title: { en: Editta, el: Editta }
-  area: greek
+  area: ai
   order: 8
   years: "2026"
   status: { en: Pre-launch, el: Πριν την κυκλοφορία }
@@ -201,7 +201,7 @@
 
 - id: greek-typesetting
   title: { en: Greek Typesetting, el: Ελληνική τυπογραφία }
-  area: greek
+  area: apps
   order: 9
   years: "2026"
   status: { en: "Prototype, v0.9", el: "Πρωτότυπο, έκδοση 0.9" }
@@ -224,7 +224,7 @@
 
 - id: isbn-barcodes
   title: { en: ISBN barcodes, el: Γραμμωτοί κώδικες ISBN }
-  area: greek
+  area: apps
   order: 10
   years: "2026"
   status: { en: Finished tool, el: Ολοκληρωμένο εργαλείο }
@@ -246,7 +246,7 @@
 
 - id: typefaced
   title: { en: Typefaced, el: Typefaced }
-  area: greek
+  area: apps
   order: 11
   years: "2026"
   status: { en: "Prototype, milestone M0", el: "Πρωτότυπο, ορόσημο M0" }
@@ -339,7 +339,7 @@
 
 - id: stemteacher
   title: { en: STEMTeacher, el: STEMTeacher }
-  area: science
+  area: web
   order: 15
   years: "2026"
   status: { en: Near launch, el: Κοντά στην κυκλοφορία }

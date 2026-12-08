@@ -7,8 +7,8 @@ export const strings = { en, el };
 
 /** Each work area wears one polytonic mark: the idea of the page. */
 export const marks: Record<(typeof areas)[number], { char: string; name: { en: string; el: string } }> = {
-  greek: { char: '῀', name: { en: 'circumflex', el: 'περισπωμένη' } },
   ai: { char: '´', name: { en: 'acute', el: 'οξεία' } },
+  apps: { char: '῀', name: { en: 'circumflex', el: 'περισπωμένη' } },
   science: { char: '῾', name: { en: 'rough breathing', el: 'δασεία' } },
   web: { char: '᾿', name: { en: 'smooth breathing', el: 'ψιλή' } },
 };

@@ -11,6 +11,25 @@
     reveal.forEach((el) => io.observe(el));
   } else reveal.forEach((el) => el.classList.add('is-in'));
 
+  // Pinned story: the track block crossing the middle of the screen picks the panel and lights its mark.
+  // Keyboard focus inside a panel shows that panel too.
+  const pin = document.querySelector('.pin');
+  const blocks = $$('[data-track]');
+  if (pin && blocks.length) {
+    let queued = false;
+    const pick = () => {
+      queued = false;
+      const mid = innerHeight / 2;
+      let on = 'all';
+      for (const b of blocks) if (b.getBoundingClientRect().top < mid) on = b.dataset.track;
+      pin.dataset.on = on;
+    };
+    addEventListener('scroll', () => { if (!queued) { queued = true; requestAnimationFrame(pick); } }, { passive: true });
+    // Keyboard visitors get the panels in normal flow, so every link and control is reachable.
+    addEventListener('keydown', (e) => { if (e.key === 'Tab') document.documentElement.classList.add('kbd'); });
+    pick();
+  }
+
   // Polytone demo: switch passage, switch monotonic / polytonic.
   const demo = document.getElementById('polytone');
   if (demo) {

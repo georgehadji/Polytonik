@@ -1,13 +1,14 @@
 export default {
   meta: {
-    title: 'POLYTONIK — software for Greek text and AI you can check',
+    title: 'POLYTONIK — AI for human beings',
     description:
       'An independent studio building OCR, polytonic conversion, book production and verifiable AI systems. Greek and English.',
   },
   nav: { work: 'Work', demo: 'Polytone', principle: 'Principle', contact: 'Contact', lang: 'Ελληνικά', langLabel: 'Διαβάστε στα ελληνικά' },
   hero: {
     h1: 'POLYTONIK, a software studio',
-    line: 'Software for Greek text, books and AI you can check. Built and shipped by one independent studio.',
+    motto: 'AI for human beings.',
+    line: 'Software for Greek text, books and machine answers that people can check.',
     cta: 'Start a project',
   },
   demo: {
@@ -20,18 +21,23 @@ export default {
     open: 'About Polytone',
   },
   work: {
-    h2: 'Nineteen projects, four registers',
+    h2: 'Nineteen projects, four kinds',
     table: 'Index',
-    areas: { greek: 'Greek text & publishing', ai: 'AI systems', science: 'Science & data', web: 'Websites for clients' },
+    areas: { ai: 'AI apps', apps: 'Apps', web: 'Websites', science: 'Scientific research' },
     all: 'All',
     filter: 'Show',
   },
+  story: {
+    caption: 'From the studio',
+    intro: { img: 'A polytonic page from a book on the Byzantine monuments of Thessaloniki, as OmniOCR reads it' },
+    ai: { p: 'Reasoner puts a hard question to rival models and labels every claim verified, hypothesis or unresolved. You decide what to trust.', more: 'About Reasoner', img: 'Reasoner: an answer whose claims each carry a label' },
+    web: { p: 'Live websites for a vet, a dermatologist, a speech therapist and an armwrestling cup in Thessaloniki. Written for the people who walk in.', more: 'The vet clinic site', img: 'Home page of the Vlachavas veterinary clinic website' },
+    science: { p: 'Kohortes sets Greece’s population against Europe’s. The build fails when a number cannot be traced to its source.', more: 'About Kohortes', img: 'Kohortes: the population pyramid of Greece, 2024 against 2001, with its source line' },
+  },
   principle: {
-    lead: 'Faithfulness over fluency.',
-    body:
-      'OCR that suggests corrections and never rewrites the page. A book build that refuses to change one word of the author’s text. AI answers labelled verified, hypothesis or unresolved. Charts that fail the build when a number has no source. Every project here gives the machine a job and keeps a gate it cannot talk its way past.',
+    lead: 'Why the marks',
     body2:
-      'POLYTONIK takes its name from polytonic Greek, the script with many marks above the letters. The work has many registers too, and one habit: show what was checked.',
+      'Polytonic Greek writes many marks above its letters. The studio works in four kinds of work, with one habit: the machine proposes, a person checks.',
     facts: { since: 'Building since', sinceValue: 'February 2026', langs: 'Works in', langsValue: 'Greek and English', reach: 'Reach', reachValue: 'Email, any day' },
   },
   gallery: { h2: 'Made here' },
