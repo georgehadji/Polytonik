@@ -14,12 +14,12 @@ const all = (await getCollection('projects')).sort((a, b) => a.data.order - b.da
 const at = all.findIndex((x) => x.id === project.id);
 const others = [1, 2, 3, 4].map((k) => all[(at + k) % all.length]);
 const next = others[0];
-const ask = `mailto:${site.email}?subject=${encodeURIComponent(`${p.title.en} — POLYTONIK`)}`;
+const ask = `mailto:${site.email}?subject=${encodeURIComponent(`${p.title.en} · POLYTONIK`)}`;
 const isSvg = p.image.src.endsWith('.svg');
 // Long names (or one long word, as in Greek) drop a size so they stay within two lines and the screen.
 const long = (t: string) => (t.length > 22 || Math.max(...t.split(' ').map((w) => w.length)) > 11 ? 'long' : undefined);
 ---
-<Layout lang={lang} title={`${p.title[lang]} — POLYTONIK`} description={p.summary[lang]} image={isSvg ? undefined : p.image.src}>
+<Layout lang={lang} title={`${p.title[lang]} · POLYTONIK`} description={p.summary[lang]} image={isSvg ? undefined : p.image.src}>
   <Nav lang={lang} />
   <main id="main">
     <header class="p-head">

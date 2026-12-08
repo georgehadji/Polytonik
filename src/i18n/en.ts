@@ -1,8 +1,8 @@
 export default {
   meta: {
-    title: 'POLYTONIK — AI for human beings',
+    title: 'POLYTONIK · AI for human beings',
     description:
-      'An independent studio building OCR, polytonic conversion, book production and verifiable AI systems. Greek and English.',
+      'An independent studio building AI apps, software for Greek text and books, websites and research tools. Greek and English.',
   },
   nav: { work: 'Work', demo: 'Polytone', principle: 'Principle', contact: 'Contact', lang: 'Ελληνικά', langLabel: 'Διαβάστε στα ελληνικά' },
   hero: {
@@ -37,13 +37,13 @@ export default {
   principle: {
     lead: 'Why the marks',
     body2:
-      'Polytonic Greek writes many marks above its letters. The studio works in four kinds of work, with one habit: the machine proposes, a person checks.',
+      'Polytonic Greek writes many marks above its letters. The studio’s work comes in four kinds, with one habit: the machine proposes, a person checks.',
     facts: { since: 'Building since', sinceValue: 'February 2026', langs: 'Works in', langsValue: 'Greek and English', reach: 'Reach', reachValue: 'Email, any day' },
   },
   gallery: { h2: 'Made here' },
   contact: {
     h2: 'Write to the studio',
-    lead: 'Tell me what you need built, for whom, and by when.',
+    lead: 'Say what you need built, for whom, and by when.',
     subject: 'A project for POLYTONIK',
   },
   footer: { areas: 'Work', site: 'Site', elsewhere: 'Elsewhere', top: 'Back to top', legal: 'POLYTONIK. Site set in PN Syngramma, a POLYTONIK font.', also: 'Also contributed to' },

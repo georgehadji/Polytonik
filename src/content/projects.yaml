@@ -89,8 +89,8 @@
     en: A single model answers hard questions fluently and hides where it is guessing. Decisions built on those answers inherit the guesses.
     el: Ένα μοντέλο απαντά σε δύσκολες ερωτήσεις με ευφράδεια και κρύβει πού μαντεύει. Όποια απόφαση στηρίζεται εκεί κληρονομεί τις εικασίες.
   built:
-    en: An eight-phase pipeline, from classifying and decomposing the question through deep reading, generation, critique and a stress test to synthesis. It routes to one of 24 reasoning methods, has models from rival labs check each other, and streams the run to a Next.js interface where every claim keeps its label and its record.
-    el: Ροή οκτώ φάσεων, από την ταξινόμηση και την ανάλυση της ερώτησης, μέσα από ανάγνωση, παραγωγή, κριτική και δοκιμή αντοχής, ως τη σύνθεση. Επιλέγει μία από 24 μεθόδους συλλογισμού, βάζει μοντέλα ανταγωνιστικών εργαστηρίων να ελέγχουν το ένα το άλλο, και μεταδίδει την εκτέλεση σε περιβάλλον Next.js όπου κάθε ισχυρισμός κρατά την ετικέτα και το ιστορικό του.
+    en: An eight-phase pipeline, from classifying and decomposing the question through deep reading, generation, critique and a stress test to synthesis. It routes to one of 24 reasoning methods and has models from rival labs check each other. The run streams to a Next.js interface where every claim keeps its label and its record.
+    el: Ροή οκτώ φάσεων, από την ταξινόμηση και την ανάλυση της ερώτησης, μέσα από ανάγνωση, παραγωγή, κριτική και δοκιμή αντοχής, ως τη σύνθεση. Επιλέγει μία από 24 μεθόδους συλλογισμού και βάζει μοντέλα ανταγωνιστικών εργαστηρίων να ελέγχουν το ένα το άλλο. Η εκτέλεση μεταδίδεται σε περιβάλλον Next.js όπου κάθε ισχυρισμός κρατά την ετικέτα και το ιστορικό του.
   stack: [Python 3.12, FastAPI, Next.js 16, Server-sent events]
   facts:
     - { value: "1,316", label: { en: commits since March 2026, el: commits από τον Μάρτιο 2026 } }
@@ -111,8 +111,8 @@
     en: A Julia library for Lyapunov exponents and chaos indicators that records whether each number can be trusted.
     el: Βιβλιοθήκη Julia για εκθέτες Lyapunov και δείκτες χάους που καταγράφει αν κάθε αριθμός είναι αξιόπιστος.
   problem:
-    en: Chaos indicators are sensitive to round-off, so two estimators can disagree and neither says why. Published results are hard to reproduce.
-    el: Οι δείκτες χάους είναι ευαίσθητοι στη στρογγυλοποίηση, οπότε δύο εκτιμητές διαφωνούν χωρίς κανείς να εξηγεί γιατί. Τα δημοσιευμένα αποτελέσματα αναπαράγονται δύσκολα.
+    en: Chaos indicators are sensitive to round-off, so two estimators can disagree and neither says why. Results computed this way are hard to reproduce.
+    el: Οι δείκτες χάους είναι ευαίσθητοι στη στρογγυλοποίηση, οπότε δύο εκτιμητές διαφωνούν χωρίς κανείς να εξηγεί γιατί. Αποτελέσματα που υπολογίζονται έτσι αναπαράγονται δύσκολα.
   built:
     en: Several estimators run on the same orbits of symplectic maps in Float64, Double64 or BigFloat, on a CPU or a CUDA GPU. Every run stores the residuals that show whether it holds, and releases are archived with a DOI.
     el: Πολλοί εκτιμητές τρέχουν στις ίδιες τροχιές συμπλεκτικών απεικονίσεων σε Float64, Double64 ή BigFloat, σε CPU ή GPU CUDA. Κάθε εκτέλεση αποθηκεύει τα υπόλοιπα που δείχνουν αν στέκει, και οι εκδόσεις αρχειοθετούνται με DOI.
@@ -137,8 +137,8 @@
     en: An open-data study of Greece’s population against Europe, where every number must trace to its source.
     el: Ανοιχτή μελέτη δεδομένων για τον πληθυσμό της Ελλάδας σε σύγκριση με την Ευρώπη, όπου κάθε αριθμός οφείλει να έχει πηγή.
   problem:
-    en: Public debate on Greek demographics runs on numbers nobody can check. Charts are copied without source, year or definition.
-    el: Η δημόσια συζήτηση για το δημογραφικό στηρίζεται σε αριθμούς που κανείς δεν ελέγχει. Τα γραφήματα αντιγράφονται χωρίς πηγή, έτος ή ορισμό.
+    en: Public debate on Greek demographics often runs on numbers without a source. Charts are copied without source, year or definition.
+    el: Η δημόσια συζήτηση για το δημογραφικό στηρίζεται συχνά σε αριθμούς χωρίς πηγή. Τα γραφήματα αντιγράφονται χωρίς πηγή, έτος ή ορισμό.
   built:
     en: A reproducible Python pipeline, projections, and editorial charts in Observable Plot and Quarto with a shared design system. The build fails if any figure lacks a traceable source. Charts are tested visually in light, dark and print.
     el: Αναπαραγώγιμη ροή σε Python, προβολές και γραφήματα έκδοσης σε Observable Plot και Quarto με κοινό σύστημα σχεδίασης. Το build αποτυγχάνει αν οποιοσδήποτε αριθμός δεν έχει ανιχνεύσιμη πηγή. Τα γραφήματα ελέγχονται οπτικά σε φωτεινό, σκοτεινό και εκτυπωτικό θέμα.
@@ -166,8 +166,8 @@
     en: Converters that make print files are unrepeatable, and a vendor rejection months later is impossible to trace. Worse, some quietly alter the author’s text.
     el: Οι μετατροπείς που φτιάχνουν αρχεία εκτύπωσης δεν επαναλαμβάνονται, και μια απόρριψη από τον πάροχο μήνες μετά δεν εντοπίζεται. Χειρότερα, κάποιοι αλλάζουν σιωπηλά το κείμενο του συγγραφέα.
   built:
-    en: A content-addressed pipeline whose graph is derived from what each stage declares. Pages are composed against trim profiles for KDP, IngramSpark, Lulu and Greek formats, then prepressed to PDF/X-1a. Two gates cannot be bypassed, text integrity and preflight, and neither has an override flag. A multi-tenant API and worker fleet run it in production shape.
-    el: Ροή με διευθυνσιοδότηση περιεχομένου, όπου ο γράφος προκύπτει από όσα δηλώνει κάθε στάδιο. Οι σελίδες στήνονται με προφίλ διαστάσεων για KDP, IngramSpark, Lulu και ελληνικά σχήματα, και περνούν σε PDF/X-1a. Δύο έλεγχοι δεν παρακάμπτονται, ακεραιότητα κειμένου και preflight, και κανένας δεν έχει διακόπτη. Ένα API πολλών πελατών με στόλο workers το τρέχει όπως σε παραγωγή.
+    en: A content-addressed pipeline whose graph is derived from what each stage declares. Pages are composed against trim profiles for KDP, IngramSpark, Lulu and Greek formats, then prepressed to PDF/X-1a. Two gates cannot be bypassed, text integrity and preflight, and neither has an override flag. It is built as a multi-tenant API with a fleet of workers.
+    el: Ροή με διευθυνσιοδότηση περιεχομένου, όπου ο γράφος προκύπτει από όσα δηλώνει κάθε στάδιο. Οι σελίδες στήνονται με προφίλ διαστάσεων για KDP, IngramSpark, Lulu και ελληνικά σχήματα, και περνούν σε PDF/X-1a. Δύο έλεγχοι δεν παρακάμπτονται, ακεραιότητα κειμένου και preflight, και κανένας δεν έχει διακόπτη. Είναι χτισμένη ως API πολλών πελατών με στόλο workers.
   stack: [TypeScript, Node 22, Python 3.12, Rust, Postgres, Docker]
   facts:
     - { value: "176", label: { en: commits, el: commits } }
@@ -186,8 +186,8 @@
     en: An AI editorial assistant for publishing houses that writes a structured report and leaves the verdict to the editor.
     el: Βοηθός επιμέλειας με ΤΝ για εκδοτικούς οίκους που γράφει δομημένη αναφορά και αφήνει την κρίση στον επιμελητή.
   problem:
-    en: Publishers receive more manuscripts than editors can read. Tools that score or reject manuscripts automatically are wrong often enough to be dangerous.
-    el: Οι εκδότες λαμβάνουν περισσότερα χειρόγραφα απ’ όσα προλαβαίνουν να διαβάσουν οι επιμελητές. Τα εργαλεία που βαθμολογούν ή απορρίπτουν αυτόματα κάνουν λάθος αρκετά συχνά ώστε να είναι επικίνδυνα.
+    en: Publishers receive more manuscripts than editors can read. Tools that score or reject manuscripts automatically take the decision away from the editor.
+    el: Οι εκδότες λαμβάνουν περισσότερα χειρόγραφα απ’ όσα προλαβαίνουν να διαβάσουν οι επιμελητές. Τα εργαλεία που βαθμολογούν ή απορρίπτουν αυτόματα παίρνουν την απόφαση από τον επιμελητή.
   built:
     en: A multi-tenant service that reads an essay or book and reports on language and style, structure and argument, metadata and positioning, and a light integrity check. By design it gives no accept or reject verdict, no quality score and no AI-detection result. Invite-only accounts, Stripe credits and row-level security in Postgres.
     el: Υπηρεσία πολλών πελατών που διαβάζει δοκίμιο ή βιβλίο και αναφέρει γλώσσα και ύφος, δομή και επιχειρηματολογία, μεταδεδομένα και τοποθέτηση, και έναν ελαφρύ έλεγχο ακεραιότητας. Εκ σχεδιασμού δεν δίνει ετυμηγορία, βαθμό ποιότητας ή ανίχνευση ΤΝ. Λογαριασμοί με πρόσκληση, μονάδες μέσω Stripe και ασφάλεια γραμμών στην Postgres.
@@ -235,8 +235,8 @@
     en: Barcode generators online produce images with the wrong size, no quiet zone or fonts the printer does not have.
     el: Οι γεννήτριες στο διαδίκτυο βγάζουν εικόνες με λάθος μέγεθος, χωρίς περιθώριο ησυχίας ή με γραμματοσειρές που το τυπογραφείο δεν έχει.
   built:
-    en: The script validates the number, converts ISBN-10, follows GS1 quiet zones and sizes, supports the EAN-5 price add-on, and outputs outlined vector art grouped as one object, so nothing depends on fonts at the printer.
-    el: Το script ελέγχει τον αριθμό, μετατρέπει ISBN-10, τηρεί τα περιθώρια και τα μεγέθη του GS1, υποστηρίζει το πρόσθετο τιμής EAN-5 και βγάζει διανυσματικό σχέδιο σε περιγράμματα, ομαδοποιημένο, ώστε τίποτα να μην εξαρτάται από γραμματοσειρές στο τυπογραφείο.
+    en: The script validates the number, converts ISBN-10, follows GS1 quiet zones and sizes, and supports the EAN-5 price add-on. It outputs outlined vector art grouped as one object, so nothing depends on fonts at the printer.
+    el: Το script ελέγχει τον αριθμό, μετατρέπει ISBN-10, τηρεί τα περιθώρια και τα μεγέθη του GS1, και υποστηρίζει το πρόσθετο τιμής EAN-5. Βγάζει διανυσματικό σχέδιο σε περιγράμματα, ομαδοποιημένο, ώστε τίποτα να μην εξαρτάται από γραμματοσειρές στο τυπογραφείο.
   stack: [ExtendScript, Adobe InDesign]
   facts:
     - { value: "2", label: { en: "standards, ISBN and ISMN", el: "πρότυπα, ISBN και ISMN" } }
@@ -279,8 +279,8 @@
     en: Code written by one model and judged by the same model passes its own review. Without a deterministic check underneath, quality is whatever the model says it is.
     el: Κώδικας που γράφει ένα μοντέλο και κρίνει το ίδιο μοντέλο περνά τον δικό του έλεγχο. Χωρίς ντετερμινιστικό έλεγχο από κάτω, ποιότητα είναι ό,τι πει το μοντέλο.
   built:
-    en: An async orchestrator that decomposes a project, routes each task to a model from a pool of more than fifty across fifteen providers, and loops generate, critique, revise and evaluate. A deterministic gate sits under the model scoring. Modes for website generation, codebase analysis and changes with rollback.
-    el: Ασύγχρονος ενορχηστρωτής που αναλύει ένα έργο, στέλνει κάθε εργασία σε μοντέλο από πάνω από πενήντα, σε δεκαπέντε παρόχους, και επαναλαμβάνει παραγωγή, κριτική, αναθεώρηση και αξιολόγηση. Ένας ντετερμινιστικός έλεγχος βρίσκεται κάτω από τη βαθμολογία των μοντέλων. Λειτουργίες για παραγωγή ιστοτόπων, ανάλυση κώδικα και αλλαγές με επαναφορά.
+    en: An async orchestrator that decomposes a project, routes each task to a model from a pool of more than fifty across fifteen providers. Each task loops through generate, critique, revise and evaluate. A deterministic gate sits under the model scoring. Modes for website generation, codebase analysis and changes with rollback.
+    el: Ασύγχρονος ενορχηστρωτής που αναλύει ένα έργο, στέλνει κάθε εργασία σε μοντέλο από πάνω από πενήντα, σε δεκαπέντε παρόχους. Κάθε εργασία περνά ξανά και ξανά από παραγωγή, κριτική, αναθεώρηση και αξιολόγηση. Ένας ντετερμινιστικός έλεγχος βρίσκεται κάτω από τη βαθμολογία των μοντέλων. Λειτουργίες για παραγωγή ιστοτόπων, ανάλυση κώδικα και αλλαγές με επαναφορά.
   stack: [Python, asyncio, import-linter, OpenTelemetry, SQLite]
   facts:
     - { value: "836", label: { en: commits, el: commits } }
@@ -296,14 +296,14 @@
   years: "2026"
   status: { en: Polished, el: Ώριμο }
   summary:
-    en: An autonomous agent framework that plans, acts with sandboxed tools and checks its own work, with every step on record.
-    el: Πλαίσιο αυτόνομων πρακτόρων που σχεδιάζει, δρα με απομονωμένα εργαλεία και ελέγχει τη δουλειά του, με κάθε βήμα καταγεγραμμένο.
+    en: An autonomous agent framework that plans, acts with sandboxed tools and records every step for a person to inspect.
+    el: Πλαίσιο αυτόνομων πρακτόρων που σχεδιάζει, δρα με απομονωμένα εργαλεία και καταγράφει κάθε βήμα για να το ελέγξει ένας άνθρωπος.
   problem:
-    en: Agents that act without a record cannot be inspected, resumed or trusted with real work.
-    el: Πράκτορες που δρουν χωρίς αρχείο δεν ελέγχονται, δεν συνεχίζονται και δεν τους εμπιστεύεσαι πραγματική δουλειά.
+    en: Agents that act without a record leave nothing to audit, and a failed run has to start over.
+    el: Πράκτορες που δρουν χωρίς αρχείο δεν αφήνουν τίποτα για έλεγχο, και μια αποτυχημένη εκτέλεση ξεκινά από την αρχή.
   built:
-    en: Event-sourced runs that can be inspected, resumed or exported; a hexagonal architecture with CQRS; four interfaces, web, command line, terminal and MCP server; and gateways for Telegram, Slack, WhatsApp, Signal and email.
-    el: Εκτελέσεις με πηγή γεγονότων που ελέγχονται, συνεχίζονται ή εξάγονται· εξαγωνική αρχιτεκτονική με CQRS· τέσσερα περιβάλλοντα, web, γραμμή εντολών, τερματικό και διακομιστής MCP· και πύλες για Telegram, Slack, WhatsApp, Signal και email.
+    en: Event-sourced runs that can be inspected, resumed or exported; a hexagonal architecture with CQRS; four interfaces (web, command line, terminal and MCP server); and gateways for Telegram, Slack, WhatsApp, Signal and email.
+    el: Εκτελέσεις με πηγή γεγονότων που ελέγχονται, συνεχίζονται ή εξάγονται· εξαγωνική αρχιτεκτονική με CQRS· τέσσερα περιβάλλοντα (web, γραμμή εντολών, τερματικό και διακομιστής MCP)· και πύλες για Telegram, Slack, WhatsApp, Signal και email.
   stack: [Python 3.12, FastAPI, Next.js, Docker]
   facts:
     - { value: "1,354", label: { en: commits, el: commits } }
@@ -372,8 +372,8 @@
     en: Two clinic locations, opening hours that change by day, and pet owners searching on their phones in a hurry.
     el: Δύο ιατρεία, ωράριο που αλλάζει ανά μέρα, και ιδιοκτήτες ζώων που ψάχνουν βιαστικά από το κινητό.
   built:
-    en: A fast static site in Greek with services, both locations, articles, a live open-or-closed notice and one-tap calling.
-    el: Γρήγορος στατικός ιστότοπος στα ελληνικά με υπηρεσίες, τα δύο ιατρεία, άρθρα, ένδειξη ανοιχτό ή κλειστό σε πραγματικό χρόνο και κλήση με ένα πάτημα.
+    en: A static site in Greek with services, both locations, articles, a live open-or-closed notice and one-tap calling.
+    el: Στατικός ιστότοπος στα ελληνικά με υπηρεσίες, τα δύο ιατρεία, άρθρα, ένδειξη ανοιχτό ή κλειστό σε πραγματικό χρόνο και κλήση με ένα πάτημα.
   stack: [TypeScript, Vercel]
   repo: https://github.com/georgehadji/Veterinarian
   repoPublic: false
@@ -414,8 +414,8 @@
     en: Worried parents arrive with a symptom, not a diagnosis, and need to know quickly whether to call.
     el: Οι ανήσυχοι γονείς έρχονται με ένα σύμπτωμα, όχι διάγνωση, και θέλουν να ξέρουν γρήγορα αν πρέπει να τηλεφωνήσουν.
   built:
-    en: A Greek site that starts from the parent’s concern, a list of everyday signs each linking to the page that explains it, then services, the centre and articles.
-    el: Ελληνικός ιστότοπος που ξεκινά από την ανησυχία του γονιού, μια λίστα καθημερινών σημαδιών που οδηγεί η καθεμία στη σελίδα που το εξηγεί, και έπειτα υπηρεσίες, το κέντρο και άρθρα.
+    en: "A Greek site that starts from the parent’s concern: a list of everyday signs each linking to the page that explains it, then services, the centre and articles."
+    el: "Ελληνικός ιστότοπος που ξεκινά από την ανησυχία του γονιού: μια λίστα καθημερινών σημαδιών που οδηγεί η καθεμία στη σελίδα που το εξηγεί, και έπειτα υπηρεσίες, το κέντρο και άρθρα."
   stack: [TypeScript, Vercel]
   repo: https://github.com/georgehadji/Logotherapy
   repoPublic: false
