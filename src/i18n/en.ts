@@ -21,7 +21,7 @@ export default {
     open: 'About Polytone',
   },
   work: {
-    h2: 'Twenty-three projects, five kinds',
+    h2: 'Twenty-five projects, five kinds',
     table: 'Index',
     areas: { ai: 'AI apps', apps: 'Apps', android: 'Android apps', web: 'Websites', science: 'Scientific research' },
     all: 'All',
@@ -41,7 +41,7 @@ export default {
       'Polytonic Greek writes many marks above its letters. The studio’s work comes in five kinds, with one habit: the machine proposes, a person checks.',
     facts: { since: 'Building since', sinceValue: 'February 2026', langs: 'Works in', langsValue: 'Greek and English', reach: 'Reach', reachValue: 'Email, any day' },
   },
-  gallery: { h2: 'Made here', all: 'All twenty-three in the index' },
+  gallery: { h2: 'Made here', all: 'All twenty-five in the index' },
   contact: {
     h2: 'Write to the studio',
     lead: 'Say what you need built, for whom, and by when.',

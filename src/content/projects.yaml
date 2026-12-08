@@ -535,3 +535,49 @@
   repo: https://github.com/georgehadji/semantic-paper-search
   repoPublic: true
   image: { src: /images/paper-search.webp, alt: { en: "The same question answered by semantic search and by BM25, side by side", el: "Η ίδια ερώτηση απαντημένη από σημασιολογική αναζήτηση και από BM25, δίπλα δίπλα" } }
+
+- id: lessons
+  title: { en: Mathiteia, el: Μαθητεία }
+  area: ai
+  order: 24
+  years: "2026"
+  status: { en: Working prototype, el: Λειτουργικό πρωτότυπο }
+  summary:
+    en: A teaching copilot for private tutors that writes examples and exercises fitted to each student, from primary school to the final year of secondary.
+    el: Βοηθός διδασκαλίας για καθηγητές ιδιαιτέρων που γράφει παραδείγματα και ασκήσεις στα μέτρα κάθε μαθητή, από το Δημοτικό ως το Λύκειο.
+  problem:
+    en: A tutor knows that a student who plays football will follow a problem about football. Writing a fresh, correct set like that for every student and every lesson takes hours.
+    el: Ο καθηγητής ξέρει ότι ένας μαθητής που παίζει ποδόσφαιρο θα παρακολουθήσει ένα πρόβλημα για το ποδόσφαιρο. Το να γράφει κάθε φορά ένα καινούριο, σωστό σετ για κάθε μαθητή και κάθε μάθημα θέλει ώρες.
+  built:
+    en: "The tutor picks a topic from the curriculum, the kind of material and the difficulty; the app links it to the student’s interests, known mistakes and missing prerequisites. A model from another maker checks every solution separately. The tutor can see exactly what goes to the model, and approves each item before it is used."
+    el: "Ο καθηγητής διαλέγει θέμα από την ύλη, είδος υλικού και δυσκολία· η εφαρμογή το συνδέει με τα ενδιαφέροντα του μαθητή, τα γνωστά του λάθη και τα προαπαιτούμενα που λείπουν. Μοντέλο άλλου κατασκευαστή ελέγχει χωριστά κάθε λύση. Ο καθηγητής βλέπει ακριβώς τι στέλνεται στο μοντέλο και εγκρίνει κάθε στοιχείο πριν χρησιμοποιηθεί."
+  stack: [TypeScript, Node.js, OpenRouter, Claude]
+  facts:
+    - { value: "3", label: { en: "school levels: primary, lower and upper secondary", el: "βαθμίδες: Δημοτικό, Γυμνάσιο, Λύκειο" } }
+    - { value: "2", label: { en: "models per set: one writes, another checks", el: "μοντέλα ανά σετ: ένα γράφει, άλλο ελέγχει" } }
+  repo: https://github.com/georgehadji/Lessons
+  repoPublic: false
+  image: { src: /images/lessons-form.webp, alt: { en: "Mathiteia’s form for new material, with a sample student: topic, prerequisites, kind, difficulty and the independent check", el: "Η φόρμα νέου υλικού της Μαθητείας, με δείγμα μαθητή: θέμα, προαπαιτούμενα, είδος, δυσκολία και ο ανεξάρτητος έλεγχος" } }
+
+- id: synaxaristis
+  title: { en: Synaxaristis, el: Συναξαριστής }
+  area: ai
+  order: 25
+  years: "2026"
+  status: { en: In development, el: Σε ανάπτυξη }
+  summary:
+    en: Turns the Great Synaxaristis, the lives of the saints for each day of the year, into Greek reading videos.
+    el: Μετατρέπει τον Μέγα Συναξαριστή, τους βίους των αγίων για κάθε ημέρα του χρόνου, σε βίντεο ανάγνωσης στα ελληνικά.
+  problem:
+    en: The Synaxaristis is written in katharevousa with polytonic accents. No text-to-speech voice reads it acceptably, so the text never reaches people who would listen to it.
+    el: Ο Συναξαριστής είναι γραμμένος σε καθαρεύουσα με πολυτονικό. Καμία φωνή μηχανής δεν τον διαβάζει αποδεκτά, οπότε το κείμενο δεν φτάνει σε όσους θα τον άκουγαν.
+  built:
+    en: "A pipeline in stages, one saint’s entry at a time. The text is collected, then rendered into demotic Greek, keeping names, meaning and scripture quotations; titles never pass through the model. Voices were compared by ear on the same passages before choosing. Reading, video and a publishing step that waits for approval come next."
+    el: "Μια ροή σε στάδια, μία εγγραφή αγίου τη φορά. Το κείμενο συλλέγεται και μετά αποδίδεται σε δημοτική, με τα ονόματα, το νόημα και τα αγιογραφικά χωρία να μένουν· οι τίτλοι δεν περνούν ποτέ από το μοντέλο. Οι φωνές συγκρίθηκαν με ακρόαση στα ίδια αποσπάσματα πριν από την επιλογή. Ακολουθούν η ανάγνωση, το βίντεο και ένα βήμα δημοσίευσης που περιμένει έγκριση."
+  stack: [Python, Gemini, text-to-speech]
+  facts:
+    - { value: "2,510", label: { en: entries collected, el: εγγραφές συλλέχθηκαν } }
+    - { value: "5", label: { en: stages, each checked by a person, el: στάδια, το καθένα με ανθρώπινο έλεγχο } }
+  repo: https://github.com/georgehadji/Synaxaristis
+  repoPublic: true
+  image: { src: /images/synaxaristis-demotic.webp, alt: { en: "The life of Saint Achillas: the polytonic katharevousa source beside its demotic rendering", el: "Ο βίος του Οσίου Αχιλλά: η πολυτονική καθαρεύουσα της πηγής δίπλα στην απόδοση σε δημοτική" } }
