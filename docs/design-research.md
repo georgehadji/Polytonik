@@ -147,6 +147,11 @@ Artifacts: `.taste-skill/before/` (screenshots), `.taste-skill/research/` (direc
 - Principle statement replaced by "Why the marks" (one sentence, three facts). Gallery frames 3:4 → 4:3.
 - Inspector after: home en/el 0 FAIL, 4 WARN (size-count 10, no-footage, font-not-dealt, long-pin at 3 screens).
 
+- Accessibility pass: inactive panels are hidden with `clip-path` instead of `visibility: hidden`, so screen
+  readers read all five panels; focus inside a panel switches to the flow layout. The inspector now reports
+  `covered-text` (and `pinned-over-picture`) at 1440 for text inside the clipped panels. The screenshots show
+  no overlap: the check reads element boxes and does not account for `clip-path`. Defended as a false positive.
+
 Critique, round 2:
 ```
 Seen in one second: POLY / TONIK at opposite corners, "AI for human beings." in mint, a real scanned page.

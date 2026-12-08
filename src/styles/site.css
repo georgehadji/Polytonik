@@ -126,13 +126,13 @@ p { text-wrap: pretty; }
   .js:not(.kbd) .story .monument .l2 { right: var(--margin); bottom: 16px; }
   .js:not(.kbd) .story .panels { position: absolute; left: var(--margin); right: var(--margin); top: calc(var(--navh) + var(--box) + 28px); bottom: calc(var(--box) + 36px); }
   .js:not(.kbd) .story .step {
-    position: absolute; inset: 0; padding: 0; opacity: 0; transform: translateY(20px); visibility: hidden;
-    transition: opacity 450ms var(--ease-out), transform 600ms var(--ease-out), visibility 0s linear 450ms;
+    position: absolute; inset: 0; padding: 0; opacity: 0; transform: translateY(20px); clip-path: inset(0 0 100% 0);
+    transition: opacity 450ms var(--ease-out), transform 600ms var(--ease-out), clip-path 0s linear 450ms;
   }
   .js:not(.kbd) .story .frame { height: 100%; }
   .js:not(.kbd) .pin[data-on='all'] .step[data-step='all'], .js:not(.kbd) .pin[data-on='ai'] .step[data-step='ai'],
   .js:not(.kbd) .pin[data-on='apps'] .step[data-step='apps'], .js:not(.kbd) .pin[data-on='web'] .step[data-step='web'],
-  .js:not(.kbd) .pin[data-on='science'] .step[data-step='science'] { opacity: 1; transform: none; visibility: visible; transition-delay: 0s; }
+  .js:not(.kbd) .pin[data-on='science'] .step[data-step='science'] { opacity: 1; transform: none; clip-path: none; transition-delay: 0s; }
   .js:not(.kbd) .story .track { display: block; }
   .js:not(.kbd) .story .track > div { height: 50svh; }
 }
@@ -148,7 +148,7 @@ p { text-wrap: pretty; }
 .tabs { display: flex; flex-wrap: wrap; gap: 4px 22px; margin-top: 24px; }
 .tabs button { font: inherit; font-size: var(--step-small); background: none; border: 0; padding: 8px 0; min-height: 44px; color: var(--dark-muted); cursor: pointer; text-decoration: underline 2px transparent; text-underline-offset: 0.35em; transition: color 160ms, text-decoration-color 160ms; }
 .tabs button:hover { color: var(--dark-ink); }
-.tabs button[aria-selected='true'] { color: var(--dark-ink); text-decoration-color: var(--accent); }
+.tabs button[aria-pressed='true'] { color: var(--dark-ink); text-decoration-color: var(--accent); }
 .toggles { display: grid; grid-template-columns: 1fr 1fr; margin-top: 16px; }
 .toggles button { min-height: 56px; font: inherit; border: 0; cursor: pointer; text-align: left; padding: 0 18px; background: #343434; color: var(--dark-ink); transition: background-color 160ms, transform 160ms var(--ease-out); }
 .toggles button:hover { background: #404040; }

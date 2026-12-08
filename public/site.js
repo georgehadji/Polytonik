@@ -27,6 +27,8 @@
     addEventListener('scroll', () => { if (!queued) { queued = true; requestAnimationFrame(pick); } }, { passive: true });
     // Keyboard visitors get the panels in normal flow, so every link and control is reachable.
     addEventListener('keydown', (e) => { if (e.key === 'Tab') document.documentElement.classList.add('kbd'); });
+    // Screen readers can move focus into a panel without Tab; give them the flow layout too.
+    pin.addEventListener('focusin', () => document.documentElement.classList.add('kbd'));
     pick();
   }
 
@@ -41,7 +43,7 @@
       p.classList.remove('morph'); void p.offsetWidth; p.classList.add('morph');
     };
     for (const tab of $$('[data-tab]', demo)) tab.addEventListener('click', () => {
-      for (const t of $$('[data-tab]', demo)) t.setAttribute('aria-selected', String(t === tab));
+      for (const t of $$('[data-tab]', demo)) t.setAttribute('aria-pressed', String(t === tab));
       for (const p of $$('.passage', demo)) p.hidden = p.dataset.passage !== tab.dataset.tab;
       show();
     });

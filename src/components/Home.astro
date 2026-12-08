@@ -71,8 +71,8 @@ const tokens = (p: (typeof passages)[number]) => {
         <div class="say">
           <h2 id="st-apps" data-reveal><span class="m" aria-hidden="true">{marks.apps.char}</span>{s.work.areas.apps}</h2>
           <p data-reveal style="--r:1">{s.demo.intro}</p>
-          <div class="tabs" role="tablist" aria-label={s.demo.h2} data-reveal style="--r:2">
-            {passages.map((p, n) => <button type="button" role="tab" aria-selected={n === 0 ? 'true' : 'false'} data-tab={p.id}>{p.author[lang].split(',')[0]}</button>)}
+          <div class="tabs" role="group" aria-label={s.demo.h2} data-reveal style="--r:2">
+            {passages.map((p, n) => <button type="button" aria-pressed={n === 0 ? 'true' : 'false'} data-tab={p.id}>{p.author[lang].split(',')[0]}</button>)}
           </div>
           <div class="toggles" data-reveal style="--r:3">
             <button type="button" data-show="mono" aria-pressed="false">{s.demo.mono}</button>
@@ -81,13 +81,13 @@ const tokens = (p: (typeof passages)[number]) => {
           <p class="more" data-reveal style="--r:4"><a class="link" href={href(lang, '/work/polytone/')}>{s.demo.open}</a></p>
         </div>
         <figure class="frame plate" data-reveal style="--r:1">
-          <div>
+          <div aria-live="polite">
             {passages.map((p, n) => (
               <div class="passage" data-passage={p.id} hidden={n !== 0}>
                 <p class="greek" lang="el">{tokens(p).map((t, i) => t.mono
                   ? <span class={t.flag ? 'w flag' : 'w'} data-mono={t.mono} data-poly={t.t} style={`--k:${i}`}>{t.t}</span>
                   : t.t)}</p>
-                <figcaption class="src">{p.author[lang]}</figcaption>
+                <p class="src">{p.author[lang]}</p>
               </div>
             ))}
           </div>
