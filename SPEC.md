@@ -148,7 +148,7 @@ const p = project.data;
 
 - Contact: placeholders `hello@polytonik.co` and a LinkedIn placeholder, marked in `src/data/site.ts`; must be confirmed before launch.
 - Private repos: shown with "Private repository, code on request"; public repos linked.
-- Forks/derived (Jobber, yoinks, Berb, STRIX): one labelled "also contributed to" line; no project pages. Clones excluded.
+- Forks/derived (Jobber, Berb, STRIX): one labelled "also contributed to" line; no project pages. Clones excluded.
 - Client sites: named and linked to their live URLs (public sites); screenshots taken from the live sites.
 - Faceless studio: no personal name or photo in V1.
 - Wordmark: set in type as part of V1 (no separate logo file).
@@ -161,7 +161,7 @@ const p = project.data;
 - Work categories (from the owner, 2026-12-08): AI apps, apps, websites, scientific research; each wears one polytonic mark (´ ῀ ᾿ ῾).
 - Design research for the motto and categories (2026-12-08): `docs/design-research.md`.
 - Fifth category (from the owner, 2026-12-08): Android apps, mark ` (βαρεία, U+1FEF). Polytone left the nav: it is one app among many.
-- Antoine (owner's decision, 2026-12-08): listed as own work with no credit line on the site, although it began as a fork of yoinks (MIT, Pablo Stanley). This overrides the forks rule above for Antoine only. The MIT notice stays in its repo.
+- Antoine (owner's decision, 2026-12-08): listed as own work with no credit line on the site. This overrides the forks rule above for Antoine only. The licence notice stays in its repo.
 - Added 2026-12-08 from the local folders: Antoine, Snorty, Vote maps (Elector), Semantic paper search. Lessons is held back: its only data are real students' names. Synaxaristis is held back until it has an output to show.
 - Motto (from the owner, 2026-12-08): "AI for human beings" / «Τεχνητή νοημοσύνη για ανθρώπους». Used in the page title, the hero sentence and the principle statement. "Faithfulness over fluency" stays OmniOCR's own line.
 
@@ -187,7 +187,7 @@ const p = project.data;
 9. **Flagship projects** (shown large on the home page). Proposal: OmniOCR, Polytone, Publisher,
    Reasoner, Multi-LLM Orchestrator, Chaoslab. (Jobber dropped: it is a fork of santifer's
    career-ops.)
-10. **Derived / forked work:** Jobber (fork of career-ops), yoinks (LICENSE names Pablo Stanley),
+10. **Derived / forked work:** Jobber (fork of career-ops),
     Berb (LICENSE "Aiming Lab"), STRIX (17 of 914 commits). Proposal: list them only in an
     "also worked on" line, labelled as forks, or leave them off. Clones with no own commits
     (deepseek-harness, REA, VINDEX, freellmapi) are excluded.

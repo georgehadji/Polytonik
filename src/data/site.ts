@@ -7,6 +7,5 @@ export const site = {
     { name: 'Jobber', note: { en: 'fork of career-ops', el: 'fork του career-ops' } },
     { name: 'STRIX', note: { en: 'fork of usestrix/strix', el: 'fork του usestrix/strix' } },
     { name: 'Berb', note: { en: 'built on Aiming Lab code', el: 'βασισμένο σε κώδικα του Aiming Lab' } },
-    { name: 'yoinks', note: { en: 'derived work', el: 'παράγωγο έργο' } },
   ],
 };

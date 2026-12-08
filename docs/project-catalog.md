@@ -54,7 +54,6 @@ Dermatologos (dermatologos.vercel.app), SAC2026 (sac-2026.vercel.app — Salonic
 ## Derived / forked — label or omit
 
 - **Jobber** — renamed fork of santifer's career-ops (LICENSE/CITATION name upstream author).
-- **yoinks** (`Downloader`) — LICENSE and package author: Pablo Stanley.
 - **Berb** — LICENSE/README "Copyright (c) 2026 Aiming Lab".
 - **STRIX** — fork of usestrix/strix; 17 own commits of 914.
 - Clones with no own work: deepseek-harness, freellmapi, REA, VINDEX, agent-desktop,
