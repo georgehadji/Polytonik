@@ -359,8 +359,8 @@
   repoPublic: false
   image: { src: /images/stemteacher-og.webp, alt: { en: STEMTeacher title card with a parabola, el: Κάρτα τίτλου του STEMTeacher με μια παραβολή } }
 
-- id: vlachavas-vet
-  title: { en: Vlachavas veterinary clinic, el: Κτηνιατρείο Βλαχάβας }
+- id: papadakis-vet
+  title: { en: Papadakis veterinary clinic, el: Κτηνιατρείο Παπαδάκη }
   area: web
   order: 16
   years: "2026"
@@ -378,7 +378,7 @@
   repo: https://github.com/georgehadji/Veterinarian
   repoPublic: false
   live: https://ktiniatreio-vlachavas.vercel.app/
-  image: { src: /images/ktiniatreio-vlachavas.webp, alt: { en: Home page of the Vlachavas veterinary clinic website, el: Αρχική σελίδα του ιστοτόπου του Κτηνιατρείου Βλαχάβας } }
+  image: { src: /images/ktiniatreio-papadaki.webp, alt: { en: Home page of the Papadakis veterinary clinic website, el: Αρχική σελίδα του ιστοτόπου του Κτηνιατρείου Παπαδάκη } }
 
 - id: dermatologos
   title: { en: "Dermatology practice, Peraia", el: Δερματολογικό ιατρείο Περαίας }
@@ -408,8 +408,8 @@
   years: "2026"
   status: { en: Live, el: Σε λειτουργία }
   summary:
-    en: Website for a speech therapist for infants, children and teenagers in Nea Michaniona, Thessaloniki.
-    el: Ιστότοπος για λογοθεραπεύτρια βρεφών, παιδιών και εφήβων στη Νέα Μηχανιώνα Θεσσαλονίκης.
+    en: Website for a speech therapist for infants, children and teenagers in Kalamaria, Thessaloniki.
+    el: Ιστότοπος για λογοθεραπεύτρια βρεφών, παιδιών και εφήβων στην Καλαμαριά Θεσσαλονίκης.
   problem:
     en: Worried parents arrive with a symptom, not a diagnosis, and need to know quickly whether to call.
     el: Οι ανήσυχοι γονείς έρχονται με ένα σύμπτωμα, όχι διάγνωση, και θέλουν να ξέρουν γρήγορα αν πρέπει να τηλεφωνήσουν.
@@ -420,7 +420,7 @@
   repo: https://github.com/georgehadji/Logotherapy
   repoPublic: false
   live: https://logotherapeia-mpatsikosta.vercel.app/
-  image: { src: /images/logotherapeia-mpatsikosta.webp, alt: { en: Home page of the speech therapy website, el: Αρχική σελίδα του ιστοτόπου λογοθεραπείας } }
+  image: { src: /images/logotherapeia-dimitriou.webp, alt: { en: Home page of the speech therapy website, el: Αρχική σελίδα του ιστοτόπου λογοθεραπείας } }
 
 - id: salonica-cup
   title: { en: Salonica Armwrestling Cup 2026, el: Salonica Armwrestling Cup 2026 }

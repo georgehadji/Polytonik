@@ -31,7 +31,7 @@ export default {
     caption: 'From the studio',
     intro: { img: 'A polytonic page from a book on the Byzantine monuments of Thessaloniki, as OmniOCR reads it' },
     ai: { p: 'Reasoner puts a hard question to rival models and labels every claim verified, hypothesis or unresolved. You decide what to trust.', more: 'About Reasoner', img: 'Reasoner: an answer whose claims each carry a label' },
-    web: { p: 'Live websites for a vet, a dermatologist, a speech therapist and an armwrestling cup in Thessaloniki. Written for the people who walk in.', more: 'The vet clinic site', img: 'Home page of the Vlachavas veterinary clinic website' },
+    web: { p: 'Live websites for a vet, a dermatologist, a speech therapist and an armwrestling cup in Thessaloniki. Written for the people who walk in.', more: 'The vet clinic site', img: 'Home page of the Papadakis veterinary clinic website' },
     science: { p: 'Kohortes sets Greece’s population against Europe’s. The build fails when a number cannot be traced to its source.', more: 'About Kohortes', img: 'Kohortes: the population pyramid of Greece, 2024 against 2001, with its source line' },
   },
   principle: {
