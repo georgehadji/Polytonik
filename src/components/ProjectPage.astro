@@ -28,7 +28,6 @@ const long = (t: string) => (t.length > 22 || Math.max(...t.split(' ').map((w) =
       <div class="act" data-reveal style="--r:2">
         <a class="btn" href={ask}>{s.project.ask}</a>
         {p.live && <a class="link" href={p.live}>{s.project.live}</a>}
-        {p.repo && p.repoPublic && <a class="link" href={p.repo}>{s.project.repo}</a>}
         <a class="link" href={href(lang, '/#work')}>{s.project.back}</a>
       </div>
     </header>
@@ -55,8 +54,6 @@ const long = (t: string) => (t.length > 22 || Math.max(...t.split(' ').map((w) =
         <dt>{s.project.years}</dt><dd>{p.years}</dd>
         <dt>{s.project.status}</dt><dd>{p.status[lang]}</dd>
         <dt>{s.project.stack}</dt><dd>{p.stack.join(', ')}</dd>
-        <dt>{s.project.repo}</dt>
-        <dd>{p.repo && p.repoPublic ? <a class="link" href={p.repo}>{p.repo.replace('https://', '')}</a> : s.project.repoPrivate}</dd>
         {p.live && <><dt>{s.project.live}</dt><dd><a class="link" href={p.live}>{p.live.replace(/^https:\/\/|\/$/g, '')}</a></dd></>}
       </dl>
     </section>

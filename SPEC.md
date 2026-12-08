@@ -148,6 +148,7 @@ const p = project.data;
 
 - Contact: placeholders `hello@polytonik.co` and a LinkedIn placeholder, marked in `src/data/site.ts`; must be confirmed before launch.
 - Private repos: shown with "Private repository, code on request"; public repos linked.
+  Superseded 2026-12-08 by the owner: the site links to no source code and no GitHub (no repo links, no GitHub in the footer, no "also contributed to" line). `repo` stays in the catalogue as an internal record.
 - Forks/derived (Jobber, Berb, STRIX): one labelled "also contributed to" line; no project pages. Clones excluded.
 - Client sites: named and linked to their live URLs (public sites); screenshots taken from the live sites.
 - Faceless studio: no personal name or photo in V1.

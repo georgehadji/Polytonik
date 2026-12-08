@@ -14,7 +14,6 @@ const flagships = (await getCollection('projects')).filter((p) => p.data.flagshi
   <div class="row grid">
     <ul class="places">
       <li><a href={`mailto:${site.email}`}>{site.email}</a></li>
-      <li><a href={site.github}>GitHub</a></li>
       <li><a href={site.linkedin}>LinkedIn</a></li>
     </ul>
     <div class="cols">
@@ -29,12 +28,6 @@ const flagships = (await getCollection('projects')).filter((p) => p.data.flagshi
         <ul>
           {flagships.map((p) => <li><a href={href(lang, `/work/${p.id}/`)}>{p.data.title[lang]}</a></li>)}
           <li><a href={otherLangPath(lang, Astro.url.pathname)} hreflang={other} lang={other}>{s.nav.lang}</a></li>
-        </ul>
-      </div>
-      <div>
-        <h3>{s.footer.also}</h3>
-        <ul>
-          {site.forks.map((f) => <li>{f.name}, {f.note[lang]}</li>)}
         </ul>
       </div>
     </div>

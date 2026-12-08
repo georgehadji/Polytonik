@@ -47,7 +47,7 @@ export default {
     lead: 'Say what you need built, for whom, and by when.',
     subject: 'A project for POLYTONIK',
   },
-  footer: { areas: 'Work', site: 'Site', elsewhere: 'Elsewhere', top: 'Back to top', legal: 'POLYTONIK. Site set in PN Syngramma, a POLYTONIK font.', also: 'Also contributed to' },
+  footer: { areas: 'Work', site: 'Site', elsewhere: 'Elsewhere', top: 'Back to top', legal: 'POLYTONIK. Site set in PN Syngramma, a POLYTONIK font.' },
   project: {
     back: 'All work',
     problem: 'The problem',
@@ -56,8 +56,6 @@ export default {
     status: 'Status',
     years: 'Years',
     area: 'Area',
-    repo: 'Source code',
-    repoPrivate: 'Private repository, code on request',
     live: 'Live site',
     next: 'Next project',
     ask: 'Ask about this project',

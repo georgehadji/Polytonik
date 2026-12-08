@@ -47,7 +47,7 @@ export default {
     lead: 'Γράψτε τι χρειάζεστε, για ποιον και ως πότε.',
     subject: 'Ένα έργο για το POLYTONIK',
   },
-  footer: { areas: 'Έργα', site: 'Ιστότοπος', elsewhere: 'Αλλού', top: 'Στην αρχή', legal: 'POLYTONIK. Στοιχειοθετημένο σε PN Syngramma, γραμματοσειρά του POLYTONIK.', also: 'Συμμετοχή επίσης σε' },
+  footer: { areas: 'Έργα', site: 'Ιστότοπος', elsewhere: 'Αλλού', top: 'Στην αρχή', legal: 'POLYTONIK. Στοιχειοθετημένο σε PN Syngramma, γραμματοσειρά του POLYTONIK.' },
   project: {
     back: 'Όλα τα έργα',
     problem: 'Το πρόβλημα',
@@ -56,8 +56,6 @@ export default {
     status: 'Κατάσταση',
     years: 'Περίοδος',
     area: 'Τομέας',
-    repo: 'Κώδικας',
-    repoPrivate: 'Ιδιωτικό αποθετήριο, κώδικας κατόπιν αιτήματος',
     live: 'Ζωντανός ιστότοπος',
     next: 'Επόμενο έργο',
     ask: 'Ρωτήστε για αυτό το έργο',
