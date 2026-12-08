@@ -162,6 +162,7 @@ const p = project.data;
 - Work categories (from the owner, 2026-12-08): AI apps, apps, websites, scientific research; each wears one polytonic mark (´ ῀ ᾿ ῾).
 - Design research for the motto and categories (2026-12-08): `docs/design-research.md`.
 - Fifth category (from the owner, 2026-12-08): Android apps, mark ` (βαρεία, U+1FEF). Polytone left the nav: it is one app among many.
+- Berb and Jobber (owner's decision, 2026-12-09): listed as own work with no credit line, like Antoine. Spacescraper and tourkikanea.gr added the same day. Berb and Spacescraper are pictured with plates drawn from their READMEs (no screen of their own); Jobber with its own web page; tourkikanea.gr with a live article page, ads hidden for the shot.
 - Antoine (owner's decision, 2026-12-08): listed as own work with no credit line on the site. This overrides the forks rule above for Antoine only. The licence notice stays in its repo.
 - Added 2026-12-08 from the local folders: Antoine, Snorty, Vote maps (Elector), Semantic paper search. Lessons and Synaxaristis added the same day on the owner's request: Lessons is pictured with a made-up sample student and the app's offline mock model (no real student data); Synaxaristis with a real paragraph and its demotic rendering from the project's own experiment output.
 - Motto (from the owner, 2026-12-08): "AI for human beings" / «Τεχνητή νοημοσύνη για ανθρώπους». Used in the page title, the hero sentence and the principle statement. "Faithfulness over fluency" stays OmniOCR's own line.

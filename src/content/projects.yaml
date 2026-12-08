@@ -581,3 +581,95 @@
   repo: https://github.com/georgehadji/Synaxaristis
   repoPublic: true
   image: { src: /images/synaxaristis-demotic.webp, alt: { en: "The life of Saint Achillas: the polytonic katharevousa source beside its demotic rendering", el: "Ο βίος του Οσίου Αχιλλά: η πολυτονική καθαρεύουσα της πηγής δίπλα στην απόδοση σε δημοτική" } }
+
+- id: jobber
+  title: { en: Jobber, el: Jobber }
+  area: ai
+  order: 26
+  years: "2026"
+  status: { en: "Working tool, v1.24", el: "Λειτουργικό εργαλείο, έκδοση 1.24" }
+  summary:
+    en: A job-search assistant that scores each offer against your real CV and tells you plainly when not to apply.
+    el: Βοηθός αναζήτησης εργασίας που βαθμολογεί κάθε αγγελία απέναντι στο πραγματικό σας βιογραφικό και σας λέει καθαρά πότε να μην κάνετε αίτηση.
+  problem:
+    en: Job seekers spend hours on postings that were never a fit, or that are scams and ghost jobs. Mass-apply tools make it worse by sending the same CV everywhere.
+    el: Όσοι ψάχνουν δουλειά χάνουν ώρες σε αγγελίες που δεν τους ταίριαζαν ποτέ, ή που είναι απάτες και αγγελίες-φαντάσματα. Τα εργαλεία μαζικών αιτήσεων το κάνουν χειρότερο, στέλνοντας το ίδιο βιογραφικό παντού.
+  built:
+    en: "Jobber runs inside an AI coding CLI or as a web page. It scores the fit against what the CV really says, checks the posting for scams, writes a CV tailored to the role as a PDF, scans company portals and tracks every application. It advises against anything below 4.0 out of 5, and it never applies or sends anything on its own."
+    el: "Το Jobber τρέχει μέσα σε ένα AI coding CLI ή ως ιστοσελίδα. Βαθμολογεί την καταλληλότητα με βάση όσα λέει πραγματικά το βιογραφικό, ελέγχει την αγγελία για απάτη, γράφει βιογραφικό προσαρμοσμένο στη θέση σε PDF, σαρώνει πύλες εταιρειών και καταγράφει κάθε αίτηση. Αποτρέπει ό,τι βαθμολογείται κάτω από 4,0 στα 5 και δεν κάνει ποτέ μόνο του αίτηση ούτε στέλνει τίποτα."
+  stack: [Node.js, Playwright, Claude Code, Go]
+  facts:
+    - { value: "4.0/5", label: { en: the score below which it advises not to apply, el: η βαθμολογία κάτω από την οποία προτείνει να μη γίνει αίτηση } }
+    - { value: "0", label: { en: applications sent on your behalf, el: αιτήσεις που στέλνει για λογαριασμό σας } }
+  repo: https://github.com/georgehadji/Jobber
+  repoPublic: true
+  image: { src: /images/jobber.webp, alt: { en: "Jobber’s web page: upload a CV, paste a job and check the fit", el: "Η ιστοσελίδα του Jobber: ανεβάζετε βιογραφικό, επικολλάτε αγγελία και ελέγχετε την καταλληλότητα" } }
+
+- id: spacescraper
+  title: { en: Spacescraper, el: Spacescraper }
+  area: apps
+  order: 27
+  years: "2026"
+  status: { en: Working service, el: Λειτουργική υπηρεσία }
+  summary:
+    en: A web extraction service that turns lists of URLs into clean, structured records, at scale.
+    el: Υπηρεσία εξαγωγής δεδομένων από τον ιστό που μετατρέπει λίστες διευθύνσεων σε καθαρές, δομημένες εγγραφές, σε μεγάλη κλίμακα.
+  problem:
+    en: Every website lays out its data differently, and many need a real browser to show it. One-off scrapers break when a page changes and lose jobs when a worker dies.
+    el: Κάθε ιστότοπος οργανώνει αλλιώς τα δεδομένα του, και πολλοί θέλουν πραγματικό browser για να τα δείξουν. Τα πρόχειρα scripts σπάνε όταν αλλάζει μια σελίδα και χάνουν δουλειές όταν πέσει ένας worker.
+  built:
+    en: "A REST API takes the jobs; a queue on Valkey Streams delivers each one at least once, with retries and a dead-letter queue. Headless Chromium workers fetch the pages, and the processor tries your own rules first, then rules for the domain, then JSON-LD, then the page structure. It learns per domain which strategy works best, and six service-level objectives roll a change back when they are breached."
+    el: "Ένα REST API δέχεται τις δουλειές· μια ουρά σε Valkey Streams παραδίδει την καθεμία τουλάχιστον μία φορά, με επαναλήψεις και ουρά αποτυχιών. Workers με headless Chromium φέρνουν τις σελίδες, και ο επεξεργαστής δοκιμάζει πρώτα τους δικούς σας κανόνες, μετά κανόνες για τον τομέα, μετά JSON-LD και τέλος τη δομή της σελίδας. Μαθαίνει ανά τομέα ποια στρατηγική δουλεύει καλύτερα, και έξι στόχοι επιπέδου υπηρεσίας αναιρούν μια αλλαγή όταν παραβιαστούν."
+  stack: [Python, FastAPI, Playwright, Valkey, PostgreSQL]
+  facts:
+    - { value: "4", label: { en: "extraction strategies, tried in order", el: "στρατηγικές εξαγωγής, με τη σειρά" } }
+    - { value: "6", label: { en: service-level objectives with automatic rollback, el: στόχοι επιπέδου υπηρεσίας με αυτόματη αναίρεση } }
+  repo: https://github.com/georgehadji/spacesraper
+  repoPublic: false
+  image: { src: /images/spacescraper-pipeline.webp, alt: { en: "One job through Spacescraper: API, queue, browser workers, processor, AI enrichment, reporter", el: "Μια δουλειά μέσα στο Spacescraper: API, ουρά, workers με browser, επεξεργαστής, εμπλουτισμός με AI, αναφορές" } }
+
+- id: tourkikanea
+  title: { en: tourkikanea.gr, el: tourkikanea.gr }
+  area: web
+  order: 28
+  years: "2026"
+  status: { en: Live, el: Σε λειτουργία }
+  summary:
+    en: A Greek news site that translates what the Turkish press writes about Greece.
+    el: Ελληνικός ειδησεογραφικός ιστότοπος που μεταφράζει όσα γράφει ο τουρκικός Τύπος για την Ελλάδα.
+  problem:
+    en: A news site on WordPress with page builders gets slow and is a target for attacks on its login and its API. Readers leave before an article loads.
+    el: Ένας ειδησεογραφικός ιστότοπος σε WordPress με page builders γίνεται αργός και στόχος επιθέσεων στη σύνδεση και στο API του. Οι αναγνώστες φεύγουν πριν φορτώσει το άρθρο.
+  built:
+    en: "A child theme for a clean news layout with a dark mode, and two plugins of its own, each with a self-test. One locks down the REST API, rate-limits logins and sets security headers. The other unloads the page builder’s scripts and styles on every page that does not use them."
+    el: "Ένα child theme για καθαρή ειδησεογραφική διάταξη με σκούρο θέμα, και δύο δικά του plugins, το καθένα με αυτοέλεγχο. Το ένα κλειδώνει το REST API, περιορίζει τις προσπάθειες σύνδεσης και ορίζει κεφαλίδες ασφαλείας. Το άλλο αφαιρεί τα scripts και τα styles του page builder από κάθε σελίδα που δεν τα χρησιμοποιεί."
+  stack: [WordPress, PHP]
+  facts:
+    - { value: "2", label: { en: own plugins, each with a self-test, el: δικά του plugins, το καθένα με αυτοέλεγχο } }
+  repo: https://github.com/georgehadji/Tourkika
+  repoPublic: true
+  live: https://tourkikanea.gr/
+  image: { src: /images/tourkikanea.webp, alt: { en: "An article page on tourkikanea.gr in its dark theme, with the latest-news column", el: "Σελίδα άρθρου στο tourkikanea.gr με το σκούρο θέμα και τη στήλη με τα τελευταία νέα" } }
+
+- id: berb
+  title: { en: Berb, el: Berb }
+  area: science
+  order: 29
+  years: "2026"
+  status: { en: Beta, el: Beta }
+  summary:
+    en: A research pipeline that takes a research idea through literature, experiments and writing to a paper ready for review.
+    el: Ροή έρευνας που παίρνει μια ερευνητική ιδέα και την περνά από τη βιβλιογραφία, τα πειράματα και τη συγγραφή μέχρι ένα άρθρο έτοιμο για κρίση.
+  problem:
+    en: "Most of a research project is routine work between the ideas: searching and screening papers, setting up experiments, drafting and checking citations. It is slow, and a step skipped early shows up late."
+    el: "Το μεγαλύτερο μέρος ενός ερευνητικού έργου είναι η ρουτίνα ανάμεσα στις ιδέες: αναζήτηση και διαλογή άρθρων, στήσιμο πειραμάτων, συγγραφή και έλεγχος παραπομπών. Είναι αργό, και ένα βήμα που παραλείφθηκε νωρίς φαίνεται αργά."
+  built:
+    en: "A state machine of 23 stages in eight phases, from scoping to citation checking, with a checkpoint after each stage so a run can resume. Experiments run in a sandbox, in Docker, over SSH or on Google Colab. Models are routed by cost and speed with fallbacks, and the gate stages wait for a person unless told otherwise."
+    el: "Μια μηχανή καταστάσεων 23 σταδίων σε οκτώ φάσεις, από τον καθορισμό του θέματος ως τον έλεγχο των παραπομπών, με σημείο ελέγχου μετά από κάθε στάδιο ώστε μια εκτέλεση να συνεχίζεται. Τα πειράματα τρέχουν σε sandbox, σε Docker, μέσω SSH ή στο Google Colab. Τα μοντέλα επιλέγονται με βάση κόστος και ταχύτητα, με εναλλακτικές, και τα στάδια-πύλες περιμένουν άνθρωπο, εκτός αν οριστεί αλλιώς."
+  stack: [Python, SQLite, Docker, multi-LLM]
+  facts:
+    - { value: "23", label: { en: stages in 8 phases, el: στάδια σε 8 φάσεις } }
+    - { value: "4", label: { en: "places experiments run: sandbox, Docker, SSH, Colab", el: "μέρη όπου τρέχουν τα πειράματα: sandbox, Docker, SSH, Colab" } }
+  repo: https://github.com/georgehadji/Berb
+  repoPublic: true
+  image: { src: /images/berb-pipeline.webp, alt: { en: "Berb’s 23 stages in eight phases, from scoping to citation checking", el: "Τα 23 στάδια του Berb σε οκτώ φάσεις, από τον καθορισμό ως τον έλεγχο παραπομπών" } }
