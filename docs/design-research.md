@@ -152,6 +152,13 @@ Artifacts: `.taste-skill/before/` (screenshots), `.taste-skill/research/` (direc
   `covered-text` (and `pinned-over-picture`) at 1440 for text inside the clipped panels. The screenshots show
   no overlap: the check reads element boxes and does not account for `clip-path`. Defended as a false positive.
 
+- Scroll pass (Scrolltide house style): the lit mark now draws in with the scroll and the panel frame
+  rises through its block; phones get a sticky small POLYTONIK whose mark lights per panel; "Made here"
+  became a pinned sideways reel of six pictures (a swipe row on phones and under reduced motion); the work
+  section joins the story's dark field so the pin hands off without a seam; the work preview is hidden
+  without a pointer and no longer opens on the intro scan. Inspector: the reel's swipe row reports
+  `side-scroll` / `empty-middle` at 768 and 390 (intended).
+
 Critique, round 2:
 ```
 Seen in one second: POLY / TONIK at opposite corners, "AI for human beings." in mint, a real scanned page.

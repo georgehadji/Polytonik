@@ -11,25 +11,112 @@
     reveal.forEach((el) => io.observe(el));
   } else reveal.forEach((el) => el.classList.add('is-in'));
 
-  // Pinned story: the track block crossing the middle of the screen picks the panel and lights its mark.
-  // Keyboard focus inside a panel shows that panel too.
+  const clamp = (v) => Math.min(1, Math.max(0, v));
+
+  // The story: the part crossing the middle of the screen picks the panel and lights its mark.
+  // Pinned (wide screens): the empty track blocks carry the scroll. Flow (phones, keyboard, reduced motion):
+  // the panels themselves. --a (arrival, 0 to 1) draws the lit mark in; --k (0 to 1 through the block) moves the picture.
   const pin = document.querySelector('.pin');
   const blocks = $$('[data-track]');
-  if (pin && blocks.length) {
+  const steps = $$('.step[data-step]');
+  if (pin && steps.length) {
     let queued = false;
     const pick = () => {
       queued = false;
       const mid = innerHeight / 2;
-      let on = 'all';
-      for (const b of blocks) if (b.getBoundingClientRect().top < mid) on = b.dataset.track;
+      const pinned = blocks.length > 0 && blocks[0].offsetHeight > 0;
+      let on = 'all', a = 1, k = 0;
+      for (const b of pinned ? blocks : steps) {
+        const r = b.getBoundingClientRect();
+        if (r.top >= mid) continue;
+        on = b.dataset.track || b.dataset.step;
+        k = clamp((mid - r.top) / r.height);
+        a = clamp((mid - r.top) / Math.min(r.height * 0.4, innerHeight * 0.3));
+      }
       pin.dataset.on = on;
+      pin.style.setProperty('--a', a.toFixed(3));
+      pin.style.setProperty('--k', k.toFixed(3));
     };
     addEventListener('scroll', () => { if (!queued) { queued = true; requestAnimationFrame(pick); } }, { passive: true });
+    addEventListener('resize', pick);
     // Keyboard visitors get the panels in normal flow, so every link and control is reachable.
     addEventListener('keydown', (e) => { if (e.key === 'Tab') document.documentElement.classList.add('kbd'); });
     // Screen readers can move focus into a panel without Tab; give them the flow layout too.
     pin.addEventListener('focusin', () => document.documentElement.classList.add('kbd'));
     pick();
+  }
+
+  // Progress rail: a map of the page, not a second scrollbar. The four marks sit at even steps; the line
+  // fills between them in proportion to the scroll between their panels, and each mark turns mint once passed.
+  const rail = document.querySelector('.rail');
+  if (rail) {
+    const fill = rail.querySelector('.fill');
+    const rms = $$('.rm', rail);
+    let at = [];
+    const measure = () => {
+      const max = Math.max(1, document.documentElement.scrollHeight - innerHeight);
+      const pinned = blocks.length > 0 && blocks[0].offsetHeight > 0;
+      at = rms.map((m) => {
+        const el = document.querySelector(pinned ? `[data-track="${m.dataset.a}"]` : `.step[data-step="${m.dataset.a}"]`);
+        const y = el ? el.getBoundingClientRect().top + scrollY - innerHeight / 2 : 0;
+        return Math.min(y, max);
+      });
+      draw();
+    };
+    const draw = () => {
+      const max = Math.max(1, document.documentElement.scrollHeight - innerHeight);
+      // Waypoints: page top, the four panels, page end, spread evenly along the rail.
+      const pts = [0, ...at, max];
+      let i = 0;
+      while (i < pts.length - 2 && scrollY >= pts[i + 1]) i++;
+      const p = (i + clamp((scrollY - pts[i]) / Math.max(1, pts[i + 1] - pts[i]))) / (pts.length - 1);
+      fill.style.setProperty('--p', p.toFixed(4));
+      rms.forEach((m, i) => m.classList.toggle('on', scrollY >= at[i]));
+    };
+    let q = false;
+    addEventListener('scroll', () => { if (!q) { q = true; requestAnimationFrame(() => { q = false; draw(); }); } }, { passive: true });
+    addEventListener('resize', measure);
+    addEventListener('load', measure);
+    // The keyboard layout changes the page length; measure again when it switches.
+    new MutationObserver(measure).observe(document.documentElement, { attributes: true, attributeFilter: ['class'] });
+    measure();
+  }
+
+  // The reel. Pinned (wide screens): vertical scroll slides the row sideways, and the card nearest the
+  // focus line is full size. Flow: a row the visitor swipes. Cards leave at the window's edge, never under the heading.
+  const reel = document.querySelector('[data-reel]');
+  if (reel) {
+    const track = reel.querySelector('.reel-track');
+    const cards = $$('.reel-card', reel);
+    let queued = false;
+    const run = () => {
+      queued = false;
+      const pinned = reel.offsetHeight > innerHeight * 1.5;
+      const vw = innerWidth;
+      const win = track.parentElement.getBoundingClientRect();
+      let k = 0.5;
+      if (pinned) {
+        const r = reel.getBoundingClientRect();
+        const p = clamp(-r.top / (r.height - innerHeight));
+        k = clamp((p - 0.04) / 0.92);
+        const travel = Math.max(0, track.scrollWidth - win.width);
+        track.style.transform = `translate3d(${(-k * travel).toFixed(1)}px, 0, 0)`;
+      } else track.style.transform = '';
+      // The focus line travels with the row, so the first and the last card each come to full size.
+      const focus = win.left + win.width * (0.2 + 0.6 * k);
+      const rects = cards.map((c) => c.getBoundingClientRect()); // read everything, then write
+      rects.forEach((r, i) => {
+        const off = (r.left + r.width / 2 - focus) / vw;
+        const d = pinned ? clamp(Math.abs(off) * 1.6) : 0;
+        cards[i].style.opacity = pinned ? String(1 - d * 0.55) : '';
+        cards[i].style.transform = pinned ? `scale(${(1 - d * 0.07).toFixed(3)})` : '';
+      });
+    };
+    const ask = () => { if (!queued) { queued = true; requestAnimationFrame(run); } };
+    addEventListener('scroll', ask, { passive: true });
+    track.addEventListener('scroll', ask, { passive: true });
+    addEventListener('resize', ask);
+    run();
   }
 
   // Polytone demo: switch passage, switch monotonic / polytonic.

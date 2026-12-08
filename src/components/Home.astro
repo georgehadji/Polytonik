@@ -12,7 +12,12 @@ const { lang } = Astro.props;
 const s = strings[lang];
 const projects = (await getCollection('projects')).sort((a, b) => a.data.order - b.data.order);
 const byArea = areas.flatMap((a) => projects.filter((p) => p.data.area === a));
-const first = projects[0].data;
+// The work index opens on a picture the story has not just shown.
+const intro = '/images/ocr-scan.webp';
+const first = (byArea.find((p) => p.data.image.src !== intro) ?? byArea[0]).data;
+// The reel: six pictures that read at a glance.
+const reel = ['reasoner', 'kohortes', 'isbn-barcodes', 'vlachavas-vet', 'salonica-cup', 'pn-typefaces']
+  .map((id) => projects.find((p) => p.id === id)!);
 const mail = `mailto:${site.email}?subject=${encodeURIComponent(s.contact.subject)}`;
 const [user, domain] = site.email.split('@');
 const [h2a, h2b] = s.work.h2.split(', ');
@@ -63,8 +68,10 @@ const tokens = (p: (typeof passages)[number]) => {
           <a class="link" href="#work">{s.nav.work}</a>
         </div>
       </div>
-      <figure class="frame"><img class="drift" src="/images/ocr-scan.webp" alt={s.story.intro.img} width="1600" height="2259" fetchpriority="high" decoding="async" /></figure>
+      <figure class="frame"><img class="drift" src={intro} alt={s.story.intro.img} width="1600" height="2259" fetchpriority="high" decoding="async" /></figure>
     </section>
+    <!-- Phones and flow layout: a small copy of the name stays at the top, its lit mark naming the panel on screen. -->
+    <p class="mini" aria-hidden="true">{[...poly, ...tonik].map((l) => <span class="ch">{l.ch}{l.area && <span class="acc" data-a={l.area}>{l.mark}</span>}</span>)}</p>
 
     {panels.map((k) => k === 'apps' ? (
       <section class="step" data-step="apps" id="polytone" aria-labelledby="st-apps">
@@ -109,9 +116,11 @@ const tokens = (p: (typeof passages)[number]) => {
     <!-- Scroll length for the pinned story: each block hands the frame to the next panel. -->
     <div class="track" aria-hidden="true">{panels.map((k) => <div data-track={k}></div>)}</div>
   </div>
+  <!-- Progress rail beside the scrollbar: it fills as the page scrolls; each mark sits where its kind of work comes on screen. -->
+  <div class="rail" aria-hidden="true"><i class="fill"></i>{panels.map((k, i) => <span class="rm" data-a={k} style={`--i:${i + 1}`}>{marks[k].char}</span>)}</div>
 
   <main id="main">
-    <section class="work tone" id="work" aria-labelledby="work-h">
+    <section class="work dark" id="work" aria-labelledby="work-h">
       <h2 id="work-h" data-reveal><span class="ind">{h2a},</span><br />{h2b}</h2>
       <div class="work-body grid">
         <figure class="work-figure" data-reveal>
@@ -150,13 +159,18 @@ const tokens = (p: (typeof passages)[number]) => {
       </div>
     </section>
 
-    <section class="gallery tone" aria-labelledby="gal-h">
-      <h2 id="gal-h" data-reveal>{s.gallery.h2}</h2>
-      <ul class="strip">
-        {projects.map((p) => (
-          <li data-reveal><a href={href(lang, `/work/${p.id}/`)}><div class="f"><img src={p.data.image.src} alt={p.data.image.alt[lang]} width="300" height="400" loading="lazy" decoding="async" /></div><span>{p.data.title[lang]}</span></a></li>
-        ))}
-      </ul>
+    <section class="reel tone" data-reel aria-labelledby="gal-h">
+      <div class="reel-pin">
+        <div class="reel-intro">
+          <h2 id="gal-h">{s.gallery.h2}</h2>
+          <p class="more"><a class="link" href="#work">{s.gallery.all}</a></p>
+        </div>
+        <div class="reel-window"><ol class="reel-track">
+          {reel.map((p) => (
+            <li class="reel-card"><a href={href(lang, `/work/${p.id}/`)}><div class:list={['f', { svg: p.data.image.src.endsWith('.svg') }]}><img src={p.data.image.src} alt={p.data.image.alt[lang]} width="800" height="600" loading="lazy" decoding="async" /></div><span><span class="m" aria-hidden="true">{marks[p.data.area].char}</span>{p.data.title[lang]}</span></a></li>
+          ))}
+        </ol></div>
+      </div>
     </section>
 
     <section class="contact dark" id="contact" aria-labelledby="ct-h">

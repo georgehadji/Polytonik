@@ -40,7 +40,7 @@ export default {
       'Polytonic Greek writes many marks above its letters. The studio’s work comes in four kinds, with one habit: the machine proposes, a person checks.',
     facts: { since: 'Building since', sinceValue: 'February 2026', langs: 'Works in', langsValue: 'Greek and English', reach: 'Reach', reachValue: 'Email, any day' },
   },
-  gallery: { h2: 'Made here' },
+  gallery: { h2: 'Made here', all: 'All nineteen in the index' },
   contact: {
     h2: 'Write to the studio',
     lead: 'Say what you need built, for whom, and by when.',
