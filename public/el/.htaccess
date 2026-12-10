@@ -1,0 +1,2 @@
+# Missing Greek addresses get the Greek 404 page; everything else comes from the root .htaccess.
+ErrorDocument 404 /el/404/index.html
