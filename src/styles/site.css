@@ -322,7 +322,11 @@ p { text-wrap: pretty; }
 .p-text h2 { font-size: var(--step-small); font-weight: 700; letter-spacing: 0; margin-bottom: 8px; }
 .p-text p { max-width: 60ch; margin-bottom: 40px; }
 .p-text.essay p, .p-text.essay ul { max-width: 60ch; margin-bottom: 20px; }
-.p-text.essay h2 { margin-top: 44px; }
+.p-text.essay h2 { font-size: var(--step-lead); line-height: 1.2; margin: 56px 0 14px; }
+.essay-fig { max-width: 60ch; margin: 28px 0 32px; }
+.essay-fig a { display: block; }
+.essay-fig img { width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; object-position: left top; background: var(--surface); }
+.essay-fig figcaption { font-size: var(--step-small); margin-top: 10px; }
 .p-text.essay ul { list-style: disc; padding-left: 1.2em; }
 .p-text.essay li { margin-bottom: 10px; }
 .p-text mark { background: var(--accent); color: var(--accent-ink); }

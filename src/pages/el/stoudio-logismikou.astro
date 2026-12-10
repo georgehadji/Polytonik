@@ -5,6 +5,7 @@ import Nav from '../../components/Nav.astro';
 import Footer from '../../components/Footer.astro';
 import { strings } from '../../i18n/util';
 import { site } from '../../data/site';
+import { srcset } from '../../srcset';
 
 // A Greek-only article about the studio: no English version, so the language links go to the English home.
 const s = strings.el;
@@ -18,6 +19,10 @@ const jsonld = {
   publisher: { '@type': 'Organization', name: 'POLYTONIK', url: new URL('/', Astro.site).href },
 };
 const projects = await getCollection('projects');
+const project = (id: string) => projects.find((p) => p.id === id)!;
+// The lead project of each section, shown together under the title; each section then shows a second one.
+const shots = ['papadakis-vet', 'reasoner', 'omniocr', 'kohortes'].map(project);
+const figs = Object.fromEntries(['logotherapy', 'editta', 'polytone', 'elector'].map((id) => [id, project(id)]));
 const featured = ['omniocr', 'polytone', 'publisher', 'reasoner', 'kohortes', 'elector'].map((id) => projects.find((p) => p.id === id)!);
 ---
 <Layout lang="el" title={title} description={description} jsonld={jsonld} single>
@@ -34,6 +39,12 @@ const featured = ['omniocr', 'polytone', 'publisher', 'reasoner', 'kohortes', 'e
       </div>
     </header>
 
+    <ul class="p-shots">
+      {shots.map((p, i) => (
+        <li data-reveal style={`--r:${i}`}><a href={w(p.id)}><img src={p.data.image.src} srcset={srcset(p.data.image.src)} sizes="(max-width: 860px) 100vw, 50vw" alt={p.data.image.alt.el} width="1200" height="900" loading={i < 2 ? undefined : 'lazy'} decoding="async" /><span>{p.data.title.el}</span></a></li>
+      ))}
+    </ul>
+
     <div class="p-galley bare">
       <article class="p-text essay">
         <p>Το POLYTONIK είναι ανεξάρτητο στούντιο λογισμικού. Μέχρι σήμερα έχει φτιάξει {projects.length} έργα σε πέντε είδη: ιστότοπους, εφαρμογές τεχνητής νοημοσύνης, εφαρμογές Android, λογισμικό για ελληνικό κείμενο και βιβλία, και εργαλεία έρευνας. Σε όλα ισχύει η ίδια αρχή: η μηχανή δείχνει τη δουλειά της και ο άνθρωπος αποφασίζει.</p>
@@ -42,10 +53,22 @@ const featured = ['omniocr', 'polytone', 'publisher', 'reasoner', 'kohortes', 'e
         <p>Όποιος ψάχνει γιατρό ή κτηνίατρο ψάχνει συνήθως από το κινητό, συχνά βιαστικά. Θέλει να μάθει αν το ιατρείο είναι ανοιχτό, πού βρίσκεται και πώς θα τηλεφωνήσει.</p>
         <p>Το <a class="link" href={w('papadakis-vet')}>κτηνιατρείο μικρών ζώων</a> στην Περαία και στον Τρίλοφο έχει δύο ιατρεία, με ωράριο που αλλάζει ανά μέρα. Ο ιστότοπός του δείχνει σε πραγματικό χρόνο αν είναι ανοιχτό ή κλειστό, και η κλήση γίνεται με ένα πάτημα. Ο ιστότοπος του <a class="link" href={w('dermatologos')}>δερματολογικού ιατρείου</a> στην Περαία έχει το προφίλ του ιατρού, τις παθήσεις, ένδειξη ωραρίου και άμεση κλήση.</p>
         <p>Η <a class="link" href={w('logotherapy')}>λογοθεραπεύτρια</a> στην Καλαμαριά δουλεύει με βρέφη, παιδιά και εφήβους. Οι γονείς φτάνουν με ένα σύμπτωμα, όχι με διάγνωση, γι’ αυτό ο ιστότοπος ξεκινά από την ανησυχία τους: μια λίστα με καθημερινά σημάδια, όπου το καθένα οδηγεί στη σελίδα που το εξηγεί.</p>
-        <p>Το στούντιο έφτιαξε επίσης τον δίγλωσσο ιστότοπο ενός <a class="link" href={w('salonica-cup')}>τουρνουά χειροπάλης</a> στη Θεσσαλονίκη και το <a class="link" href={w('tourkikanea')}>tourkikanea.gr</a>, έναν ειδησεογραφικό ιστότοπο σε WordPress που μεταφράζει όσα γράφει ο τουρκικός Τύπος για την Ελλάδα. Εκεί δύο δικά του plugins κλειδώνουν το REST API, περιορίζουν τις προσπάθειες σύνδεσης και αφαιρούν από κάθε σελίδα τα scripts που δεν χρειάζεται. Ο ιστότοπος ιδιαίτερων μαθημάτων <a class="link" href={w('stemteacher')}>STEMTeacher</a>, με προσομοιώσεις φυσικής για τη Β΄ και Γ΄ Γυμνασίου, είναι πλέον σε λειτουργία. Από το στούντιο είναι ακόμη το ηλεκτρονικό κατάστημα ρούχων <a class="link" href={w('palaiologue')}>Palaiologue</a>, τον ιστότοπο πρακτικής άσκησης <a class="link" href={w('empiria')}>Empiria Learning</a>, την πρωτοβουλία <a class="link" href={w('hellasnewdialogue21')}>Ο Ελληνικός Κόσμος στον 21ο Αιώνα</a> και το σωματείο αιμοδοτών <a class="link" href={w('elpidazois')}>Ελπίδα Ζωής</a>. Όλοι οι ιστότοποι βρίσκονται στη σελίδα <a class="link" href="/el/websites/">{s.services.web.link}</a>.</p>
+        <figure class="essay-fig" data-reveal><a href={w('logotherapy')}><img src={figs['logotherapy'].data.image.src} srcset={srcset(figs['logotherapy'].data.image.src)} sizes="(max-width: 860px) 100vw, 40rem" alt={figs['logotherapy'].data.image.alt.el} width="1200" height="900" loading="lazy" decoding="async" /></a><figcaption>{figs['logotherapy'].data.title.el}</figcaption></figure>
+        <p>Το στούντιο έφτιαξε επίσης:</p>
+        <ul>
+          <li>τον δίγλωσσο ιστότοπο ενός <a class="link" href={w('salonica-cup')}>τουρνουά χειροπάλης</a> στη Θεσσαλονίκη·</li>
+          <li>το <a class="link" href={w('tourkikanea')}>tourkikanea.gr</a>, έναν ειδησεογραφικό ιστότοπο σε WordPress που μεταφράζει όσα γράφει ο τουρκικός Τύπος για την Ελλάδα. Δύο δικά του plugins κλειδώνουν το REST API, περιορίζουν τις προσπάθειες σύνδεσης και αφαιρούν από κάθε σελίδα τα scripts που δεν χρειάζεται·</li>
+          <li>τον ιστότοπο ιδιαίτερων μαθημάτων <a class="link" href={w('stemteacher')}>STEMTeacher</a>, με προσομοιώσεις φυσικής για τη Β΄ και Γ΄ Γυμνασίου, που είναι πλέον σε λειτουργία·</li>
+          <li>το ηλεκτρονικό κατάστημα ρούχων <a class="link" href={w('palaiologue')}>Palaiologue</a>·</li>
+          <li>τον ιστότοπο πρακτικής άσκησης <a class="link" href={w('empiria')}>Empiria Learning</a>·</li>
+          <li>τον ιστότοπο της πρωτοβουλίας <a class="link" href={w('hellasnewdialogue21')}>Ο Ελληνικός Κόσμος στον 21ο Αιώνα</a>·</li>
+          <li>τον ιστότοπο του σωματείου αιμοδοτών <a class="link" href={w('elpidazois')}>Ελπίδα Ζωής</a>.</li>
+        </ul>
+        <p>Όλοι οι ιστότοποι βρίσκονται στη σελίδα <a class="link" href="/el/websites/">{s.services.web.link}</a>.</p>
 
         <h2>Τεχνητή νοημοσύνη που δείχνει τη δουλειά της</h2>
         <p>Ένα γλωσσικό μοντέλο απαντά με την ίδια ευφράδεια όταν ξέρει και όταν μαντεύει, και δεν λέει πού μαντεύει. Οι <a class="link" href="/el/ai-apps/">εφαρμογές ΤΝ του στούντιο</a> είναι φτιαγμένες ώστε αυτό να φαίνεται και η απόφαση να μένει στον άνθρωπο.</p>
+        <figure class="essay-fig" data-reveal><a href={w('editta')}><img src={figs['editta'].data.image.src} srcset={srcset(figs['editta'].data.image.src)} sizes="(max-width: 860px) 100vw, 40rem" alt={figs['editta'].data.image.alt.el} width="1200" height="900" loading="lazy" decoding="async" /></a><figcaption>{figs['editta'].data.title.el}</figcaption></figure>
         <ul>
           <li>Το <a class="link" href={w('reasoner')}>Reasoner</a> βάζει μοντέλα από ανταγωνιστικά εργαστήρια να ελέγχουν το ένα το άλλο και σημειώνει κάθε ισχυρισμό ως επαληθευμένο, υπόθεση ή ανοιχτό.</li>
           <li>Το <a class="link" href={w('editta')}>Editta</a> διαβάζει χειρόγραφα για εκδοτικούς οίκους και γράφει δομημένη αναφορά για τη γλώσσα, τη δομή, την επιχειρηματολογία και την τοποθέτηση. Δεν δίνει βαθμό ούτε ετυμηγορία· αυτή μένει στον επιμελητή.</li>
@@ -57,6 +80,7 @@ const featured = ['omniocr', 'polytone', 'publisher', 'reasoner', 'kohortes', 'e
         <h2>Ελληνικό κείμενο, πολυτονικό και βιβλίο</h2>
         <p>Οι γενικές μηχανές OCR διαβάζουν άσχημα το πολυτονικό και μετά «διορθώνουν» ό,τι διάβασαν. Το <a class="link" href={w('omniocr')}>OmniOCR</a> διαβάζει τυπωμένα ελληνικά σε όλες τους τις μορφές: νέα, πολυτονικά, αρχαία, βυζαντινά και ποντιακά. Η αυτόματη διόρθωση μόνο προτείνει και δεν ξαναγράφει, ώστε ο επιμελητής να ελέγχει τη μεταγραφή γραμμή προς γραμμή. Το αποτέλεσμα εξάγεται σε DOCX, PDF με αναζήτηση και άλλες τέσσερις μορφές.</p>
         <p>Το <a class="link" href={w('polytone')}>Polytone</a> μετατρέπει το μονοτονικό σε πολυτονικό χωρίς σύνδεση στο διαδίκτυο, με λεξικό 739.955 τύπων και μια μηχανή κανόνων για όσα το λεξικό δεν λύνει. Κάθε λέξη επιστρέφει με ένδειξη: βέβαιη, εικασία ή αμφίσημη. Μετατρέπει και αρχεία .docx χωρίς να αγγίξει τη μορφοποίηση.</p>
+        <figure class="essay-fig" data-reveal><a href={w('polytone')}><img src={figs['polytone'].data.image.src} srcset={srcset(figs['polytone'].data.image.src)} sizes="(max-width: 860px) 100vw, 40rem" alt={figs['polytone'].data.image.alt.el} width="1200" height="900" loading="lazy" decoding="async" /></a><figcaption>{figs['polytone'].data.title.el}</figcaption></figure>
         <p>Για εκδότες και στοιχειοθέτες υπάρχουν ακόμη:</p>
         <ul>
           <li>το <a class="link" href={w('publisher')}>Publisher</a>, που μετατρέπει ένα χειρόγραφο DOCX σε PDF έτοιμο για το τυπογραφείο, σε EPUB και σε μεταδεδομένα ONIX, χωρίς να αλλάξει λέξη·</li>
@@ -67,6 +91,8 @@ const featured = ['omniocr', 'polytone', 'publisher', 'reasoner', 'kohortes', 'e
 
         <h2>Έρευνα όπου κάθε αριθμός έχει πηγή</h2>
         <p>Η ίδια αρχή ισχύει και στα εργαλεία έρευνας. Οι <a class="link" href={w('kohortes')}>Κοόρτες</a> είναι ανοιχτή μελέτη για τον πληθυσμό της Ελλάδας σε σύγκριση με την Ευρώπη, και το build τους σταματά αν ένας αριθμός δεν έχει ανιχνεύσιμη πηγή. Οι <a class="link" href={w('elector')}>Χάρτες Ψήφων</a> δείχνουν τα αποτελέσματα τεσσάρων εκλογών μέχρι το κάθε εκλογικό τμήμα, με στοιχεία του Υπουργείου Εσωτερικών.</p>
+
+        <figure class="essay-fig" data-reveal><a href={w('elector')}><img src={figs['elector'].data.image.src} srcset={srcset(figs['elector'].data.image.src)} sizes="(max-width: 860px) 100vw, 40rem" alt={figs['elector'].data.image.alt.el} width="1200" height="900" loading="lazy" decoding="async" /></a><figcaption>{figs['elector'].data.title.el}</figcaption></figure>
 
         <h2>Πώς ξεκινάμε</h2>
         <p>Αν χρειάζεστε ιστότοπο για το ιατρείο σας, εργαλείο για τα βιβλία σας ή εφαρμογή ΤΝ που μπορείτε να ελέγξετε, γράψτε στο <a class="link" href={mail}>{site.email}</a>. Πείτε τι χρειάζεστε, για ποιον και ως πότε. Όλα τα έργα, μαζί με τους ζωντανούς ιστότοπους, βρίσκονται στην <a class="link" href="/el/">αρχική σελίδα</a>.</p>
