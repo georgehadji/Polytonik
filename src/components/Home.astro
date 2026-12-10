@@ -100,7 +100,7 @@ const tokens = (p: (typeof passages)[number]) => {
         <div class="say">
           <h2 id={`st-${k}`} data-reveal>{s.work.areas[k]}</h2>
           <p data-reveal style="--r:1">{s.story[k].p}</p>
-          <p class="more" data-reveal style="--r:2"><a class="link" href={href(lang, `/work/${shots[k].id}/`)}>{s.story[k].more}</a></p>
+          <p class="more" data-reveal style="--r:2"><a class="link" href={href(lang, `/work/${shots[k].id}/`)}>{s.story[k].more}</a>{'get' in s.story[k] && <> · <a class="link" href="/antoine/">{s.story[k].get}</a></>}</p>
         </div>
         <figure class={`frame ${shots[k].fit}`} data-reveal style="--r:1"><img src={shots[k].src} srcset={srcset(shots[k].src)} sizes="(max-width: 860px) 100vw, 50vw" alt={s.story[k].img} width={shots[k].w} height={shots[k].h} loading="lazy" decoding="async" /></figure>
       </section>
