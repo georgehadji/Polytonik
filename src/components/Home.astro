@@ -62,7 +62,7 @@ const tokens = (p: (typeof passages)[number]) => {
         <p class="line-s">{s.hero.line}</p>
         <div class="act">
           <a class="btn" href={mail}>{s.hero.cta}</a>
-          <a class="link" href="#work">{s.nav.work}</a>
+          <a class="btn line" href="#work">{s.nav.work}</a>
         </div>
       </div>
       <figure class="frame"><img class="drift" src={intro} srcset={srcset(intro)} sizes="(max-width: 860px) 100vw, 50vw" alt={s.story.intro.img} width="1600" height="2259" fetchpriority="high" decoding="async" /></figure>
@@ -80,7 +80,7 @@ const tokens = (p: (typeof passages)[number]) => {
             <button type="button" data-show="mono" aria-pressed="false">{s.demo.mono}</button>
             <button type="button" data-show="poly" aria-pressed="true">{s.demo.poly}</button>
           </div>
-          <p class="more" data-reveal style="--r:4"><a class="link" href={href(lang, '/work/polytone/')}>{s.demo.open}</a></p>
+          <p class="more" data-reveal style="--r:4"><a class="btn line" href={href(lang, '/work/polytone/')}>{s.demo.open}</a></p>
         </div>
         <figure class="frame plate" data-reveal style="--r:1">
           <div aria-live="polite">
@@ -101,7 +101,7 @@ const tokens = (p: (typeof passages)[number]) => {
         <div class="say">
           <h2 id={`st-${k}`} data-reveal>{s.work.areas[k]}</h2>
           <p data-reveal style="--r:1">{s.story[k].p}</p>
-          <p class="more" data-reveal style="--r:2"><a class="link" href={href(lang, `/work/${shots[k].id}/`)}>{s.story[k].more}</a>{'get' in s.story[k] && <> · <a class="link" href="/antoine/">{s.story[k].get}</a></>}</p>
+          <p class="more" data-reveal style="--r:2">{'get' in s.story[k] && <a class="btn dl" href="/antoine/">{s.story[k].get}</a>}<a class="btn line" href={href(lang, `/work/${shots[k].id}/`)}>{s.story[k].more}</a></p>
         </div>
         <figure class={`frame ${shots[k].fit}`} data-reveal style="--r:1"><img src={shots[k].src} srcset={srcset(shots[k].src)} sizes="(max-width: 860px) 100vw, 50vw" alt={s.story[k].img} width={shots[k].w} height={shots[k].h} loading="lazy" decoding="async" /></figure>
       </section>
@@ -148,7 +148,7 @@ const tokens = (p: (typeof passages)[number]) => {
       <div class="reel-pin">
         <div class="reel-intro">
           <h2 id="gal-h">{s.gallery.h2}</h2>
-          <p class="more"><a class="link" href="#work">{s.gallery.all.replace('{n}', count)}</a></p>
+          <p class="more"><a class="btn line" href="#work">{s.gallery.all.replace('{n}', count)}</a></p>
         </div>
         <div class="reel-window"><ol class="reel-track">
           {reel.map((p) => (

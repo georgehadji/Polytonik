@@ -34,7 +34,7 @@ export default {
     intro: { img: 'A polytonic page from a book on the Byzantine monuments of Thessaloniki, as OmniOCR reads it' },
     ai: { p: 'Reasoner puts a hard question to rival models and labels every claim verified, hypothesis or unresolved, so you can decide what to trust.', more: 'About Reasoner', img: 'Reasoner: an answer whose claims each carry a label' },
     android: { p: 'Antoine saves videos from over 1,800 sites. The Windows app is out now. The Android app, shown here, is not out yet.', more: 'About Antoine', get: 'Download Antoine', img: 'Antoine on an Android phone: the link screen and the mobile-data settings' },
-    web: { p: 'Live websites for a vet, a dermatologist, a speech therapist and an armwrestling cup in Thessaloniki, written for the people who walk in.', more: 'The vet clinic site', img: 'Home page of the Papadakis veterinary clinic website' },
+    web: { p: 'The vet’s website shows whether the clinic is open right now, and one tap calls it. The studio has also built sites for a dermatologist, a speech therapist, a clothing shop and an armwrestling tournament.', more: 'The vet clinic site', img: 'Home page of the Papadakis veterinary clinic website' },
     science: { p: 'Kohortes sets Greece’s population against Europe’s. The build fails when a number cannot be traced to its source.', more: 'About Kohortes', img: 'Kohortes: the population pyramid of Greece, 2024 against 2001, with its source line' },
   },
   gallery: { h2: 'Made here', all: 'All {n} in the index' },
@@ -52,7 +52,7 @@ export default {
       description:
         'POLYTONIK builds websites for clinics, medical practices and events. See the live sites for a vet, a dermatologist and a speech therapist in Thessaloniki.',
       h1: 'Websites for clinics, practices and events',
-      sum: 'Written for the people who will walk through the door.',
+      sum: 'Opening hours, address and phone number, where patients look for them: on their phone.',
       builtH: 'What has been built',
       built:
         'A small-animal veterinary clinic in Peraia and Trilofos, a dermatologist’s practice in Peraia and a speech therapist in Kalamaria each have a live site from the studio. So do an armwrestling tournament in Thessaloniki, a Greek news site that translates the Turkish press, and a tutoring site with interactive simulations. The studio also built the online shop of a Thessaloniki clothing label, a site for internships in Greece and Cyprus, and the sites of a public-dialogue initiative and a blood donors’ association.',

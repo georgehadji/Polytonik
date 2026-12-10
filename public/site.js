@@ -12,10 +12,19 @@
     themeColor?.setAttribute('content', light ? '#ece7dc' : '#111111');
   };
   syncTheme();
-  toggle?.addEventListener('click', () => {
+  const flip = () => {
     if (root.dataset.theme === 'light') delete root.dataset.theme; else root.dataset.theme = 'light';
     try { localStorage.setItem('theme', root.dataset.theme || 'dark'); } catch {}
     syncTheme();
+  };
+  toggle?.addEventListener('click', () => {
+    if (!document.startViewTransition || matchMedia('(prefers-reduced-motion: reduce)').matches) return flip();
+    // The new theme spreads out in a circle from the button.
+    const r = toggle.getBoundingClientRect();
+    root.style.setProperty('--vx', `${r.left + r.width / 2}px`);
+    root.style.setProperty('--vy', `${r.top + r.height / 2}px`);
+    root.classList.add('theming');
+    document.startViewTransition(flip).finished.finally(() => root.classList.remove('theming'));
   });
   // Another tab changed the theme: follow it.
   addEventListener('storage', (e) => {
@@ -173,10 +182,14 @@
     const status = work.querySelector('[data-shown]');
     const filter = (area) => {
       for (const b of $$('.filters button', work)) b.setAttribute('aria-pressed', String(b.dataset.area === area));
-      let prev = null;
+      let prev = null, k = 0;
       for (const li of $$('.rows li', work)) {
         li.hidden = area !== 'all' && li.dataset.area !== area;
-        if (!li.hidden) { li.classList.toggle('grp', prev !== null && prev !== li.dataset.area); prev = li.dataset.area; }
+        li.classList.remove('in');
+        if (!li.hidden) {
+          li.classList.toggle('grp', prev !== null && prev !== li.dataset.area); prev = li.dataset.area;
+          li.style.setProperty('--k', k++); void li.offsetWidth; li.classList.add('in');
+        }
       }
       // Tell screen readers how many projects the filter left.
       if (status) status.textContent = status.dataset.shown.replace('{n}', $$('.rows li:not([hidden])', work).length);
