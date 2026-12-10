@@ -1,0 +1,29 @@
+# Security headers for Apache hosting (most shared hosts). Other servers ignore this file:
+# set the same headers in the host's panel. index.html also carries the CSP as a <meta> tag,
+# but frame-ancestors, HSTS and the other headers below only work when sent by the server.
+
+Options -Indexes
+AddDefaultCharset utf-8
+AddType font/woff2 .woff2
+AddType image/svg+xml .svg
+
+<IfModule mod_headers.c>
+  Header always set Content-Security-Policy "default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'; upgrade-insecure-requests"
+  Header always set X-Content-Type-Options "nosniff"
+  Header always set X-Frame-Options "DENY"
+  Header always set Referrer-Policy "no-referrer"
+  Header always set Permissions-Policy "accelerometer=(), camera=(), geolocation=(), gyroscope=(), magnetometer=(), microphone=(), payment=(), usb=(), browsing-topics=()"
+  Header always set Cross-Origin-Opener-Policy "same-origin"
+  Header always set Cross-Origin-Resource-Policy "same-site"
+  # HSTS is sent only over HTTPS. Add "; includeSubDomains" only if every subdomain has HTTPS.
+  Header always set Strict-Transport-Security "max-age=31536000" env=HTTPS
+  Header always unset X-Powered-By
+</IfModule>
+
+# Redirect HTTP to HTTPS. Left off because some hosts already do this, and behind a proxy
+# (e.g. Cloudflare "Flexible") it causes a redirect loop. Remove the # signs if the host does not.
+# <IfModule mod_rewrite.c>
+#   RewriteEngine On
+#   RewriteCond %{HTTPS} !=on
+#   RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+# </IfModule>

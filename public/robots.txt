@@ -1,4 +1,9 @@
+# POLYTONIK: every page is public, for search engines and AI assistants alike.
+# A plain-text summary of the site for language models: https://polytonik.co/llms.txt
+
 User-agent: *
 Allow: /
+# Content signals (contentsignals.org): show the site in search results and in AI answers.
+Content-Signal: search=yes, ai-input=yes
 
 Sitemap: https://polytonik.co/sitemap.xml

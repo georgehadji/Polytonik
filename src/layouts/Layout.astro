@@ -1,6 +1,7 @@
 ---
 import '../styles/site.css';
 import { strings, otherLangPath, type Lang } from '../i18n/util';
+import { site } from '../data/site';
 
 interface Props { lang: Lang; title?: string; description?: string; image?: string; noindex?: boolean; jsonld?: object; single?: boolean }
 const { lang, title, description, image = '/images/specimen-asolani.webp', noindex = false, jsonld, single = false } = Astro.props;
@@ -40,5 +41,6 @@ const alt = new URL(otherLangPath(lang, Astro.url.pathname), Astro.site);
     <a class="skip" href="#main">{lang === 'el' ? 'Μετάβαση στο περιεχόμενο' : 'Skip to content'}</a>
     <slot />
     <script is:inline src="/site.js" defer></script>
+    {site.analytics && <script is:inline defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon={JSON.stringify({ token: site.analytics })}></script>}
   </body>
 </html>

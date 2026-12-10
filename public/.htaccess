@@ -21,6 +21,10 @@ ErrorDocument 404 /404.html
   RewriteCond %{REQUEST_FILENAME}/index.html -f
   RewriteRule ^(.*)$ /$1/ [R=301,L]
 
+  # Kohortes (Demographics) is built and served by Vercel; /demographics/ and its subpages go there.
+  # 302, not 301, so browsers do not keep the jump if the site moves here later.
+  RewriteRule ^demographics(/.*)?$ https://kohortes.vercel.app$1 [R=302,L]
+
   # Hide dotfiles other than .well-known.
   RewriteRule (^|/)\.(?!well-known) - [F]
 </IfModule>
@@ -32,7 +36,7 @@ ErrorDocument 404 /404.html
   Header always set X-Frame-Options "SAMEORIGIN"
   Header always set Cross-Origin-Opener-Policy "same-origin"
   Header always set Permissions-Policy "camera=(), microphone=(), geolocation=()"
-  Header always set Content-Security-Policy "default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self' 'sha256-wNhXaGSReC/JYVEmvjiZg57UkiekcXZQusymFPqICgw='; font-src 'self'; frame-ancestors 'self'; base-uri 'self'; form-action 'self'; object-src 'none'; require-trusted-types-for 'script'"
+  Header always set Content-Security-Policy "default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self' https://static.cloudflareinsights.com 'sha256-wNhXaGSReC/JYVEmvjiZg57UkiekcXZQusymFPqICgw='; font-src 'self'; connect-src 'self' https://cloudflareinsights.com; frame-ancestors 'self'; base-uri 'self'; form-action 'self'; object-src 'none'; require-trusted-types-for 'script'"
 
   # Pages change with each deploy; pictures and fonts rarely.
   <FilesMatch "\.html$">

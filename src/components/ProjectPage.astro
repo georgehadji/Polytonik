@@ -13,7 +13,7 @@ const s = strings[lang];
 const p = project.data;
 const all = (await getCollection('projects')).sort((a, b) => a.data.order - b.data.order);
 const at = all.findIndex((x) => x.id === project.id);
-const others = [1, 2, 3, 4].map((k) => all[(at + k) % all.length]);
+const others = [1, 2, 3].map((k) => all[(at + k) % all.length]);
 const next = others[0];
 const ask = `mailto:${site.email}?subject=${encodeURIComponent(`${p.title.en} · POLYTONIK`)}`;
 const isSvg = p.image.src.endsWith('.svg');
@@ -41,19 +41,31 @@ const area = s.work.areas[p.area];
 const sum = p.summary[lang];
 const desc = sum.length < 110 ? `${sum} ${s.project.by}: ${area}, ${p.years}.` : sum;
 const url = new URL(href(lang, `/work/${project.id}/`), Astro.site).href;
-const jsonld = {
+const home = new URL(href(lang, '/'), Astro.site).href;
+const service = p.area === 'web' ? '/websites/' : p.area === 'ai' ? '/ai-apps/' : undefined;
+const crumbs = [
+  { name: 'POLYTONIK', item: home },
+  ...(service ? [{ name: area, item: new URL(href(lang, service), Astro.site).href }] : []),
+  { name: p.title[lang], item: url },
+];
+const jsonld = { '@graph': [{
   '@type': 'CreativeWork', name: p.title[lang], description: sum, url, inLanguage: lang,
   ...(isSvg ? {} : { image: new URL(p.image.src, Astro.site).href }),
   creator: { '@type': 'Organization', name: 'POLYTONIK', url: new URL('/', Astro.site).href },
-};
+}, {
+  '@type': 'BreadcrumbList',
+  itemListElement: crumbs.map((c, i) => ({ '@type': 'ListItem', position: i + 1, name: c.name, item: c.item })),
+}] };
+// Results show about 60 characters of a title; a long name drops the area to stay whole.
+const full = `${p.title[lang]} · ${area} · POLYTONIK`;
+const title = full.length > 60 ? `${p.title[lang]} · POLYTONIK` : full;
 ---
-<Layout lang={lang} title={`${p.title[lang]} · ${area} · POLYTONIK`} description={desc} image={isSvg ? undefined : p.image.src} jsonld={jsonld}>
+<Layout lang={lang} title={title} description={desc} image={isSvg ? undefined : p.image.src} jsonld={jsonld}>
   <Nav lang={lang} />
   <main id="main">
     <p class="p-slug"><span>{s.project.proof} · <b>{p.title[lang]}</b></span><span>{s.work.areas[p.area]}</span><span>{p.status[lang]}</span><span>{p.years}</span></p>
 
     <header class="p-head">
-      <p class="p-area">{s.work.areas[p.area]}</p>
       <div>
         <h1 class={long(p.title[lang])} data-reveal>{p.title[lang]}</h1>
         <p class="sum" data-reveal style="--r:1">{p.summary[lang]}</p>
@@ -65,23 +77,24 @@ const jsonld = {
       </div>
     </header>
 
+    <figure class={`p-hero${isSvg ? ' svg' : ''}`} data-reveal style="--r:3">
+      <img src={p.image.src} srcset={srcset(p.image.src)} sizes="100vw" alt={p.image.alt[lang]} width="1600" height="1000" decoding="async" fetchpriority="high" />
+      <figcaption><b>{s.project.fig} 1</b> {p.image.alt[lang]}</figcaption>
+    </figure>
+
     <div class:list={['p-galley', { bare: notes.length === 0 }]}>
       {notes.length > 0 && (
-        <aside class="p-notes" aria-label={s.project.notes}>
+        <aside class="p-notes" aria-label={s.project.notes} data-reveal>
           <ol>{notes.map((f) => <li><span class="n" aria-hidden="true">{f.n}</span><span><b>{f.value}</b> {f.label}</span></li>)}</ol>
         </aside>
       )}
-      <div class="p-text">
+      <div class="p-text" data-reveal style="--r:1">
         <h2>{s.project.problem}</h2>
         <p>{marked(p.problem[lang]).map((o) => o.n ? <mark>{o.t}<sup class="n">{o.n}</sup></mark> : o.t)}</p>
         <h2>{s.project.built}</h2>
         <p>{marked(p.built[lang]).map((o) => o.n ? <mark>{o.t}<sup class="n">{o.n}</sup></mark> : o.t)}</p>
       </div>
-      <div class="p-plate">
-        <figure class={`p-hero${isSvg ? ' svg' : ''}`}>
-          <img src={p.image.src} srcset={srcset(p.image.src)} sizes="(max-width: 960px) 100vw, 34vw" alt={p.image.alt[lang]} width="1600" height="1000" decoding="async" fetchpriority="high" />
-          <figcaption><b>{s.project.fig} 1</b> {p.image.alt[lang]}</figcaption>
-        </figure>
+      <div class="p-plate" data-reveal style="--r:2">
         <dl class="p-spec">
           <div><dt>{s.project.area}</dt><dd>{s.work.areas[p.area]}</dd></div>
           <div><dt>{s.project.years}</dt><dd>{p.years}</dd></div>
@@ -105,7 +118,7 @@ const jsonld = {
       </a>
       <ul class="p-others">
         {others.map((o, i) => (
-          <li data-reveal style={`--r:${i}`}><a href={href(lang, `/work/${o.id}/`)}><img src={o.data.image.src} srcset={srcset(o.data.image.src)} sizes="(max-width: 860px) 50vw, 25vw" alt={o.data.image.alt[lang]} width="800" height="600" loading="lazy" decoding="async" /><span>{o.data.title[lang]}</span></a></li>
+          <li data-reveal style={`--r:${i}`}><a href={href(lang, `/work/${o.id}/`)}><img src={o.data.image.src} srcset={srcset(o.data.image.src)} sizes={i === 0 ? "(max-width: 860px) 100vw, 64vw" : "(max-width: 860px) 50vw, 32vw"} alt={o.data.image.alt[lang]} width="800" height="600" loading="lazy" decoding="async" /><span>{o.data.title[lang]}</span></a></li>
         ))}
       </ul>
     </section>

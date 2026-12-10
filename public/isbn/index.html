@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="el" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<title>ISBN / ISMN Barcode Generator για Adobe InDesign</title>
+<meta name="description" content="Δωρεάν script για InDesign που σχεδιάζει γραμμωτό κώδικα EAN-13 για ISBN-13 και ISMN-13, έτοιμο για εκτύπωση: διαστάσεις GS1, κείμενο σε καμπύλες, ένα βήμα αναίρεσης.">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#F3EEE4" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#141210" media="(prefers-color-scheme: dark)">
+<link rel="canonical" href="https://polytonik.co/isbn/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="POLYTONIK">
+<meta property="og:url" content="https://polytonik.co/isbn/">
+<meta property="og:locale" content="el_GR">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="og:title" content="ISBN / ISMN Barcode Generator για Adobe InDesign">
+<meta property="og:description" content="Γραμμωτός κώδικας EAN-13 για βιβλία και παρτιτούρες, έτοιμος για το τυπογραφείο. Δωρεάν script για InDesign.">
+<meta property="og:image" content="https://polytonik.co/isbn/og-image.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Γραμμωτός κώδικας ISBN 9789605994839 δίπλα στον τίτλο «Ο γραμμωτός κώδικας του βιβλίου σας, έτοιμος για το τυπογραφείο».">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/gfsdidot-greek-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#main" data-i18n="skip">Μετάβαση στο περιεχόμενο</a>
+
+<div class="sheet">
+  <span class="crop tl" aria-hidden="true"></span><span class="crop tr" aria-hidden="true"></span>
+  <span class="crop bl" aria-hidden="true"></span><span class="crop br" aria-hidden="true"></span>
+
+  <div class="slug" aria-hidden="true">
+    <span class="colourbar">
+      <i></i><i></i><i></i><i></i>
+      <i></i><i></i><i></i>
+      <i></i><i></i><i></i><i></i>
+    </span>
+    <span class="label"><span data-i18n="slug">Δοκίμιο εκτύπωσης · ISBN / ISMN barcode</span> · <span data-version>v54</span></span>
+    <span class="reg">
+      <svg class="c" viewBox="0 0 24 24"><circle cx="12" cy="12" r="6.5"/><path d="M12 1v22M1 12h22"/></svg>
+      <svg class="m" viewBox="0 0 24 24"><circle cx="12" cy="12" r="6.5"/><path d="M12 1v22M1 12h22"/></svg>
+      <svg class="k" viewBox="0 0 24 24"><circle cx="12" cy="12" r="6.5"/><circle class="dot" cx="12" cy="12" r="2.4"/><path d="M12 1v22M1 12h22"/></svg>
+    </span>
+  </div>
+
+  <header class="masthead">
+    <a class="wordmark" href="#main" aria-label="ISBN · ISMN Barcode">
+      <b>ISBN·ISMN</b><span>Barcode / InDesign</span>
+    </a>
+    <nav aria-label="Κύρια πλοήγηση" data-i18n-attr="aria-label:nav.label">
+      <a class="nav-anchor" href="#demo" data-i18n="nav.demo">Δοκιμή</a>
+      <a class="nav-anchor" href="#features" data-i18n="nav.features">Χαρακτηριστικά</a>
+      <a class="nav-anchor" href="#install" data-i18n="nav.install">Εγκατάσταση</a>
+      <a href="#download" data-i18n="nav.download">Λήψη</a>
+      <span class="lang" role="group" aria-label="Γλώσσα / Language">
+        <button type="button" data-lang="el" aria-pressed="true" lang="el">ΕΛ</button>
+        <button type="button" data-lang="en" aria-pressed="false" lang="en">EN</button>
+      </span>
+    </nav>
+  </header>
+
+  <main id="main">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <p class="label kicker" data-i18n="hero.kicker">Δωρεάν script για Adobe InDesign</p>
+        <h1 id="hero-title"><span data-i18n="hero.h1a">Ο γραμμωτός κώδικας του βιβλίου σας, έτοιμος για το </span><span class="circled"><span data-i18n="hero.h1b">τυπογραφείο</span><svg viewBox="0 0 100 40" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M8 22C6 9 38 3 62 5s36 9 34 19-28 15-55 13S2 30 9 15"/></svg></span><span data-i18n="hero.h1c">.</span></h1>
+        <p class="lede" data-i18n="hero.lede">Γράψτε το ISBN ή το ISMN. Το script σχεδιάζει στη σελίδα σας έναν διανυσματικό κώδικα EAN-13 με τις διαστάσεις του GS1, κείμενο σε καμπύλες και λευκό φόντο, ομαδοποιημένα σε ένα αντικείμενο.</p>
+        <div class="actions">
+          <a class="btn btn-primary" href="downloads/isbn-ismn-barcode-indesign.zip" download>
+            <span data-i18n="cta.zip">Λήψη για InDesign</span>
+            <small><span data-i18n="cta.zipSub">ZIP · script και οδηγοί PDF</span><span data-zip-size></span></small>
+          </a>
+          <a class="link" href="#demo" data-i18n="cta.try">Δοκιμάστε το ↓</a>
+        </div>
+      </div>
+
+      <figure class="proof" id="demo" aria-labelledby="demo-title">
+        <p class="label" id="demo-title" data-i18n="demo.title">Ζωντανό δοκίμιο</p>
+        <div class="tile">
+          <svg id="barcode" role="img" aria-label="Γραμμωτός κώδικας" viewBox="-9 -9 139.8 89"></svg>
+        </div>
+        <figcaption class="label" data-caption>Πλάτος μπαρών 30 mm · X = 0,316 mm · ύψος 66%</figcaption>
+        <form class="demo" novalidate>
+          <label class="label" for="code" data-i18n="demo.input">ISBN-13, ISMN-13 ή ISBN-10</label>
+          <div class="field"><input id="code" name="code" value="9789605994839" inputmode="numeric" autocomplete="off" spellcheck="false" aria-describedby="status"></div>
+          <div class="chips" role="group" aria-label="Παραδείγματα" data-i18n-attr="aria-label:demo.examples">
+            <button type="button" data-sample="9789605994839">ISBN</button>
+            <button type="button" data-sample="9790060115615">ISMN</button>
+            <button type="button" data-sample="0-345-24223-8">ISBN-10</button>
+          </div>
+          <p class="status" id="status" role="status" aria-live="polite"></p>
+          <noscript><p class="note">Η ζωντανή προεπισκόπηση χρειάζεται JavaScript. / The live preview needs JavaScript.</p></noscript>
+          <p class="note" data-i18n="demo.note">Η προεπισκόπηση τρέχει τον ίδιο κώδικα με το αρχείο που κατεβάζετε. Στο InDesign τα ψηφία βγαίνουν σε OCR-B, αν είναι εγκατεστημένη, στις ακριβείς διαστάσεις GS1.</p>
+        </form>
+      </figure>
+    </section>
+
+    <section class="section features" id="features" aria-labelledby="features-title">
+      <div class="section-head" data-reveal>
+        <p class="label kicker" data-i18n="features.kicker">§ 01 · Τι κάνει</p>
+        <h2 id="features-title" data-i18n="features.h2">Όσα ελέγχει ο τυπογράφος, ελεγμένα από πριν.</h2>
+      </div>
+      <div class="section-body">
+        <ol>
+          <li data-reveal><h3 data-i18n="f1.t">ISBN-13 και ISMN-13</h3><p data-i18n="f1.p">Βιβλία (978 / 979) και παρτιτούρες (9790). Ο τύπος αναγνωρίζεται από το πρόθεμα.</p></li>
+          <li data-reveal class="d1"><h3 data-i18n="f2.t">Έλεγχος πριν από το σχέδιο</h3><p data-i18n="f2.p">Μήκος, πρόθεμα και ψηφίο ελέγχου ελέγχονται πρώτα. Τα λάθη εμφανίζονται μέσα στο παράθυρο, που μένει ανοιχτό μέχρι να διορθωθούν.</p></li>
+          <li data-reveal><h3 data-i18n="f3.t">ISBN-10 σε ISBN-13</h3><p data-i18n="f3.p">Ένα παλιό ISBN-10 μετατρέπεται με νέο ψηφίο ελέγχου και κρατά τις παύλες σας.</p></li>
+          <li data-reveal class="d1"><h3 data-i18n="f4.t">Διαστάσεις GS1</h3><p data-i18n="f4.p">Ζώνες ησυχίας 11X αριστερά και 7X δεξιά, μπάρες φρουρού που προεκτείνονται κατά 5X, μέγεθος 80–200%.</p></li>
+          <li data-reveal><h3 data-i18n="f5.t">Ψηφία OCR-B</h3><p data-i18n="f5.p">Σε OCR-B όταν είναι εγκατεστημένη, αλλιώς σε Arial, πάντα στο ίδιο οπτικό ύψος.</p></li>
+          <li data-reveal class="d1"><h3 data-i18n="f6.t">Πρόσθετο τιμής EAN-5</h3><p data-i18n="f6.p">Προαιρετικός πενταψήφιος κωδικός δεξιά, για παράδειγμα 90000 για «χωρίς τιμή», με δική του ζώνη ησυχίας.</p></li>
+          <li data-reveal><h3 data-i18n="f7.t">Αρχείο έτοιμο για εκτύπωση</h3><p data-i18n="f7.p">Οι μπάρες ενώνονται σε ένα σύνθετο σχήμα και το κείμενο γίνεται καμπύλες. Το τυπογραφείο δεν χρειάζεται γραμματοσειρές.</p></li>
+          <li data-reveal class="d1"><h3 data-i18n="f8.t">Ασφαλές για το έγγραφό σας</h3><p data-i18n="f8.p">Ολόκληρος ο γραμμωτός κώδικας αναιρείται με ένα βήμα, οι μονάδες και οι χάρακες επανέρχονται, και οι ρυθμίσεις σας μένουν για την επόμενη φορά.</p></li>
+        </ol>
+      </div>
+    </section>
+
+    <div class="split">
+      <section class="ticket-wrap" aria-labelledby="ticket-title" data-reveal>
+        <p class="label kicker" data-i18n="ticket.kicker">§ 02 · Δελτίο εργασίας</p>
+        <h2 id="ticket-title" data-i18n="ticket.h2">Με τις προεπιλογές</h2>
+        <div class="ticket">
+          <header><span class="label" data-i18n="ticket.head">Έξοδος</span><span class="label">EAN-13</span></header>
+          <dl>
+            <div><dt data-i18n="t.width">Πλάτος μπαρών</dt><dd data-t="width">30 mm · X = 0,316 mm</dd></div>
+            <div><dt data-i18n="t.total">Συνολικό πλάτος</dt><dd data-t="total">38,5 mm με το φόντο</dd></div>
+            <div><dt data-i18n="t.height">Ύψος μπαρών</dt><dd data-t="height">14,4 mm · φρουροί +1,6 mm</dd></div>
+            <div><dt data-i18n="t.range">Μέγεθος</dt><dd data-t="range">80–200% του ονομαστικού</dd></div>
+            <div><dt data-i18n="t.digits">Ψηφία</dt><dd data-i18n="t.digitsV">OCR-B, ύψος 1,7 mm</dd></div>
+            <div><dt data-i18n="t.colours">Χρώματα</dt><dd data-i18n="t.coloursV">Μπάρες Black · φόντο Paper</dd></div>
+          </dl>
+        </div>
+      </section>
+
+      <section class="install" id="install" aria-labelledby="install-title">
+        <div data-reveal>
+          <p class="label kicker" data-i18n="install.kicker">§ 03 · Εγκατάσταση</p>
+          <h2 id="install-title" data-i18n="install.h2">Τρία βήματα. Χωρίς επανεκκίνηση.</h2>
+        </div>
+        <ol class="steps">
+          <li data-reveal><p data-i18n="s1">Στο InDesign ανοίξτε <span class="path">Window → Utilities → Scripts</span>.</p></li>
+          <li data-reveal><p data-i18n="s2">Στο πάνελ Scripts κάντε δεξί κλικ στο <span class="path">User</span> και επιλέξτε <span class="path">Reveal in Explorer</span> (σε Mac: <span class="path">Reveal in Finder</span>).</p></li>
+          <li data-reveal><p data-i18n="s3">Αντιγράψτε εκεί το αρχείο <span class="path">.js</span> από το ZIP. Εμφανίζεται αμέσως στη λίστα.</p></li>
+        </ol>
+        <p class="usage" data-reveal data-i18n="usage">Για να το χρησιμοποιήσετε, ανοίξτε το έγγραφο, πηγαίνετε στη σελίδα του οπισθόφυλλου και κάντε διπλό κλικ στο script. Αν θέλετε τον κώδικα στο κέντρο ενός πλαισίου, επιλέξτε πρώτα το πλαίσιο.</p>
+      </section>
+    </div>
+
+    <section class="download" id="download" aria-labelledby="download-title">
+      <svg class="dl-mark" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width=".6"><circle cx="12" cy="12" r="6.5"/><circle cx="12" cy="12" r="2.4" fill="currentColor" stroke="none"/><path d="M12 1v22M1 12h22"/></svg>
+      <div class="dl-head" data-reveal>
+        <p class="label kicker" data-i18n="download.kicker">§ 04 · Λήψη</p>
+        <h2 id="download-title" data-i18n="download.h2">Λήψη</h2>
+        <p class="lede" data-i18n="download.lede">Δωρεάν, για προσωπική και επαγγελματική χρήση. Έκδοση <span data-version>v54</span>.</p>
+      </div>
+      <div class="dl-body d2" data-reveal>
+        <div class="actions">
+          <a class="btn btn-primary" href="downloads/isbn-ismn-barcode-indesign.zip" download>
+            <span data-i18n="download.zip">Λήψη ZIP</span>
+            <small><span data-i18n="cta.zipSub">ZIP · script και οδηγοί PDF</span><span data-zip-size></span></small>
+          </a>
+          <a class="link" href="downloads/guide-el.pdf" data-i18n="download.guide" data-i18n-attr="href:download.guideHref">Οδηγός χρήσης (PDF)</a>
+          <a class="link" href="downloads/isbn-barcode-generator.js" download="ISBN-13 Barcode Generator for Adobe InDesign.js" data-i18n="download.js">Μόνο το script (.js)</a>
+        </div>
+        <ul class="terms">
+          <li><b>✓</b><span data-i18n="lic1">Δωρεάν για προσωπική και επαγγελματική χρήση.</span></li>
+          <li><b>✓</b><span data-i18n="lic2">Οι κώδικες που φτιάχνετε είναι δικοί σας.</span></li>
+          <li><b>×</b><span data-i18n="lic3">Δεν επιτρέπεται η πώληση ή η αναδιανομή του script.</span></li>
+          <li><b>!</b><span data-i18n="lic4">Χωρίς εγγύηση. Ελέγχετε πάντα το δοκίμιο με σαρωτή πριν το τύπωμα.</span></li>
+        </ul>
+        <details>
+          <summary data-i18n="lic.full">Πλήρες κείμενο άδειας</summary>
+          <pre data-licence><a href="downloads/LICENSE.txt">LICENSE.txt</a></pre>
+        </details>
+        <p class="req" data-i18n="req">Adobe InDesign με ExtendScript · αναπτύχθηκε σε InDesign 21 (Windows) · χρειάζεται ανοιχτό έγγραφο · Arial, Helvetica ή Myriad Pro, και προαιρετικά OCR-B.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <p class="label">© 2026 POLYTONIK</p>
+    <p class="label" data-i18n="colophon">Στοιχειοθετήθηκε με GFS Didot, Literata και JetBrains Mono</p>
+    <p class="label"><a href="#main" data-i18n="top">Αρχή ↑</a></p>
+  </footer>
+</div>
+
+<script src="downloads/barcode-lib.js" defer></script>
+<script src="app.js" defer></script>
+</body>
+</html>

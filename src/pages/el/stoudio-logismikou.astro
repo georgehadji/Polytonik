@@ -8,7 +8,7 @@ import { site } from '../../data/site';
 
 // A Greek-only article about the studio: no English version, so the language links go to the English home.
 const s = strings.el;
-const title = 'Τι φτιάχνει το POLYTONIK: ιστότοποι, εφαρμογές ΤΝ και εργαλεία για ελληνικό κείμενο';
+const title = 'Τι φτιάχνει το POLYTONIK: ιστότοποι, ΤΝ, ελληνικό κείμενο';
 const description = 'Το POLYTONIK φτιάχνει ιστότοπους για ιατρεία, εφαρμογές τεχνητής νοημοσύνης που ελέγχει ο άνθρωπος και εργαλεία για ελληνικό και πολυτονικό κείμενο.';
 const mail = `mailto:${site.email}?subject=${encodeURIComponent(s.contact.subject)}`;
 const w = (id: string) => `/el/work/${id}/`;
@@ -20,11 +20,10 @@ const jsonld = {
 const projects = await getCollection('projects');
 const featured = ['omniocr', 'polytone', 'publisher', 'reasoner', 'kohortes', 'elector'].map((id) => projects.find((p) => p.id === id)!);
 ---
-<Layout lang="el" title={`${title} · POLYTONIK`} description={description} jsonld={jsonld} single>
+<Layout lang="el" title={title} description={description} jsonld={jsonld} single>
   <Nav lang="el" alt="/" />
   <main id="main">
     <header class="p-head">
-      <p class="p-area">{s.story.caption}</p>
       <div>
         <h1 class="long" data-reveal>Τι φτιάχνει το POLYTONIK</h1>
         <p class="sum" data-reveal style="--r:1">Ιστότοποι, εφαρμογές ΤΝ και εργαλεία για ελληνικό κείμενο.</p>

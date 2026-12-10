@@ -46,7 +46,10 @@ const tokens = (p: (typeof passages)[number]) => {
   return out;
 };
 ---
-<Layout lang={lang} jsonld={{ '@type': 'Organization', name: 'POLYTONIK', url: new URL('/', Astro.site).href, description: s.meta.description, email: site.email }}>
+<Layout lang={lang} jsonld={{ '@graph': [
+  { '@type': 'WebSite', name: 'POLYTONIK', url: new URL('/', Astro.site).href, inLanguage: lang },
+  { '@type': 'Organization', name: 'POLYTONIK', url: new URL('/', Astro.site).href, logo: new URL('/logo.png', Astro.site).href, description: s.meta.description, email: site.email },
+] }}>
   <div class="story dark" data-story>
     <Nav lang={lang} />
     <div class="pin" data-on="all">

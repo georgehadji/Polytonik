@@ -1,5 +1,6 @@
 ---
 import { getCollection } from 'astro:content';
+import { srcset } from '../srcset';
 import Layout from '../layouts/Layout.astro';
 import Nav from './Nav.astro';
 import Footer from './Footer.astro';
@@ -12,17 +13,18 @@ const { lang, kind } = Astro.props;
 const s = strings[lang];
 const t = s.services[kind];
 const list = (await getCollection('projects')).filter((p) => p.data.area === kind).sort((a, b) => a.data.order - b.data.order);
+// The first four with a screenshot (not a drawing) show the work before the list names it.
+const shots = list.filter((p) => !p.data.image.src.endsWith('.svg')).slice(0, 4);
 const mail = `mailto:${site.email}?subject=${encodeURIComponent(s.contact.subject)}`;
 const jsonld = {
   '@type': 'Service', name: t.h1, description: t.description, url: new URL(Astro.url.pathname, Astro.site).href,
   provider: { '@type': 'Organization', name: 'POLYTONIK', url: new URL('/', Astro.site).href },
 };
 ---
-<Layout lang={lang} title={`${t.title} · POLYTONIK`} description={t.description} jsonld={jsonld}>
+<Layout lang={lang} title={`${t.title} · POLYTONIK`.length > 60 ? t.title : `${t.title} · POLYTONIK`} description={t.description} jsonld={jsonld}>
   <Nav lang={lang} />
   <main id="main">
     <header class="p-head">
-      <p class="p-area">{s.work.areas[kind]}</p>
       <div>
         <h1 class="long" data-reveal>{t.h1}</h1>
         <p class="sum" data-reveal style="--r:1">{t.sum}</p>
@@ -33,16 +35,22 @@ const jsonld = {
       </div>
     </header>
 
+    <ul class="p-shots">
+      {shots.map((p, i) => (
+        <li data-reveal style={`--r:${i}`}><a href={href(lang, `/work/${p.id}/`)}><img src={p.data.image.src} srcset={srcset(p.data.image.src)} sizes="(max-width: 860px) 100vw, 50vw" alt={p.data.image.alt[lang]} width="1200" height="900" loading={i < 2 ? undefined : 'lazy'} decoding="async" /><span>{p.data.title[lang]}</span></a></li>
+      ))}
+    </ul>
+
     <div class="p-galley bare">
-      <div class="p-text">
+      <div class="p-text" data-reveal>
         <h2>{t.builtH}</h2>
         <p>{t.built}</p>
         <h2>{s.services.startH}</h2>
         <p>{s.contact.lead} <a class="link" href={mail}>{site.email}</a></p>
       </div>
-      <div class="p-plate">
+      <div class="p-plate" data-reveal style="--r:1">
         <h2 class="sr-only">{t.listH}</h2>
-        <dl class="p-spec">
+        <dl class="p-spec list">
           {list.map((p) => (
             <div>
               <dt><a class="link" href={href(lang, `/work/${p.id}/`)}>{p.data.title[lang]}</a></dt>
