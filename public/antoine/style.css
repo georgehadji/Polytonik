@@ -42,7 +42,7 @@ body {
   background: var(--bg);
   color: var(--text);
   font: 400 1rem/1.55 var(--sans);
-  min-height: 100vh;
+  min-height: 100svh;
   /* faint scanline grid */
   background-image:
     linear-gradient(var(--scan) 1px, transparent 1px),
@@ -96,7 +96,7 @@ h1 {
   width: calc(100% - 6px); /* leave room for the offset shadow */
   min-height: 3.5rem; padding: 1rem 1.25rem;
   background: var(--accent); color: var(--on-accent);
-  font-weight: 700; font-size: 1rem; line-height: 1.2; letter-spacing: -0.01em; text-decoration: none;
+  font-weight: 700; font-size: 1.125rem; line-height: 1.2; letter-spacing: -0.01em; text-decoration: none;
   border-radius: 2px;
   box-shadow: 6px 6px 0 var(--text);
   transition: transform 100ms var(--ease-out), box-shadow 100ms var(--ease-out), background-color 100ms;
@@ -135,7 +135,7 @@ h1 {
 .picks input { position: absolute; inset: 0; margin: 0; opacity: 0; cursor: pointer; }
 .picks span {
   display: inline-flex; align-items: center; min-height: 2.75rem; padding: 0 0.85rem;
-  border: 1px solid var(--muted); color: var(--muted); font-size: 0.9375rem;
+  border: 1px solid var(--muted); color: var(--muted); font-size: 0.875rem;
   transition: color 120ms var(--ease-out), border-color 120ms var(--ease-out), background-color 120ms var(--ease-out);
 }
 .picks input:checked + span { color: var(--on-accent); background: var(--accent); border-color: var(--accent); font-weight: 700; }
@@ -156,7 +156,7 @@ section + section { border-top: 1px solid var(--line); padding-block: var(--s5);
 
 /* The two reasons people come, large; the rest, a short list. */
 .lead { display: grid; gap: var(--s4); margin-bottom: var(--s4); }
-.lead p { margin: 0; max-width: 30rem; color: var(--muted); font-size: 1.0625rem; }
+.lead p { margin: 0; max-width: 30rem; color: var(--muted); font-size: 1.125rem; }
 .lead strong {
   display: block; margin-bottom: 0.35rem; color: var(--text);
   font-size: clamp(2rem, 5vw, 3.25rem); line-height: 1.05; letter-spacing: -0.045em; font-weight: 800;
@@ -168,6 +168,9 @@ section + section { border-top: 1px solid var(--line); padding-block: var(--s5);
 .more strong { color: var(--text); font-weight: 600; }
 
 .android p { margin: 0; max-width: 40rem; }
+.shot { margin: var(--s4) 0 0; max-width: 48rem; }
+.shot img { display: block; width: 100%; height: auto; }
+.shot figcaption { margin-top: var(--s1); font-size: 0.875rem; color: var(--muted); }
 .android .btn { margin-top: var(--s3); }
 
 .foot {
@@ -179,7 +182,7 @@ section + section { border-top: 1px solid var(--line); padding-block: var(--s5);
 /* Mobile first: the rules above are the phone layout. These widen it. */
 @media (min-width: 30rem) {
   .get { justify-items: start; }
-  .btn { width: auto; padding-inline: 1.75rem; font-size: 1.125rem; }
+  .btn { width: auto; padding-inline: 1.75rem; }
 }
 @media (min-width: 52rem) {
   .hero { grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); align-items: center; padding-block: var(--s5) var(--s6); }
