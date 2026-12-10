@@ -14,7 +14,9 @@ const s = strings[lang];
 const t = s.services[kind];
 const list = (await getCollection('projects')).filter((p) => p.data.area === kind).sort((a, b) => a.data.order - b.data.order);
 // The first four with a screenshot (not a drawing) show the work before the list names it.
-const shots = list.filter((p) => !p.data.image.src.endsWith('.svg')).slice(0, 4);
+// The Orchestrator's picture is a demo site it generated, which reads as client work here.
+const ownOutput = new Set(['orchestrator']);
+const shots = list.filter((p) => !p.data.image.src.endsWith('.svg') && !ownOutput.has(p.id)).slice(0, 4);
 const mail = `mailto:${site.email}?subject=${encodeURIComponent(s.contact.subject)}`;
 const jsonld = {
   '@type': 'Service', name: t.h1, description: t.description, url: new URL(Astro.url.pathname, Astro.site).href,

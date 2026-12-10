@@ -323,6 +323,8 @@ p { text-wrap: pretty; }
 .p-text p { max-width: 60ch; margin-bottom: 40px; }
 .p-text.essay p, .p-text.essay ul { max-width: 60ch; margin-bottom: 20px; }
 .p-text.essay h2 { font-size: var(--step-lead); line-height: 1.2; margin: 56px 0 14px; }
+.p-galley.bare .p-text:not(.essay) { align-self: start; position: sticky; top: 0; }
+.p-galley.bare .p-text:not(.essay) h2 { font-size: var(--step-lead); line-height: 1.2; margin-bottom: 14px; }
 .essay-fig { max-width: 60ch; margin: 28px 0 32px; }
 .essay-fig a { display: block; }
 .essay-fig img { width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; object-position: left top; background: var(--surface); }
@@ -362,7 +364,8 @@ p { text-wrap: pretty; }
 .p-others span { display: block; font-size: var(--step-small); margin-top: 12px; }
 @media (max-width: 960px) {
   .p-galley, .p-galley.bare { grid-template-columns: minmax(0, 1fr); }
-  .p-plate { position: static; order: 2; }
+  .p-plate, .p-galley.bare .p-text:not(.essay) { position: static; }
+  .p-plate { order: 2; }
   .p-text { order: 1; }
   .p-notes { order: 3; padding-bottom: 8px; }
   .p-head > div { grid-column: 1 / -1; }

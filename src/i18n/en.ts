@@ -55,7 +55,7 @@ export default {
       sum: 'Opening hours, address and phone number, where patients look for them: on their phone.',
       builtH: 'What has been built',
       built:
-        'A small-animal veterinary clinic in Peraia and Trilofos, a dermatologist’s practice in Peraia and a speech therapist in Kalamaria each have a live site from the studio. So do an armwrestling tournament in Thessaloniki, a Greek news site that translates the Turkish press, and a tutoring site with interactive simulations. The studio also built the online shop of a Thessaloniki clothing label, a site for internships in Greece and Cyprus, and the sites of a public-dialogue initiative and a blood donors’ association.',
+        'A small-animal veterinary clinic in Peraia and Trilofos, a dermatologist’s practice in Peraia and a speech therapist in Kalamaria each have a live site from the studio. The list gives every website the studio has built, with a link to each one that is live.',
       listH: 'Websites by the studio',
     },
     ai: {
