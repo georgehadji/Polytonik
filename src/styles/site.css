@@ -1,5 +1,5 @@
 /* POLYTONIK — tokens and styles. Direction: "The name as a monument" (taste-skill seed 83229307).
-   Type: PN Syngramma (POLYTONIK, OFL). Palette: the business card: Obsidian Black, Warm Ivory, Charcoal; accent Aegean blue (complement of the ivory, same hue as the charcoal). */
+   Type: PN Syngramma (POLYTONIK, OFL). Palette: the business card: Obsidian Black, Warm Ivory, Charcoal; accent sea green (analogous to the charcoal's blue). */
 
 @font-face { font-family: 'PN Syngramma'; src: url('/fonts/PNSyngramma-Regular.woff2') format('woff2'); font-weight: 400; font-style: normal; font-display: swap; }
 @font-face { font-family: 'PN Syngramma'; src: url('/fonts/PNSyngramma-Italic.woff2') format('woff2'); font-weight: 400; font-style: italic; font-display: swap; }
@@ -10,8 +10,8 @@
   --surface: #e9e4d9;
   --ink: #111111;
   --muted: #5b5750;
-  --accent: #4f86b5;
-  --accent-hover: #6b9cc6;
+  --accent: #3f8d70;
+  --accent-hover: #4ca987;
   --accent-ink: #111111;
   --dark: #111111;
   --dark-ink: #ffffff;
