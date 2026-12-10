@@ -71,7 +71,7 @@ a { color: inherit; }
 
 .mono { font-family: var(--mono); }
 .label {
-  font: 600 .72rem/1.4 var(--mono);
+  font: 600 .8125rem/1.4 var(--mono);
   letter-spacing: .12em;
   text-transform: uppercase;
   color: var(--ink-2);
@@ -134,10 +134,10 @@ a { color: inherit; }
 }
 .wordmark { display: flex; align-items: baseline; gap: 12px; text-decoration: none; }
 .wordmark b { font: 400 1.7rem/1 var(--display); letter-spacing: .01em; }
-.wordmark span { font: 400 .72rem/1.2 var(--mono); color: var(--ink-2); letter-spacing: .08em; text-transform: uppercase; }
+.wordmark span { font: 400 .8125rem/1.2 var(--mono); color: var(--ink-2); letter-spacing: .08em; text-transform: uppercase; }
 .masthead nav { display: flex; align-items: center; gap: clamp(12px, 2.4vw, 30px); }
 .masthead nav a {
-  font: 600 .75rem/1 var(--mono); letter-spacing: .1em; text-transform: uppercase;
+  font: 600 .8125rem/1 var(--mono); letter-spacing: .1em; text-transform: uppercase;
   text-decoration: none; padding: 14px 0; position: relative;
 }
 .masthead nav a::after {
@@ -147,7 +147,7 @@ a { color: inherit; }
 .masthead nav a:hover::after { right: 0; }
 .lang { display: inline-flex; border: 1.5px solid var(--ink); }
 .lang button {
-  font: 600 .75rem/1 var(--mono); letter-spacing: .08em;
+  font: 600 .8125rem/1 var(--mono); letter-spacing: .08em;
   min-width: 44px; min-height: 40px; border: 0; cursor: pointer;
   background: transparent; color: var(--ink);
 }
@@ -164,13 +164,13 @@ a { color: inherit; }
 .hero-copy, .proof { grid-column: 1 / -1; }
 .proof { margin: 48px 0 0; }
 @media (min-width: 961px) {
-  .hero-copy { grid-column: 1 / span 7; }
-  .proof { grid-column: 8 / span 5; margin-top: clamp(0px, 6vw, 96px); }
+  .hero-copy { grid-column: 1 / span 8; }
+  .proof { grid-column: 9 / span 4; margin-top: clamp(0px, 6vw, 96px); }
 }
 .kicker { display: flex; align-items: center; gap: 12px; }
 .kicker::before { content: ""; width: 36px; height: 2px; background: var(--magenta); }
 h1 {
-  font: 400 clamp(2.7rem, 7.4vw, 6.6rem)/.98 var(--display);
+  font: 400 clamp(2.7rem, 5.2vw, 4.4rem)/.98 var(--display);
   letter-spacing: -.012em;
   margin: .35em 0 .45em;
   text-wrap: balance;
@@ -192,12 +192,12 @@ h1 {
   border: 1.5px solid var(--ink); background: transparent;
   transition: transform .25s var(--ease), box-shadow .25s var(--ease), background .25s;
 }
-.btn small { font: 400 .7rem/1.2 var(--mono); letter-spacing: .02em; text-transform: none; opacity: .75; }
+.btn small { font: 400 .8125rem/1.2 var(--mono); letter-spacing: .02em; text-transform: none; opacity: .75; }
 .btn-primary { background: var(--ink); color: var(--paper); box-shadow: 4px 4px 0 var(--magenta); }
 .btn-primary:hover { transform: translate(-2px, -2px); box-shadow: 7px 7px 0 var(--magenta), -3px -3px 0 var(--cyan); }
 .btn-primary:active { transform: translate(2px, 2px); box-shadow: 1px 1px 0 var(--magenta); }
 .link {
-  font: 600 .8rem/1 var(--mono); letter-spacing: .08em; text-transform: uppercase;
+  font: 600 .8125rem/1 var(--mono); letter-spacing: .08em; text-transform: uppercase;
   text-decoration: none; padding: 14px 0; border-bottom: 1.5px solid var(--ink);
 }
 .link:hover { color: var(--magenta); border-color: var(--magenta); }
@@ -229,7 +229,7 @@ h1 {
 .field:focus-within { outline: 3px solid var(--magenta); outline-offset: 3px; }
 .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
 .chips button {
-  font: 600 .7rem/1 var(--mono); letter-spacing: .08em; cursor: pointer;
+  font: 600 .8125rem/1 var(--mono); letter-spacing: .08em; cursor: pointer;
   min-height: 36px; padding: 0 12px; background: transparent; color: var(--ink);
   border: 1px solid var(--rule); transition: border-color .2s, color .2s;
 }
@@ -296,7 +296,7 @@ h2 {
 .ticket dl { margin: 0; padding: 6px 18px 14px; }
 .ticket dl div { display: grid; gap: 3px; padding: 12px 0; border-bottom: 1px dashed var(--rule); }
 .ticket dl div:last-child { border-bottom: 0; }
-.ticket dt { font: 600 .68rem/1.5 var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--ink-2); }
+.ticket dt { font: 600 .8125rem/1.5 var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--ink-2); }
 .ticket dd { margin: 0; font: 400 1rem/1.45 var(--mono); }
 
 .steps { list-style: none; margin: 0; padding: 0; counter-reset: s; }
@@ -335,18 +335,18 @@ html:lang(en) .download h2 { font-size: min(11rem, 19cqi); }
 .terms { list-style: none; margin: 34px 0 0; padding: 0; display: grid; gap: 10px; }
 .terms li { display: grid; grid-template-columns: 26px 1fr; font-size: .97rem; }
 .terms b { font: 600 .9rem/1.6 var(--mono); color: var(--magenta); }
-.req { margin: 26px 0 0; font: 400 .76rem/1.7 var(--mono); opacity: .75; }
+.req { margin: 26px 0 0; font: 400 .8125rem/1.7 var(--mono); opacity: .75; }
 details { margin-top: 26px; border-top: 1px solid color-mix(in srgb, var(--paper) 30%, transparent); }
 summary {
   cursor: pointer; list-style: none; padding: 16px 0;
-  font: 600 .78rem/1 var(--mono); letter-spacing: .1em; text-transform: uppercase;
+  font: 600 .8125rem/1 var(--mono); letter-spacing: .1em; text-transform: uppercase;
 }
 summary::-webkit-details-marker { display: none; }
 summary::before { content: "+ "; color: var(--magenta); }
 details[open] summary::before { content: "− "; }
 details pre {
   margin: 0; max-height: 26rem; overflow: auto; white-space: pre-wrap;
-  font: 400 .78rem/1.6 var(--mono); opacity: .85;
+  font: 400 .8125rem/1.6 var(--mono); opacity: .85;
   overflow-wrap: anywhere;
 }
 .dl-mark {
