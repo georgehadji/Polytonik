@@ -141,6 +141,8 @@ p { text-wrap: pretty; }
 .frame.left img { object-position: left center; }
 .frame.contain { background: #fff; } .frame.contain img { object-fit: contain; padding: 16px; }
 .frame.phones { background: #e9e7ef; } .frame.phones img { object-fit: contain; }
+.step[data-step='all'] .frame { position: relative; }
+.p-hero img { view-transition-name: shot; }
 .track { display: none; }
 .mini {
   position: sticky; top: 0; z-index: 2; margin: 0; padding: 26px var(--margin) 12px; background: var(--dark);
@@ -206,7 +208,7 @@ p { text-wrap: pretty; }
 .work h2 .ind { padding-left: 3vw; }
 .work-body { margin-top: 96px; padding-inline: var(--margin); }
 .work-figure { grid-column: 1 / 6; align-self: start; position: sticky; top: 32px; }
-.work-figure img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; object-position: top left; background: var(--bg); transition: opacity 200ms; }
+.work-figure img { width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; object-position: top center; background: var(--bg); transition: opacity 200ms; }
 .work-figure figcaption { font-size: var(--step-small); margin-top: 12px; }
 .work-index { grid-column: 7 / 13; }
 .filters { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 40px; }
@@ -358,7 +360,17 @@ p { text-wrap: pretty; }
   .js [data-reveal].is-in { opacity: 1; transform: none; }
   .plate .greek.morph .w { animation: word-in 460ms var(--ease-out) both; animation-delay: calc(var(--k) * 40ms); }
   .drift { animation: drift 22s ease-in-out infinite alternate; }
+  /* The scan is read once, top to bottom, as OmniOCR reads it. */
+  .js .step[data-step='all'] .frame::after {
+    content: ''; position: absolute; inset: 0; pointer-events: none; transform: translateY(-100%);
+    border-bottom: 3px solid var(--accent);
+    animation: read 2600ms ease-in-out 900ms forwards;
+  }
+  /* Between pages: a short cross-fade; the clicked picture grows into the next page's hero. */
+  @view-transition { navigation: auto; }
+  ::view-transition-group(shot) { animation-duration: 450ms; animation-timing-function: var(--ease-out); }
 }
+@keyframes read { from { transform: translateY(-100%); opacity: 1; } 88% { transform: translateY(0); opacity: 1; } to { transform: translateY(0); opacity: 0; } }
 @keyframes line-up { to { transform: none; } }
 @keyframes acc-drop { from { opacity: 0; translate: 0 -0.5em; } to { opacity: 1; translate: 0 0; } }
 @keyframes fade-up { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: none; } }

@@ -17,7 +17,7 @@ const byArea = areas.flatMap((a) => projects.filter((p) => p.data.area === a));
 const intro = '/images/ocr-scan.webp';
 const first = (byArea.find((p) => p.data.image.src !== intro) ?? byArea[0]).data;
 // The reel: six pictures that read at a glance.
-const reel = ['reasoner', 'kohortes', 'isbn-barcodes', 'papadakis-vet', 'salonica-cup', 'pn-typefaces']
+const reel = ['chaoslab', 'kohortes', 'isbn-barcodes', 'papadakis-vet', 'salonica-cup', 'pn-typefaces']
   .map((id) => projects.find((p) => p.id === id)!);
 const mail = `mailto:${site.email}?subject=${encodeURIComponent(s.contact.subject)}`;
 const [user, domain] = site.email.split('@');
@@ -132,7 +132,7 @@ const tokens = (p: (typeof passages)[number]) => {
       <h2 id="work-h" data-reveal><span class="ind">{h2a},</span><br />{h2b}</h2>
       <div class="work-body grid">
         <figure class="work-figure" data-reveal>
-          <img id="work-img" src={first.image.src} alt={first.image.alt[lang]} width="800" height="1000" loading="lazy" decoding="async" />
+          <img id="work-img" src={first.image.src} alt={first.image.alt[lang]} width="800" height="600" loading="lazy" decoding="async" />
           <figcaption id="work-cap">{first.title[lang]}</figcaption>
         </figure>
         <div class="work-index">

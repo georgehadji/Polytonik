@@ -170,4 +170,17 @@
     };
     for (const a of $$('.rows a', work)) { a.addEventListener('mouseenter', () => preview(a)); a.addEventListener('focus', () => preview(a)); }
   }
+
+  // Page transitions: the clicked project's picture becomes the next page's hero (where the browser supports it).
+  document.addEventListener('click', (e) => {
+    const a = e.target.closest && e.target.closest('a[href*="/work/"]');
+    if (!a) return;
+    const shown = document.getElementById('work-img');
+    const pic = a.querySelector('img') || (shown && a.dataset.img === shown.getAttribute('src') ? shown : null);
+    if (!pic) return;
+    for (const h of $$('.p-hero img')) h.style.viewTransitionName = 'none';
+    pic.style.viewTransitionName = 'shot';
+  });
+  // Coming back with the back button, clear the names so the next click starts clean.
+  addEventListener('pageshow', () => { for (const el of $$('img[style*="view-transition-name"]')) el.style.viewTransitionName = ''; });
 })();
