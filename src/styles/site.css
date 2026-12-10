@@ -15,9 +15,9 @@
   --dark: #111111;
   --dark-ink: #f4f0e7;
   --dark-muted: #cdc7bb;
-  --dark-raise: #293033;
-  --dark-raise-hover: #343c40;
-  --dark-line: #3a3e40;
+  --dark-raise: #282726;
+  --dark-raise-hover: #33322f;
+  --dark-line: #3a3937;
   --accent-text: var(--ink);
 
   --font: 'PN Syngramma', 'Iowan Old Style', Georgia, serif;
@@ -157,7 +157,8 @@ p { text-wrap: pretty; }
 /* Pinned only on wide screens, with script, with motion allowed, and until the visitor tabs (then it flows). */
 @media (min-width: 861px) and (prefers-reduced-motion: no-preference) {
   .js:not(.kbd) .story .pin { position: sticky; top: 0; height: 100svh; padding: 0; overflow: hidden; }
-  .js:not(.kbd) .story .monument { position: absolute; inset: 0; padding: 0; pointer-events: none; }
+  .js:not(.kbd) .story .monument { position: absolute; inset: 0; padding: 0; pointer-events: none; transition: opacity 450ms var(--ease-out); }
+  .js:not(.kbd) .pin:not([data-on='all']) .monument { opacity: 0; }
   .js:not(.kbd) .story .monument .line { position: absolute; margin: 0; }
   .js:not(.kbd) .story .monument .l1 { left: var(--margin); top: var(--navh); }
   .js:not(.kbd) .story .monument .l2 { right: var(--margin); bottom: 16px; }
@@ -212,7 +213,7 @@ p { text-wrap: pretty; }
 .work-intro a { color: var(--dark-ink); }
 .work-body { margin-top: 96px; padding-inline: var(--margin); }
 .work-figure { grid-column: 1 / 6; align-self: start; position: sticky; top: 32px; }
-.work-figure img { width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; object-position: top center; background: var(--bg); transition: opacity 200ms; }
+.work-figure img { width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; object-position: left top; background: var(--bg); transition: opacity 200ms; }
 .work-figure figcaption { font-size: var(--step-small); margin-top: 12px; }
 .work-index { grid-column: 7 / 13; }
 .filters { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 40px; }
@@ -243,7 +244,8 @@ p { text-wrap: pretty; }
   .work-body { margin-top: 48px; }
   .work-index { grid-column: 1 / -1; }
   .work-figure { grid-column: 1 / -1; position: static; order: 2; width: 60%; justify-self: end; margin-top: 48px; }
-  .rows .y { display: none; }
+  .rows a { grid-template-columns: minmax(0, 1fr); gap: 2px; }
+  .rows .y { text-align: left; white-space: normal; }
 }
 
 /* ---------- The habit: heading left, text and facts right ---------- */
@@ -255,8 +257,8 @@ p { text-wrap: pretty; }
 .reel-intro { padding-inline: var(--margin); }
 .reel-intro h2 { font-size: var(--step-head); }
 .reel-intro .more { font-size: var(--step-small); margin-top: 16px; }
-.reel-track { display: flex; gap: var(--gap); overflow-x: auto; scroll-snap-type: x mandatory; padding: 0 var(--margin) 16px; overscroll-behavior-x: contain; }
-.reel-card { flex: none; width: min(78vw, 30rem); scroll-snap-align: center; transform-origin: bottom; }
+.reel-track { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px var(--gap); padding: 0 var(--margin); }
+.reel-card { transform-origin: bottom; }
 .reel-card a { display: block; text-decoration: none; }
 .reel-card .f { aspect-ratio: 4 / 3; overflow: hidden; background: var(--bg); }
 .reel-card img { width: 100%; height: 100%; object-fit: cover; object-position: top center; transition: scale 250ms var(--ease-out); }
@@ -268,8 +270,8 @@ p { text-wrap: pretty; }
   .js:not(.kbd) .reel-pin { position: sticky; top: 0; height: 100svh; display: flex; align-items: center; gap: 0; overflow: hidden; }
   .js:not(.kbd) .reel-intro { flex: none; width: 30vw; padding-right: 2.5rem; }
   .js:not(.kbd) .reel-window { flex: 1; min-width: 0; overflow: hidden; }
-  .js:not(.kbd) .reel-track { overflow: visible; padding: 0; scroll-snap-type: none; will-change: transform; }
-  .js:not(.kbd) .reel-card { width: clamp(20rem, 34vw, 36rem); }
+  .js:not(.kbd) .reel-track { display: flex; overflow: visible; padding: 0; will-change: transform; }
+  .js:not(.kbd) .reel-card { flex: none; width: clamp(20rem, 34vw, 36rem); }
 }
 
 /* ---------- Contact: the email as display type ---------- */
@@ -345,7 +347,7 @@ p { text-wrap: pretty; }
 .p-next-link:hover strong, .p-next-link:focus-visible strong { transform: translateX(12px); }
 .p-others { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--gap); margin-top: 64px; }
 .p-others a { display: block; text-decoration: none; }
-.p-others img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; object-position: top center; background: var(--surface); }
+.p-others img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; object-position: left top; background: var(--surface); }
 .p-others span { display: block; font-size: var(--step-small); margin-top: 12px; }
 @media (max-width: 960px) {
   .p-galley, .p-galley.bare { grid-template-columns: minmax(0, 1fr); }
