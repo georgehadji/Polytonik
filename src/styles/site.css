@@ -10,8 +10,8 @@
   --surface: #e9e4d9;
   --ink: #111111;
   --muted: #5b5750;
-  --accent: #3f8d70;
-  --accent-hover: #4ca987;
+  --accent: #4ca987;
+  --accent-hover: #64b99a;
   --accent-ink: #111111;
   --dark: #111111;
   --dark-ink: #ffffff;
@@ -77,7 +77,7 @@ p { text-wrap: pretty; }
 /* Buttons: one shape, square corners, 48px tall. */
 .btn {
   display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 0 22px;
-  background: var(--accent); color: var(--accent-ink); font: inherit; font-size: var(--step-small); font-weight: 700;
+  background: var(--accent); color: var(--accent-ink); font: inherit; font-size: 1rem; font-weight: 700;
   text-decoration: none; border: 0; cursor: pointer;
   transition: transform 160ms var(--ease-out), background-color 160ms;
 }
