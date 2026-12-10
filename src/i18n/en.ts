@@ -4,7 +4,7 @@ export default {
     description:
       'An independent studio building AI apps, Android apps, software for Greek text and books, websites and research tools. Greek and English.',
   },
-  nav: { work: 'Work', principle: 'Principle', contact: 'Contact', lang: 'Ελληνικά', langLabel: 'Διαβάστε στα ελληνικά' },
+  nav: { work: 'Work', contact: 'Contact', lang: 'Ελληνικά', langLabel: 'Διαβάστε στα ελληνικά' },
   hero: {
     h1: 'POLYTONIK, a software studio',
     motto: 'AI for human beings.',
@@ -34,12 +34,6 @@ export default {
     android: { p: 'Antoine saves videos from over 1,800 sites straight to an Android phone. On mobile data it asks before any download over 100 MB.', more: 'About Antoine', get: 'Download Antoine', img: 'Antoine on an Android phone: the link screen and the mobile-data settings' },
     web: { p: 'Live websites for a vet, a dermatologist, a speech therapist and an armwrestling cup in Thessaloniki. Written for the people who walk in.', more: 'The vet clinic site', img: 'Home page of the Papadakis veterinary clinic website' },
     science: { p: 'Kohortes sets Greece’s population against Europe’s. The build fails when a number cannot be traced to its source.', more: 'About Kohortes', img: 'Kohortes: the population pyramid of Greece, 2024 against 2001, with its source line' },
-  },
-  principle: {
-    lead: 'How the work is checked',
-    body2:
-      'The studio’s work comes in five kinds, with one habit: the machine proposes, a person checks.',
-    facts: { since: 'Building since', sinceValue: 'February 2026', langs: 'Works in', langsValue: 'Greek and English', reach: 'Reach', reachValue: 'Email, any day' },
   },
   gallery: { h2: 'Made here', all: 'All twenty-nine in the index' },
   contact: {
