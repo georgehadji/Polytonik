@@ -13,6 +13,10 @@ AddType image/svg+xml .svg
   <FilesMatch "\.html?$">
     Header always set Content-Security-Policy "default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'; upgrade-insecure-requests"
   </FilesMatch>
+  # A parent folder's .htaccess (the site this page is copied into) may set its own policy on every file.
+  <FilesMatch "\.pdf$">
+    Header always unset Content-Security-Policy
+  </FilesMatch>
   Header always set X-Content-Type-Options "nosniff"
   Header always set X-Frame-Options "DENY"
   Header always set Referrer-Policy "no-referrer"
