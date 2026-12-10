@@ -18,13 +18,13 @@ const flagships = (await getCollection('projects')).filter((p) => p.data.flagshi
     </ul>
     <div class="cols">
       <div>
-        <h3>{s.footer.areas}</h3>
+        <h2>{s.footer.areas}</h2>
         <ul>
           {areas.map((a) => <li><a href={href(lang, `/?area=${a}#work`)}>{s.work.areas[a]}</a></li>)}
         </ul>
       </div>
       <div>
-        <h3>{s.footer.site}</h3>
+        <h2>{s.footer.site}</h2>
         <ul>
           {flagships.map((p) => <li><a href={href(lang, `/work/${p.id}/`)}>{p.data.title[lang]}</a></li>)}
           <li><a href={otherLangPath(lang, Astro.url.pathname)} hreflang={other} lang={other}>{s.nav.lang}</a></li>

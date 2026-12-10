@@ -1,15 +1,15 @@
 export default {
   meta: {
-    title: 'POLYTONIK · AI for human beings',
+    title: 'POLYTONIK · AI that shows its work',
     description:
       'An independent studio building AI apps, Android apps, software for Greek text and books, websites and research tools. Greek and English.',
   },
-  nav: { work: 'Work', contact: 'Contact', lang: 'Ελληνικά', langLabel: 'Διαβάστε στα ελληνικά' },
+  nav: { work: 'Work', contact: 'Contact', lang: 'Ελληνικά', langLabel: 'Διαβάστε στα ελληνικά', theme: 'Light theme' },
   hero: {
     h1: 'POLYTONIK, a software studio',
-    motto: 'AI for human beings.',
-    line: 'Software for Greek text, books and machine answers that people can check.',
-    cta: 'Start a project',
+    motto: 'AI that shows its work.',
+    line: 'Websites, apps and AI tools, built so people can check what the machine does.',
+    cta: 'Email the studio',
   },
   demo: {
     h2: 'Accents, one word at a time',
@@ -21,21 +21,22 @@ export default {
     open: 'About Polytone',
   },
   work: {
-    h2: 'Twenty-nine projects, five kinds',
+    h2a: '{n} projects', h2b: 'five kinds',
     table: 'Index',
     areas: { ai: 'AI apps', apps: 'Apps', android: 'Android apps', web: 'Websites', science: 'Scientific research' },
     all: 'All',
     filter: 'Show',
+    shown: 'Projects shown: {n}',
   },
   story: {
     caption: 'From the studio',
     intro: { img: 'A polytonic page from a book on the Byzantine monuments of Thessaloniki, as OmniOCR reads it' },
     ai: { p: 'Reasoner puts a hard question to rival models and labels every claim verified, hypothesis or unresolved. You decide what to trust.', more: 'About Reasoner', img: 'Reasoner: an answer whose claims each carry a label' },
-    android: { p: 'Antoine saves videos from over 1,800 sites straight to an Android phone. On mobile data it asks before any download over 100 MB.', more: 'About Antoine', get: 'Download Antoine', img: 'Antoine on an Android phone: the link screen and the mobile-data settings' },
+    android: { p: 'Antoine saves videos from over 1,800 sites. The Windows app is out now. The Android app, shown here, is not out yet.', more: 'About Antoine', get: 'Download Antoine', img: 'Antoine on an Android phone: the link screen and the mobile-data settings' },
     web: { p: 'Live websites for a vet, a dermatologist, a speech therapist and an armwrestling cup in Thessaloniki. Written for the people who walk in.', more: 'The vet clinic site', img: 'Home page of the Papadakis veterinary clinic website' },
     science: { p: 'Kohortes sets Greece’s population against Europe’s. The build fails when a number cannot be traced to its source.', more: 'About Kohortes', img: 'Kohortes: the population pyramid of Greece, 2024 against 2001, with its source line' },
   },
-  gallery: { h2: 'Made here', all: 'All twenty-nine in the index' },
+  gallery: { h2: 'Made here', all: 'All {n} in the index' },
   contact: {
     h2: 'Write to the studio',
     lead: 'Say what you need built, for whom, and by when.',
@@ -49,8 +50,9 @@ export default {
   },
   project: {
     proof: 'Proof',
+    by: 'A POLYTONIK project',
     fig: 'Fig.',
-    notes: 'Proof notes',
+    notes: 'In numbers',
     back: 'All work',
     problem: 'The problem',
     built: 'What was built',

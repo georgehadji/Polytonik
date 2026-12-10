@@ -1,5 +1,6 @@
 import { describe, it, expect } from 'vitest';
 import { readFileSync, existsSync } from 'node:fs';
+import { createHash } from 'node:crypto';
 import { parse } from 'yaml';
 import { project } from '../src/schema';
 import en from '../src/i18n/en';
@@ -38,6 +39,14 @@ describe('ui strings', () => {
   const keys = (o: object, p = ''): string[] =>
     Object.entries(o).flatMap(([k, v]) => (v && typeof v === 'object' ? keys(v, `${p}${k}.`) : [`${p}${k}`]));
   it('en and el have the same keys', () => expect(keys(el).sort()).toEqual(keys(en).sort()));
+});
+
+describe('security header', () => {
+  it('allows the inline head script by its hash', () => {
+    const [, script] = readFileSync('src/layouts/Layout.astro', 'utf8').match(/<script is:inline>(.*?)<\/script>/s)!;
+    const hash = createHash('sha256').update(script).digest('base64');
+    expect(readFileSync('public/.htaccess', 'utf8')).toContain(`'sha256-${hash}'`);
+  });
 });
 
 describe('polytone passages', () => {

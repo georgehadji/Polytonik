@@ -448,10 +448,10 @@
   area: android
   order: 20
   years: "2026"
-  status: { en: "In development, v0.0.1", el: "Σε ανάπτυξη, έκδοση 0.0.1" }
+  status: { en: "Windows app out; Android in development, v0.0.1", el: "Η εφαρμογή Windows κυκλοφορεί· Android σε ανάπτυξη, έκδοση 0.0.1" }
   summary:
-    en: An Android app that saves videos from YouTube, X, Instagram, TikTok and over 1,800 other sites.
-    el: Εφαρμογή Android που αποθηκεύει βίντεο από YouTube, X, Instagram, TikTok και πάνω από 1.800 άλλους ιστότοπους.
+    en: Saves videos from YouTube, X, Instagram, TikTok and over 1,800 other sites. The Windows app is out; the Android app, shown here, is in development.
+    el: Αποθηκεύει βίντεο από YouTube, X, Instagram, TikTok και πάνω από 1.800 άλλους ιστότοπους. Η εφαρμογή Windows κυκλοφορεί· η εφαρμογή Android, που βλέπετε εδώ, είναι σε ανάπτυξη.
   problem:
     en: Saving a video on a phone means pasting links into ad-filled websites. Big downloads can also use up a mobile data plan without warning.
     el: Για να κρατήσεις ένα βίντεο στο κινητό, επικολλάς συνδέσμους σε ιστότοπους γεμάτους διαφημίσεις. Οι μεγάλες λήψεις μπορεί επίσης να εξαντλήσουν τα δεδομένα κινητής χωρίς προειδοποίηση.

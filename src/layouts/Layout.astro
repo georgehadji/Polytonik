@@ -2,8 +2,8 @@
 import '../styles/site.css';
 import { strings, otherLangPath, type Lang } from '../i18n/util';
 
-interface Props { lang: Lang; title?: string; description?: string; image?: string; noindex?: boolean }
-const { lang, title, description, image = '/images/specimen-asolani.webp', noindex = false } = Astro.props;
+interface Props { lang: Lang; title?: string; description?: string; image?: string; noindex?: boolean; jsonld?: object }
+const { lang, title, description, image = '/images/specimen-asolani.webp', noindex = false, jsonld } = Astro.props;
 const s = strings[lang];
 const pageTitle = title ?? s.meta.title;
 const desc = description ?? s.meta.description;
@@ -25,11 +25,14 @@ const alt = new URL(otherLangPath(lang, Astro.url.pathname), Astro.site);
     <meta property="og:description" content={desc} />
     <meta property="og:image" content={new URL(image, Astro.site)} />
     <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+    {/* Data for search engines, not code: '<' is escaped so the text cannot close the tag. */}
+    {jsonld && <script type="application/ld+json" set:html={JSON.stringify({ '@context': 'https://schema.org', ...jsonld }).replace(/</g, '\\u003c')} />}
     <meta name="theme-color" content="#111111" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="preload" href="/fonts/PNSyngramma-Bold.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="/fonts/PNSyngramma-Regular.woff2" as="font" type="font/woff2" crossorigin />
-    <script is:inline>document.documentElement.classList.add('js');</script>
+    <script is:inline>document.documentElement.classList.add('js');try{if(localStorage.getItem('theme')==='light'){document.documentElement.dataset.theme='light';document.querySelector('meta[name="theme-color"]').content='#ece7dc'}}catch(e){}</script>
   </head>
   <body>
     <a class="skip" href="#main">{lang === 'el' ? 'Μετάβαση στο περιεχόμενο' : 'Skip to content'}</a>

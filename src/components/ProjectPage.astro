@@ -34,8 +34,18 @@ const marked = (text: string) => {
   }
   return out.filter((o) => o.t);
 };
+// Search results: the title says what kind of project it is; a short summary gains the area and year.
+const area = s.work.areas[p.area];
+const sum = p.summary[lang];
+const desc = sum.length < 110 ? `${sum} ${s.project.by}: ${area}, ${p.years}.` : sum;
+const url = new URL(href(lang, `/work/${project.id}/`), Astro.site).href;
+const jsonld = {
+  '@type': 'CreativeWork', name: p.title[lang], description: sum, url, inLanguage: lang,
+  ...(isSvg ? {} : { image: new URL(p.image.src, Astro.site).href }),
+  creator: { '@type': 'Organization', name: 'POLYTONIK', url: new URL('/', Astro.site).href },
+};
 ---
-<Layout lang={lang} title={`${p.title[lang]} · POLYTONIK`} description={p.summary[lang]} image={isSvg ? undefined : p.image.src}>
+<Layout lang={lang} title={`${p.title[lang]} · ${area} · POLYTONIK`} description={desc} image={isSvg ? undefined : p.image.src} jsonld={jsonld}>
   <Nav lang={lang} />
   <main id="main">
     <p class="p-slug"><span>{s.project.proof} · <b>{p.title[lang]}</b></span><span>{s.work.areas[p.area]}</span><span>{p.status[lang]}</span><span>{p.years}</span></p>

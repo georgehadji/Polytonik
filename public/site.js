@@ -2,6 +2,28 @@
 (() => {
   const $$ = (sel, root = document) => [...root.querySelectorAll(sel)];
 
+  // Theme: dark by default; the choice is kept in localStorage (the head script applies it before paint).
+  const root = document.documentElement;
+  const toggle = document.querySelector('[data-theme-toggle]');
+  const themeColor = document.querySelector('meta[name="theme-color"]');
+  const syncTheme = () => {
+    const light = root.dataset.theme === 'light';
+    toggle?.setAttribute('aria-pressed', String(light));
+    themeColor?.setAttribute('content', light ? '#ece7dc' : '#111111');
+  };
+  syncTheme();
+  toggle?.addEventListener('click', () => {
+    if (root.dataset.theme === 'light') delete root.dataset.theme; else root.dataset.theme = 'light';
+    try { localStorage.setItem('theme', root.dataset.theme || 'dark'); } catch {}
+    syncTheme();
+  });
+  // Another tab changed the theme: follow it.
+  addEventListener('storage', (e) => {
+    if (e.key !== 'theme') return;
+    if (e.newValue === 'light') root.dataset.theme = 'light'; else delete root.dataset.theme;
+    syncTheme();
+  });
+
   // Entrances: each part of a section rises once as it enters.
   const reveal = $$('[data-reveal]');
   if ('IntersectionObserver' in window) {
@@ -148,6 +170,7 @@
   if (work) {
     const img = document.getElementById('work-img');
     const cap = document.getElementById('work-cap');
+    const status = work.querySelector('[data-shown]');
     const filter = (area) => {
       for (const b of $$('.filters button', work)) b.setAttribute('aria-pressed', String(b.dataset.area === area));
       let prev = null;
@@ -155,6 +178,8 @@
         li.hidden = area !== 'all' && li.dataset.area !== area;
         if (!li.hidden) { li.classList.toggle('grp', prev !== null && prev !== li.dataset.area); prev = li.dataset.area; }
       }
+      // Tell screen readers how many projects the filter left.
+      if (status) status.textContent = status.dataset.shown.replace('{n}', $$('.rows li:not([hidden])', work).length);
     };
     for (const b of $$('.filters button', work)) b.addEventListener('click', () => filter(b.dataset.area));
     const q = new URLSearchParams(location.search).get('area');

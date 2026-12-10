@@ -21,7 +21,8 @@ const reel = ['chaoslab', 'kohortes', 'isbn-barcodes', 'papadakis-vet', 'salonic
   .map((id) => projects.find((p) => p.id === id)!);
 const mail = `mailto:${site.email}?subject=${encodeURIComponent(s.contact.subject)}`;
 const [user, domain] = site.email.split('@');
-const [h2a, h2b] = s.work.h2.split(', ');
+const count = String(projects.length);
+const h2a = s.work.h2a.replace('{n}', count);
 
 // The pinned story: one panel per area.
 const panels = ['ai', 'apps', 'android', 'web', 'science'] as const;
@@ -45,7 +46,7 @@ const tokens = (p: (typeof passages)[number]) => {
   return out;
 };
 ---
-<Layout lang={lang}>
+<Layout lang={lang} jsonld={{ '@type': 'Organization', name: 'POLYTONIK', url: new URL('/', Astro.site).href, description: s.meta.description, email: site.email }}>
   <div class="story dark" data-story>
     <Nav lang={lang} />
     <div class="pin" data-on="all">
@@ -115,7 +116,7 @@ const tokens = (p: (typeof passages)[number]) => {
 
   <main id="main">
     <section class="work dark" id="work" aria-labelledby="work-h">
-      <h2 id="work-h" data-reveal><span class="ind">{h2a},</span><br />{h2b}</h2>
+      <h2 id="work-h" data-reveal><span class="ind">{h2a},</span><br />{s.work.h2b}</h2>
       <div class="work-body grid">
         <figure class="work-figure" data-reveal>
           <img id="work-img" src={first.image.src} alt={first.image.alt[lang]} width="800" height="600" loading="lazy" decoding="async" />
@@ -126,6 +127,7 @@ const tokens = (p: (typeof passages)[number]) => {
             <button type="button" data-area="all" aria-pressed="true">{s.work.all}</button>
             {areas.map((a) => <button type="button" data-area={a} aria-pressed="false">{s.work.areas[a]}</button>)}
           </div>
+          <p class="sr-only" role="status" data-shown={s.work.shown}></p>
           <ul class="rows">
             {byArea.map((p, i) => (
               <li class={i > 0 && byArea[i - 1].data.area !== p.data.area ? 'grp' : undefined} data-area={p.data.area}>
@@ -145,7 +147,7 @@ const tokens = (p: (typeof passages)[number]) => {
       <div class="reel-pin">
         <div class="reel-intro">
           <h2 id="gal-h">{s.gallery.h2}</h2>
-          <p class="more"><a class="link" href="#work">{s.gallery.all}</a></p>
+          <p class="more"><a class="link" href="#work">{s.gallery.all.replace('{n}', count)}</a></p>
         </div>
         <div class="reel-window"><ol class="reel-track">
           {reel.map((p) => (
