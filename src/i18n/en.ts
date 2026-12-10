@@ -48,6 +48,11 @@ export default {
     subject: 'A project for POLYTONIK',
   },
   footer: { areas: 'Work', site: 'Site', elsewhere: 'Elsewhere', top: 'Back to top', legal: 'POLYTONIK. Site set in PN Syngramma, a POLYTONIK font.' },
+  notFound: {
+    h1: 'This page does not exist',
+    line: 'The address may be mistyped, or the page has moved. Every project is listed on the home page.',
+    home: 'Go to the home page',
+  },
   project: {
     back: 'All work',
     problem: 'The problem',

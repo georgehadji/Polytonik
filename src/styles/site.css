@@ -305,6 +305,7 @@ p { text-wrap: pretty; }
 }
 
 /* ---------- Project page ---------- */
+.nf { min-height: 70svh; }
 .p-head { padding: clamp(40px, 8vh, 110px) var(--margin) 0; }
 .p-head h1 { font-size: clamp(3rem, 9vw, 9.5rem); font-weight: 700; letter-spacing: -0.045em; line-height: 0.92; max-width: 15ch; }
 .p-head h1.long { font-size: clamp(1.875rem, 6.4vw, 6.5rem); max-width: 20ch; }

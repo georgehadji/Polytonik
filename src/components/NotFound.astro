@@ -1,0 +1,24 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Nav from './Nav.astro';
+import Footer from './Footer.astro';
+import { strings, href, type Lang } from '../i18n/util';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const s = strings[lang].notFound;
+---
+<Layout lang={lang} title={`${s.h1} · POLYTONIK`} description={s.line} noindex>
+  <Nav lang={lang} />
+  <main id="main" class="nf">
+    <header class="p-head">
+      <h1 class="long">{s.h1}</h1>
+      <p class="sum">{s.line}</p>
+      <div class="act">
+        <a class="btn" href={href(lang, '/')}>{s.home}</a>
+        <a class="link" href={href(lang, '/#work')}>{strings[lang].project.back}</a>
+      </div>
+    </header>
+  </main>
+  <Footer lang={lang} />
+</Layout>
