@@ -1,0 +1,57 @@
+---
+import { getCollection } from 'astro:content';
+import Layout from '../layouts/Layout.astro';
+import Nav from './Nav.astro';
+import Footer from './Footer.astro';
+import { strings, href, type Lang } from '../i18n/util';
+import { site } from '../data/site';
+
+// A page for one kind of work: what the studio builds, and every project of that kind as the proof.
+interface Props { lang: Lang; kind: 'web' | 'ai' }
+const { lang, kind } = Astro.props;
+const s = strings[lang];
+const t = s.services[kind];
+const list = (await getCollection('projects')).filter((p) => p.data.area === kind).sort((a, b) => a.data.order - b.data.order);
+const mail = `mailto:${site.email}?subject=${encodeURIComponent(s.contact.subject)}`;
+const jsonld = {
+  '@type': 'Service', name: t.h1, description: t.description, url: new URL(Astro.url.pathname, Astro.site).href,
+  provider: { '@type': 'Organization', name: 'POLYTONIK', url: new URL('/', Astro.site).href },
+};
+---
+<Layout lang={lang} title={`${t.title} · POLYTONIK`} description={t.description} jsonld={jsonld}>
+  <Nav lang={lang} />
+  <main id="main">
+    <header class="p-head">
+      <p class="p-area">{s.work.areas[kind]}</p>
+      <div>
+        <h1 class="long" data-reveal>{t.h1}</h1>
+        <p class="sum" data-reveal style="--r:1">{t.sum}</p>
+        <div class="act" data-reveal style="--r:2">
+          <a class="btn" href={mail}>{s.hero.cta}</a>
+          <a class="link" href={href(lang, `/?area=${kind}#work`)}>{s.project.back}</a>
+        </div>
+      </div>
+    </header>
+
+    <div class="p-galley bare">
+      <div class="p-text">
+        <h2>{t.builtH}</h2>
+        <p>{t.built}</p>
+        <h2>{s.services.startH}</h2>
+        <p>{s.contact.lead} <a class="link" href={mail}>{site.email}</a></p>
+      </div>
+      <div class="p-plate">
+        <h2 class="sr-only">{t.listH}</h2>
+        <dl class="p-spec">
+          {list.map((p) => (
+            <div>
+              <dt><a class="link" href={href(lang, `/work/${p.id}/`)}>{p.data.title[lang]}</a></dt>
+              <dd>{p.data.summary[lang]} {p.data.live && <a class="link" href={p.data.live}>{s.project.live}</a>}</dd>
+            </div>
+          ))}
+        </dl>
+      </div>
+    </div>
+  </main>
+  <Footer lang={lang} />
+</Layout>

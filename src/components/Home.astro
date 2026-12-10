@@ -117,6 +117,7 @@ const tokens = (p: (typeof passages)[number]) => {
   <main id="main">
     <section class="work dark" id="work" aria-labelledby="work-h">
       <h2 id="work-h" data-reveal><span class="ind">{h2a},</span><br />{s.work.h2b}</h2>
+      <p class="work-intro" data-reveal>{s.work.intro} <a class="link" href={href(lang, '/websites/')}>{s.services.web.link}</a> · <a class="link" href={href(lang, '/ai-apps/')}>{s.services.ai.link}</a></p>
       <div class="work-body grid">
         <figure class="work-figure" data-reveal>
           <img id="work-img" src={first.image.src} alt={first.image.alt[lang]} width="800" height="600" loading="lazy" decoding="async" />

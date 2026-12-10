@@ -202,6 +202,8 @@ p { text-wrap: pretty; }
 .work { padding-block: var(--section); }
 .work h2 { font-size: var(--step-head); line-height: 1.12; padding-inline: var(--margin); }
 .work h2 .ind { padding-left: 3vw; }
+.work-intro { max-width: 60ch; margin-top: 32px; padding-inline: var(--margin); color: var(--dark-muted); }
+.work-intro a { color: var(--dark-ink); }
 .work-body { margin-top: 96px; padding-inline: var(--margin); }
 .work-figure { grid-column: 1 / 6; align-self: start; position: sticky; top: 32px; }
 .work-figure img { width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; object-position: top center; background: var(--bg); transition: opacity 200ms; }

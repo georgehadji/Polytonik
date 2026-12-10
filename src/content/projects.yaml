@@ -13,8 +13,8 @@
     en: OCR for printed Greek in every form it was printed in, modern, polytonic, Ancient, Byzantine and Pontian.
     el: OCR για τυπωμένα ελληνικά σε κάθε μορφή τους, νέα, πολυτονικά, αρχαία, βυζαντινά και ποντιακά.
   problem:
-    en: General OCR engines read polytonic Greek badly and then “fix” what they read, so a scholarly or liturgical text comes back fluent and wrong. Editors need a transcription they can trust line by line, not a guess that reads well.
-    el: Οι γενικές μηχανές OCR διαβάζουν άσχημα το πολυτονικό και μετά «διορθώνουν» ό,τι διάβασαν, οπότε ένα επιστημονικό ή λειτουργικό κείμενο επιστρέφει ευανάγνωστο και λάθος. Οι επιμελητές χρειάζονται μεταγραφή που ελέγχεται γραμμή προς γραμμή, όχι εικασία που διαβάζεται ωραία.
+    en: General OCR engines read polytonic Greek badly and then “fix” what they read, so a scholarly or liturgical text comes back fluent and wrong. Editors need a transcription they can trust line by line.
+    el: Οι γενικές μηχανές OCR διαβάζουν άσχημα το πολυτονικό και μετά «διορθώνουν» ό,τι διάβασαν, οπότε ένα επιστημονικό ή λειτουργικό κείμενο επιστρέφει ευανάγνωστο και λάθος. Οι επιμελητές χρειάζονται μεταγραφή που ελέγχεται γραμμή προς γραμμή.
   built:
     en: A diplomatic-transcription pipeline. Tesseract and Kraken produce text that traces back to regions of the page; post-correction only suggests and never rewrites; vision-model output is opt-in and checked against the OCR. It exports DOCX, Markdown, searchable PDF, TXT, ALTO-XML and PAGE-XML, and runs on a CPU.
     el: Μια ροή διπλωματικής μεταγραφής. Τα Tesseract και Kraken δίνουν κείμενο που αντιστοιχεί σε περιοχές της σελίδας· η μετα-διόρθωση μόνο προτείνει και δεν ξαναγράφει· η έξοδος μοντέλων όρασης είναι προαιρετική και ελέγχεται απέναντι στο OCR. Εξάγει DOCX, Markdown, PDF με αναζήτηση, TXT, ALTO-XML και PAGE-XML, και τρέχει σε CPU.
@@ -163,11 +163,11 @@
     en: A build system that turns a DOCX manuscript into a press-ready book PDF, EPUB and ONIX metadata, without changing a word.
     el: Σύστημα build που μετατρέπει ένα χειρόγραφο DOCX σε PDF βιβλίου έτοιμο για το τυπογραφείο, EPUB και μεταδεδομένα ONIX, χωρίς να αλλάξει λέξη.
   problem:
-    en: Converters that make print files are unrepeatable, and a vendor rejection months later is impossible to trace. Worse, some quietly alter the author’s text.
-    el: Οι μετατροπείς που φτιάχνουν αρχεία εκτύπωσης δεν επαναλαμβάνονται, και μια απόρριψη από τον πάροχο μήνες μετά δεν εντοπίζεται. Χειρότερα, κάποιοι αλλάζουν σιωπηλά το κείμενο του συγγραφέα.
+    en: Converters that make print files are unrepeatable, and a vendor rejection months later is hard to trace. Some also alter the author’s text without saying so.
+    el: Οι μετατροπείς που φτιάχνουν αρχεία εκτύπωσης δεν επαναλαμβάνονται, και μια απόρριψη από τον πάροχο μήνες μετά εντοπίζεται δύσκολα. Κάποιοι αλλάζουν και το κείμενο του συγγραφέα χωρίς να το λένε.
   built:
-    en: A content-addressed pipeline whose graph is derived from what each stage declares. Pages are composed against trim profiles for KDP, IngramSpark, Lulu and Greek formats, then prepressed to PDF/X-1a. Two gates cannot be bypassed, text integrity and preflight, and neither has an override flag. It is built as a multi-tenant API with a fleet of workers.
-    el: Ροή με διευθυνσιοδότηση περιεχομένου, όπου ο γράφος προκύπτει από όσα δηλώνει κάθε στάδιο. Οι σελίδες στήνονται με προφίλ διαστάσεων για KDP, IngramSpark, Lulu και ελληνικά σχήματα, και περνούν σε PDF/X-1a. Δύο έλεγχοι δεν παρακάμπτονται, ακεραιότητα κειμένου και preflight, και κανένας δεν έχει διακόπτη. Είναι χτισμένη ως API πολλών πελατών με στόλο workers.
+    en: A content-addressed pipeline whose graph is derived from what each stage declares. Pages are composed against trim profiles for KDP, IngramSpark, Lulu and Greek formats, then prepressed to PDF/X-1a. Two gates, text integrity and preflight, have no override flag. It is built as a multi-tenant API with a fleet of workers.
+    el: Ροή με διευθυνσιοδότηση περιεχομένου, όπου ο γράφος προκύπτει από όσα δηλώνει κάθε στάδιο. Οι σελίδες στήνονται με προφίλ διαστάσεων για KDP, IngramSpark, Lulu και ελληνικά σχήματα, και περνούν σε PDF/X-1a. Δύο έλεγχοι, ακεραιότητα κειμένου και preflight, δεν έχουν διακόπτη παράκαμψης. Είναι χτισμένη ως API πολλών πελατών με στόλο workers.
   stack: [TypeScript, Node 22, Python 3.12, Rust, Postgres, Docker]
   facts:
     - { value: "176", label: { en: commits, el: commits } }
@@ -451,7 +451,7 @@
   status: { en: "Windows app out; Android in development, v0.0.1", el: "Η εφαρμογή Windows κυκλοφορεί· Android σε ανάπτυξη, έκδοση 0.0.1" }
   summary:
     en: Saves videos from YouTube, X, Instagram, TikTok and over 1,800 other sites. The Windows app is out; the Android app, shown here, is in development.
-    el: Αποθηκεύει βίντεο από YouTube, X, Instagram, TikTok και πάνω από 1.800 άλλους ιστότοπους. Η εφαρμογή Windows κυκλοφορεί· η εφαρμογή Android, που βλέπετε εδώ, είναι σε ανάπτυξη.
+    el: Αποθηκεύει βίντεο από YouTube, X, Instagram, TikTok και πάνω από 1.800 άλλους ιστότοπους. Η εφαρμογή Windows κυκλοφορεί· η εφαρμογή Android είναι σε ανάπτυξη.
   problem:
     en: Saving a video on a phone means pasting links into ad-filled websites. Big downloads can also use up a mobile data plan without warning.
     el: Για να κρατήσεις ένα βίντεο στο κινητό, επικολλάς συνδέσμους σε ιστότοπους γεμάτους διαφημίσεις. Οι μεγάλες λήψεις μπορεί επίσης να εξαντλήσουν τα δεδομένα κινητής χωρίς προειδοποίηση.
@@ -477,8 +477,8 @@
     en: A local dashboard for the Snort and Suricata intrusion detectors on a Windows PC.
     el: Τοπικός πίνακας ελέγχου για τους ανιχνευτές εισβολών Snort και Suricata σε υπολογιστή Windows.
   problem:
-    en: Snort and Suricata are powerful on one PC, but they are run from config files and logs. Updating their rules can quietly break the engine.
-    el: Τα Snort και Suricata είναι ισχυρά σε έναν υπολογιστή, αλλά δουλεύουν με αρχεία ρυθμίσεων και καταγραφές. Η ενημέρωση των κανόνων τους μπορεί να χαλάσει σιωπηλά τη μηχανή.
+    en: Snort and Suricata are powerful on one PC, but they are run from config files and logs. Updating their rules can break the engine without warning.
+    el: Τα Snort και Suricata είναι ισχυρά σε έναν υπολογιστή, αλλά δουλεύουν με αρχεία ρυθμίσεων και καταγραφές. Η ενημέρωση των κανόνων τους μπορεί να χαλάσει τη μηχανή χωρίς προειδοποίηση.
   built:
     en: "A dashboard on 127.0.0.1 with live alerts, an inbox to acknowledge them, and engine start and stop. Rule updates are tested with snort -T before they go live and roll back if they fail. It also shows Windows toasts for the worst alerts, writes a daily note to Obsidian, and has a rule lab that never touches the live sensor."
     el: "Πίνακας ελέγχου στο 127.0.0.1 με ειδοποιήσεις σε πραγματικό χρόνο, εισερχόμενα για επιβεβαίωσή τους και εκκίνηση ή διακοπή της μηχανής. Οι ενημερώσεις κανόνων δοκιμάζονται με snort -T πριν μπουν σε λειτουργία και αναιρούνται αν αποτύχουν. Εμφανίζει επίσης ειδοποιήσεις Windows για τις σοβαρότερες περιπτώσεις, γράφει ημερήσια σημείωση στο Obsidian και έχει εργαστήριο κανόνων που δεν αγγίζει ποτέ τον ζωντανό αισθητήρα."
@@ -500,8 +500,8 @@
     en: Maps of Greek election results, down to the single polling station.
     el: Χάρτες των αποτελεσμάτων των ελληνικών εκλογών, μέχρι το κάθε εκλογικό τμήμα.
   problem:
-    en: The ministry publishes results as tables per polling station. Nobody can see from a table where a candidate’s preference votes actually came from.
-    el: Το υπουργείο δημοσιεύει τα αποτελέσματα σε πίνακες ανά εκλογικό τμήμα. Από έναν πίνακα δεν φαίνεται από πού ήρθαν στην πράξη οι σταυροί ενός υποψηφίου.
+    en: The ministry publishes results as tables per polling station. Nobody can see from a table where a candidate’s preference votes came from.
+    el: Το υπουργείο δημοσιεύει τα αποτελέσματα σε πίνακες ανά εκλογικό τμήμα. Από έναν πίνακα δεν φαίνεται από πού ήρθαν οι σταυροί ενός υποψηφίου.
   built:
     en: "Scripts fetch the Ministry of the Interior results and match each polling station to a 2021 census community. Each map is a standalone page with Leaflet over OpenStreetMap. The site covers the 2019, May 2023 and June 2023 national elections and the 2024 European election, with postal and overseas votes, a comparison between elections and a forecast."
     el: "Scripts κατεβάζουν τα αποτελέσματα του Υπουργείου Εσωτερικών και αντιστοιχίζουν κάθε εκλογικό τμήμα σε κοινότητα της απογραφής 2021. Κάθε χάρτης είναι αυτόνομη σελίδα με Leaflet πάνω σε OpenStreetMap. Καλύπτει τις βουλευτικές του 2019, του Μαΐου και του Ιουνίου 2023 και τις ευρωεκλογές του 2024, με επιστολική ψήφο, ψήφο εξωτερικού, σύγκριση εκλογών και πρόβλεψη."
@@ -527,8 +527,8 @@
     en: Keyword search misses papers that use different words for the same idea. A chatbot answer is no use to a researcher unless every claim points to a paper.
     el: Η αναζήτηση με λέξεις-κλειδιά χάνει άρθρα που λένε το ίδιο με άλλες λέξεις. Μια απάντηση chatbot δεν χρησιμεύει σε ερευνητή, αν κάθε ισχυρισμός δεν παραπέμπει σε άρθρο.
   built:
-    en: "Each abstract becomes a 384-number vector with a local MiniLM model, and a BM25 keyword index sits beside it for comparison. A test of 20 queries measured both: semantic search scores 0.22 against 0.12 on plain-language questions, and BM25 is level or slightly ahead on technical terms. Answers come from Claude, only from the top five papers, cited as [1] to [5]."
-    el: "Κάθε περίληψη γίνεται διάνυσμα 384 αριθμών με τοπικό μοντέλο MiniLM, και δίπλα υπάρχει ευρετήριο λέξεων-κλειδιών BM25 για σύγκριση. Ένα τεστ 20 ερωτημάτων μέτρησε και τα δύο: η σημασιολογική αναζήτηση πετυχαίνει 0,22 έναντι 0,12 σε ερωτήσεις καθημερινής γλώσσας, ενώ στους τεχνικούς όρους το BM25 είναι ισόπαλο ή λίγο μπροστά. Οι απαντήσεις έρχονται από το Claude, μόνο από τα πέντε πρώτα άρθρα, με παραπομπές [1] έως [5]."
+    en: "Each abstract becomes a 384-number vector with a local MiniLM model, and a BM25 keyword index sits beside it for comparison. A test of 20 queries measured both: semantic search reaches a precision@5 of 0.22 against 0.12 on plain-language questions, and BM25 is level or slightly ahead on technical terms. Answers come from Claude, only from the top five papers, cited as [1] to [5]."
+    el: "Κάθε περίληψη γίνεται διάνυσμα 384 αριθμών με τοπικό μοντέλο MiniLM, και δίπλα υπάρχει ευρετήριο λέξεων-κλειδιών BM25 για σύγκριση. Ένα τεστ 20 ερωτημάτων μέτρησε και τα δύο: η σημασιολογική αναζήτηση πετυχαίνει precision@5 0,22 έναντι 0,12 σε ερωτήσεις καθημερινής γλώσσας, ενώ στους τεχνικούς όρους το BM25 είναι ισόπαλο ή λίγο μπροστά. Οι απαντήσεις έρχονται από το Claude, μόνο από τα πέντε πρώτα άρθρα, με παραπομπές [1] έως [5]."
   stack: [Python, sentence-transformers, BM25, Streamlit, Claude]
   facts:
     - { value: "3,000", label: { en: arXiv abstracts, el: περιλήψεις arXiv } }
@@ -597,7 +597,7 @@
     el: Όσοι ψάχνουν δουλειά χάνουν ώρες σε αγγελίες που δεν τους ταίριαζαν ποτέ, ή που είναι απάτες και αγγελίες-φαντάσματα. Τα εργαλεία μαζικών αιτήσεων το κάνουν χειρότερο, στέλνοντας το ίδιο βιογραφικό παντού.
   built:
     en: "Jobber runs inside an AI coding CLI or as a web page. It scores the fit against what the CV really says, checks the posting for scams, writes a CV tailored to the role as a PDF, scans company portals and tracks every application. It advises against anything below 4.0 out of 5, and it never applies or sends anything on its own."
-    el: "Το Jobber τρέχει μέσα σε ένα AI coding CLI ή ως ιστοσελίδα. Βαθμολογεί την καταλληλότητα με βάση όσα λέει πραγματικά το βιογραφικό, ελέγχει την αγγελία για απάτη, γράφει βιογραφικό προσαρμοσμένο στη θέση σε PDF, σαρώνει πύλες εταιρειών και καταγράφει κάθε αίτηση. Αποτρέπει ό,τι βαθμολογείται κάτω από 4,0 στα 5 και δεν κάνει ποτέ μόνο του αίτηση ούτε στέλνει τίποτα."
+    el: "Το Jobber τρέχει μέσα σε ένα AI coding CLI ή ως ιστοσελίδα. Βαθμολογεί την καταλληλότητα με βάση όσα λέει πραγματικά το βιογραφικό, ελέγχει την αγγελία για απάτη, γράφει βιογραφικό προσαρμοσμένο στη θέση σε PDF, σαρώνει πύλες εταιρειών και καταγράφει κάθε αίτηση. Συνιστά να μη γίνει αίτηση σε ό,τι βαθμολογείται κάτω από 4,0 στα 5, και δεν κάνει ποτέ μόνο του αίτηση ούτε στέλνει τίποτα."
   stack: [Node.js, Playwright, Claude Code, Go]
   facts:
     - { value: "4.0/5", label: { en: the score below which it advises not to apply, el: η βαθμολογία κάτω από την οποία προτείνει να μη γίνει αίτηση } }
@@ -613,8 +613,8 @@
   years: "2026"
   status: { en: Working service, el: Λειτουργική υπηρεσία }
   summary:
-    en: A web extraction service that turns lists of URLs into clean, structured records, at scale.
-    el: Υπηρεσία εξαγωγής δεδομένων από τον ιστό που μετατρέπει λίστες διευθύνσεων σε καθαρές, δομημένες εγγραφές, σε μεγάλη κλίμακα.
+    en: A web extraction service that turns lists of URLs into clean, structured records.
+    el: Υπηρεσία εξαγωγής δεδομένων από τον ιστό που μετατρέπει λίστες διευθύνσεων σε καθαρές, δομημένες εγγραφές.
   problem:
     en: Every website lays out its data differently, and many need a real browser to show it. One-off scrapers break when a page changes and lose jobs when a worker dies.
     el: Κάθε ιστότοπος οργανώνει αλλιώς τα δεδομένα του, και πολλοί θέλουν πραγματικό browser για να τα δείξουν. Τα πρόχειρα scripts σπάνε όταν αλλάζει μια σελίδα και χάνουν δουλειές όταν πέσει ένας worker.

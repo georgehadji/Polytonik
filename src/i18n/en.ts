@@ -1,6 +1,6 @@
 export default {
   meta: {
-    title: 'POLYTONIK · AI that shows its work',
+    title: 'POLYTONIK · Software studio: websites, apps and AI tools',
     description:
       'An independent studio building AI apps, Android apps, software for Greek text and books, websites and research tools. Greek and English.',
   },
@@ -14,7 +14,7 @@ export default {
   demo: {
     h2: 'Accents, one word at a time',
     intro:
-      'Polytone puts back the old Greek accents: breathings, graves, circumflexes. These passages ran through its real engine. Words it could not settle are marked, never hidden.',
+      'Polytone puts back the old Greek accents: breathings, graves, circumflexes. These passages ran through its real engine. Words it could not settle are marked.',
     mono: 'Monotonic',
     poly: 'Polytonic',
     flagged: 'Marked words: the engine was unsure.',
@@ -22,6 +22,7 @@ export default {
   },
   work: {
     h2a: '{n} projects', h2b: 'five kinds',
+    intro: 'POLYTONIK is an independent software studio. It builds websites, AI apps, Android apps, software for Greek text and books, and research tools, in Greek and English.',
     table: 'Index',
     areas: { ai: 'AI apps', apps: 'Apps', android: 'Android apps', web: 'Websites', science: 'Scientific research' },
     all: 'All',
@@ -31,9 +32,9 @@ export default {
   story: {
     caption: 'From the studio',
     intro: { img: 'A polytonic page from a book on the Byzantine monuments of Thessaloniki, as OmniOCR reads it' },
-    ai: { p: 'Reasoner puts a hard question to rival models and labels every claim verified, hypothesis or unresolved. You decide what to trust.', more: 'About Reasoner', img: 'Reasoner: an answer whose claims each carry a label' },
+    ai: { p: 'Reasoner puts a hard question to rival models and labels every claim verified, hypothesis or unresolved, so you can decide what to trust.', more: 'About Reasoner', img: 'Reasoner: an answer whose claims each carry a label' },
     android: { p: 'Antoine saves videos from over 1,800 sites. The Windows app is out now. The Android app, shown here, is not out yet.', more: 'About Antoine', get: 'Download Antoine', img: 'Antoine on an Android phone: the link screen and the mobile-data settings' },
-    web: { p: 'Live websites for a vet, a dermatologist, a speech therapist and an armwrestling cup in Thessaloniki. Written for the people who walk in.', more: 'The vet clinic site', img: 'Home page of the Papadakis veterinary clinic website' },
+    web: { p: 'Live websites for a vet, a dermatologist, a speech therapist and an armwrestling cup in Thessaloniki, written for the people who walk in.', more: 'The vet clinic site', img: 'Home page of the Papadakis veterinary clinic website' },
     science: { p: 'Kohortes sets Greece’s population against Europe’s. The build fails when a number cannot be traced to its source.', more: 'About Kohortes', img: 'Kohortes: the population pyramid of Greece, 2024 against 2001, with its source line' },
   },
   gallery: { h2: 'Made here', all: 'All {n} in the index' },
@@ -43,6 +44,33 @@ export default {
     subject: 'A project for POLYTONIK',
   },
   footer: { areas: 'Work', site: 'Site', elsewhere: 'Elsewhere', top: 'Back to top', legal: 'POLYTONIK. Site set in PN Syngramma, a POLYTONIK font.' },
+  services: {
+    startH: 'How to start',
+    web: {
+      link: 'Websites for clinics and practices',
+      title: 'Websites for clinics, practices and events',
+      description:
+        'POLYTONIK builds websites for clinics, medical practices and events. See the live sites for a vet, a dermatologist and a speech therapist in Thessaloniki.',
+      h1: 'Websites for clinics, practices and events',
+      sum: 'Written for the people who will walk through the door.',
+      builtH: 'What has been built',
+      built:
+        'A small-animal veterinary clinic in Peraia and Trilofos, a dermatologist’s practice in Peraia and a speech therapist in Kalamaria each have a live site from the studio. So do an armwrestling tournament in Thessaloniki and a Greek news site that translates the Turkish press. A tutoring site with interactive simulations is near launch.',
+      listH: 'Websites by the studio',
+    },
+    ai: {
+      link: 'AI apps that people can check',
+      title: 'AI apps that people can check',
+      description:
+        'POLYTONIK builds AI apps where a person can check the machine: labelled claims, recorded steps and a human verdict. See Reasoner, OmniOCR, Editta and more.',
+      h1: 'AI apps that people can check',
+      sum: 'From OCR for printed Greek to a reasoning engine that labels its own claims.',
+      builtH: 'How the checking works',
+      built:
+        'Reasoner labels every claim as verified, hypothesis or unresolved, and Weebot records every step for a person to inspect. Editta writes a structured report and leaves the verdict to the editor. In Mathiteia one model writes each set of exercises and a second checks it. Jobber tells you plainly when not to apply.',
+      listH: 'AI apps by the studio',
+    },
+  },
   notFound: {
     h1: 'This page does not exist',
     line: 'The address may be mistyped, or the page has moved. Every project is listed on the home page.',

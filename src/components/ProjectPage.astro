@@ -21,7 +21,9 @@ const isSvg = p.image.src.endsWith('.svg');
 const long = (t: string) => (t.length > 22 || Math.max(...t.split(' ').map((w) => w.length)) > 11 ? 'long' : undefined);
 // The page reads as a printer's proof. Every fact is a numbered note in the margin; a fact whose words
 // ("24 reasoning methods") appear in the text is also underlined there with its number.
-const notes = p.facts.map((f, i) => ({ n: i + 1, value: f.value, label: f.label[lang] }));
+// Greek writes 739.955 and 0,43 where English writes 739,955 and 0.43.
+const num = (v: string) => (lang === 'el' ? v.replace(/[.,]/g, (c) => (c === '.' ? ',' : '.')) : v);
+const notes = p.facts.map((f, i) => ({ n: i + 1, value: num(f.value), label: f.label[lang] }));
 const marked = (text: string) => {
   const out: { t: string; n?: number }[] = [{ t: text }];
   for (const f of notes) {
