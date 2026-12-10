@@ -462,6 +462,7 @@
   facts:
     - { value: "1,800+", label: { en: supported sites, el: υποστηριζόμενοι ιστότοποι } }
     - { value: "0", label: { en: servers in between, el: διακομιστές στη μέση } }
+  live: https://polytonik.co/antoine/
   repo: https://github.com/georgehadji/Android-Antoine
   repoPublic: true
   image: { src: /images/antoine-android.webp, alt: { en: "Antoine on an Android phone: the screen for pasting a video link, and the settings for downloads on mobile data", el: "Το Antoine σε κινητό Android: η οθόνη για επικόλληση συνδέσμου βίντεο και οι ρυθμίσεις για λήψεις με δεδομένα κινητής" } }

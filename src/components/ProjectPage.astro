@@ -4,7 +4,7 @@ import { getCollection, type CollectionEntry } from 'astro:content';
 import Layout from '../layouts/Layout.astro';
 import Nav from './Nav.astro';
 import Footer from './Footer.astro';
-import { strings, href, marks, type Lang } from '../i18n/util';
+import { strings, href, type Lang } from '../i18n/util';
 import { site } from '../data/site';
 
 interface Props { lang: Lang; project: CollectionEntry<'projects'> }
@@ -19,49 +19,70 @@ const ask = `mailto:${site.email}?subject=${encodeURIComponent(`${p.title.en} ·
 const isSvg = p.image.src.endsWith('.svg');
 // Long names (or one long word, as in Greek) drop a size so they stay within two lines and the screen.
 const long = (t: string) => (t.length > 22 || Math.max(...t.split(' ').map((w) => w.length)) > 11 ? 'long' : undefined);
+// The page reads as a printer's proof. Every fact is a numbered note in the margin; a fact whose words
+// ("24 reasoning methods") appear in the text is also underlined there with its number.
+const notes = p.facts.map((f, i) => ({ n: i + 1, value: f.value, label: f.label[lang] }));
+const marked = (text: string) => {
+  const out: { t: string; n?: number }[] = [{ t: text }];
+  for (const f of notes) {
+    const phrase = `${f.value} ${f.label}`.toLowerCase();
+    const i = out.findIndex((o) => !o.n && o.t.toLowerCase().includes(phrase));
+    if (i < 0) continue;
+    const o = out[i];
+    const k = o.t.toLowerCase().indexOf(phrase);
+    out.splice(i, 1, { t: o.t.slice(0, k) }, { t: o.t.slice(k, k + phrase.length), n: f.n }, { t: o.t.slice(k + phrase.length) });
+  }
+  return out.filter((o) => o.t);
+};
 ---
 <Layout lang={lang} title={`${p.title[lang]} · POLYTONIK`} description={p.summary[lang]} image={isSvg ? undefined : p.image.src}>
   <Nav lang={lang} />
   <main id="main">
+    <p class="p-slug"><span>{s.project.proof} · <b>{p.title[lang]}</b></span><span>{s.work.areas[p.area]}</span><span>{p.status[lang]}</span><span>{p.years}</span></p>
+
     <header class="p-head">
-      <h1 class={long(p.title[lang])} data-reveal>{p.title[lang]}</h1>
-      <p class="sum" data-reveal style="--r:1">{p.summary[lang]}</p>
-      <div class="act" data-reveal style="--r:2">
-        <a class="btn" href={ask}>{s.project.ask}</a>
-        {p.live && <a class="link" href={p.live}>{s.project.live}</a>}
-        <a class="link" href={href(lang, '/#work')}>{s.project.back}</a>
+      <p class="p-area">{s.work.areas[p.area]}</p>
+      <div>
+        <h1 class={long(p.title[lang])} data-reveal>{p.title[lang]}</h1>
+        <p class="sum" data-reveal style="--r:1">{p.summary[lang]}</p>
+        <div class="act" data-reveal style="--r:2">
+          <a class="btn" href={ask}>{s.project.ask}</a>
+          {p.live && <a class="link" href={p.live}>{s.project.live}</a>}
+          <a class="link" href={href(lang, '/#work')}>{s.project.back}</a>
+        </div>
       </div>
     </header>
 
-    <figure class={`p-hero${isSvg ? ' svg' : ''}`} data-reveal>
-      <img src={p.image.src} srcset={srcset(p.image.src)} sizes="100vw" alt={p.image.alt[lang]} width="1600" height="1000" decoding="async" fetchpriority="high" />
-    </figure>
-
-    {p.facts.length > 0 && (
-      <dl class="p-facts" data-reveal>
-        {p.facts.map((f) => <div><dd>{f.value}</dd><dt>{f.label[lang]}</dt></div>)}
-      </dl>
-    )}
-
-    <div class="p-text grid">
-      <section data-reveal><h2>{s.project.problem}</h2><p>{p.problem[lang]}</p></section>
-      <section data-reveal style="--r:1"><h2>{s.project.built}</h2><p>{p.built[lang]}</p></section>
+    <div class:list={['p-galley', { bare: notes.length === 0 }]}>
+      {notes.length > 0 && (
+        <aside class="p-notes" aria-label={s.project.notes}>
+          <ol>{notes.map((f) => <li><span class="n" aria-hidden="true">{f.n}</span><span><b>{f.value}</b> {f.label}</span></li>)}</ol>
+        </aside>
+      )}
+      <div class="p-text">
+        <h2>{s.project.problem}</h2>
+        <p>{marked(p.problem[lang]).map((o) => o.n ? <mark>{o.t}<sup class="n">{o.n}</sup></mark> : o.t)}</p>
+        <h2>{s.project.built}</h2>
+        <p>{marked(p.built[lang]).map((o) => o.n ? <mark>{o.t}<sup class="n">{o.n}</sup></mark> : o.t)}</p>
+      </div>
+      <div class="p-plate">
+        <figure class={`p-hero${isSvg ? ' svg' : ''}`}>
+          <img src={p.image.src} srcset={srcset(p.image.src)} sizes="(max-width: 960px) 100vw, 34vw" alt={p.image.alt[lang]} width="1600" height="1000" decoding="async" fetchpriority="high" />
+          <figcaption><b>{s.project.fig} 1</b> {p.image.alt[lang]}</figcaption>
+        </figure>
+        <dl class="p-spec">
+          <div><dt>{s.project.area}</dt><dd>{s.work.areas[p.area]}</dd></div>
+          <div><dt>{s.project.years}</dt><dd>{p.years}</dd></div>
+          <div><dt>{s.project.status}</dt><dd>{p.status[lang]}</dd></div>
+          <div><dt>{s.project.stack}</dt><dd>{p.stack.join(', ')}</dd></div>
+          {p.live && <div><dt>{s.project.live}</dt><dd><a class="link" href={p.live}>{p.live.replace(/^https:\/\/|\/$/g, '')}</a></dd></div>}
+        </dl>
+      </div>
     </div>
-
-    <section class="p-spec grid" aria-labelledby="spec-h">
-      <h2 id="spec-h" data-reveal>{s.project.stack}</h2>
-      <dl data-reveal style="--r:1">
-        <dt>{s.project.area}</dt><dd>{marks[p.area].char} {s.work.areas[p.area]}</dd>
-        <dt>{s.project.years}</dt><dd>{p.years}</dd>
-        <dt>{s.project.status}</dt><dd>{p.status[lang]}</dd>
-        <dt>{s.project.stack}</dt><dd>{p.stack.join(', ')}</dd>
-        {p.live && <><dt>{s.project.live}</dt><dd><a class="link" href={p.live}>{p.live.replace(/^https:\/\/|\/$/g, '')}</a></dd></>}
-      </dl>
-    </section>
 
     {p.more.length > 0 && (
       <div class={`p-more${p.more.length === 1 ? ' one' : ''}`}>
-        {p.more.map((m, i) => <figure data-reveal style={`--r:${i}`}><img src={m.src} srcset={srcset(m.src)} sizes="(max-width: 860px) 100vw, 50vw" alt={m.alt[lang]} width="1200" height="900" loading="lazy" decoding="async" /><figcaption>{m.alt[lang]}</figcaption></figure>)}
+        {p.more.map((m, i) => <figure data-reveal style={`--r:${i}`}><img src={m.src} srcset={srcset(m.src)} sizes="(max-width: 860px) 100vw, 50vw" alt={m.alt[lang]} width="1200" height="900" loading="lazy" decoding="async" /><figcaption><b>{s.project.fig} {i + 2}</b> {m.alt[lang]}</figcaption></figure>)}
       </div>
     )}
 

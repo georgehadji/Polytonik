@@ -1,0 +1,5 @@
+# Antoine's own page: same policy as the rest of the site, plus the GitHub release check in main.js.
+<IfModule mod_headers.c>
+  Header always set Content-Security-Policy "default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src https://api.github.com; base-uri 'none'; form-action 'none'; frame-ancestors 'none'; object-src 'none'; require-trusted-types-for 'script'; trusted-types 'none'"
+  Header always set Referrer-Policy "no-referrer"
+</IfModule>

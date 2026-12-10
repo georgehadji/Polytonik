@@ -1,6 +1,6 @@
 ---
 import { getCollection } from 'astro:content';
-import { strings, href, marks, areas, otherLangPath, type Lang } from '../i18n/util';
+import { strings, href, areas, otherLangPath, type Lang } from '../i18n/util';
 import { site } from '../data/site';
 
 interface Props { lang: Lang }
@@ -20,7 +20,7 @@ const flagships = (await getCollection('projects')).filter((p) => p.data.flagshi
       <div>
         <h3>{s.footer.areas}</h3>
         <ul>
-          {areas.map((a) => <li><a href={href(lang, `/?area=${a}#work`)}>{marks[a].char} {s.work.areas[a]}</a></li>)}
+          {areas.map((a) => <li><a href={href(lang, `/?area=${a}#work`)}>{s.work.areas[a]}</a></li>)}
         </ul>
       </div>
       <div>

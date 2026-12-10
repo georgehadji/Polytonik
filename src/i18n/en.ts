@@ -36,9 +36,9 @@ export default {
     science: { p: 'Kohortes sets Greece’s population against Europe’s. The build fails when a number cannot be traced to its source.', more: 'About Kohortes', img: 'Kohortes: the population pyramid of Greece, 2024 against 2001, with its source line' },
   },
   principle: {
-    lead: 'Why the marks',
+    lead: 'How the work is checked',
     body2:
-      'Polytonic Greek writes many marks above its letters. The studio’s work comes in five kinds, with one habit: the machine proposes, a person checks.',
+      'The studio’s work comes in five kinds, with one habit: the machine proposes, a person checks.',
     facts: { since: 'Building since', sinceValue: 'February 2026', langs: 'Works in', langsValue: 'Greek and English', reach: 'Reach', reachValue: 'Email, any day' },
   },
   gallery: { h2: 'Made here', all: 'All twenty-nine in the index' },
@@ -54,6 +54,9 @@ export default {
     home: 'Go to the home page',
   },
   project: {
+    proof: 'Proof',
+    fig: 'Fig.',
+    notes: 'Proof notes',
     back: 'All work',
     problem: 'The problem',
     built: 'What was built',
