@@ -12,6 +12,8 @@
   } else reveal.forEach((el) => el.classList.add('is-in'));
 
   const clamp = (v) => Math.min(1, Math.max(0, v));
+  // First reads wait until the page has painted, so they do not force an early layout.
+  const after = (f) => requestAnimationFrame(() => setTimeout(f));
 
   // The story: the part crossing the middle of the screen picks the panel and lights its mark.
   // Pinned (wide screens): the empty track blocks carry the scroll. Flow (phones, keyboard, reduced motion):
@@ -43,7 +45,7 @@
     addEventListener('keydown', (e) => { if (e.key === 'Tab') document.documentElement.classList.add('kbd'); });
     // Screen readers can move focus into a panel without Tab; give them the flow layout too.
     pin.addEventListener('focusin', () => document.documentElement.classList.add('kbd'));
-    pick();
+    after(pick);
   }
 
   // Progress rail: a map of the page, not a second scrollbar. The four marks sit at even steps; the line
@@ -79,7 +81,7 @@
     addEventListener('load', measure);
     // The keyboard layout changes the page length; measure again when it switches.
     new MutationObserver(measure).observe(document.documentElement, { attributes: true, attributeFilter: ['class'] });
-    measure();
+    after(measure);
   }
 
   // The reel. Pinned (wide screens): vertical scroll slides the row sideways, and the card nearest the
@@ -116,7 +118,7 @@
     addEventListener('scroll', ask, { passive: true });
     track.addEventListener('scroll', ask, { passive: true });
     addEventListener('resize', ask);
-    run();
+    after(run);
   }
 
   // Polytone demo: switch passage, switch monotonic / polytonic.

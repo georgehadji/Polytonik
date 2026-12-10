@@ -1,4 +1,5 @@
 ---
+import { srcset } from '../srcset';
 import { getCollection, type CollectionEntry } from 'astro:content';
 import Layout from '../layouts/Layout.astro';
 import Nav from './Nav.astro';
@@ -33,7 +34,7 @@ const long = (t: string) => (t.length > 22 || Math.max(...t.split(' ').map((w) =
     </header>
 
     <figure class={`p-hero${isSvg ? ' svg' : ''}`} data-reveal>
-      <img src={p.image.src} alt={p.image.alt[lang]} width="1600" height="1000" decoding="async" fetchpriority="high" />
+      <img src={p.image.src} srcset={srcset(p.image.src)} sizes="100vw" alt={p.image.alt[lang]} width="1600" height="1000" decoding="async" fetchpriority="high" />
     </figure>
 
     {p.facts.length > 0 && (
@@ -60,7 +61,7 @@ const long = (t: string) => (t.length > 22 || Math.max(...t.split(' ').map((w) =
 
     {p.more.length > 0 && (
       <div class={`p-more${p.more.length === 1 ? ' one' : ''}`}>
-        {p.more.map((m, i) => <figure data-reveal style={`--r:${i}`}><img src={m.src} alt={m.alt[lang]} width="1200" height="900" loading="lazy" decoding="async" /><figcaption>{m.alt[lang]}</figcaption></figure>)}
+        {p.more.map((m, i) => <figure data-reveal style={`--r:${i}`}><img src={m.src} srcset={srcset(m.src)} sizes="(max-width: 860px) 100vw, 50vw" alt={m.alt[lang]} width="1200" height="900" loading="lazy" decoding="async" /><figcaption>{m.alt[lang]}</figcaption></figure>)}
       </div>
     )}
 
@@ -71,7 +72,7 @@ const long = (t: string) => (t.length > 22 || Math.max(...t.split(' ').map((w) =
       </a>
       <ul class="p-others">
         {others.map((o, i) => (
-          <li data-reveal style={`--r:${i}`}><a href={href(lang, `/work/${o.id}/`)}><img src={o.data.image.src} alt={o.data.image.alt[lang]} width="800" height="600" loading="lazy" decoding="async" /><span>{o.data.title[lang]}</span></a></li>
+          <li data-reveal style={`--r:${i}`}><a href={href(lang, `/work/${o.id}/`)}><img src={o.data.image.src} srcset={srcset(o.data.image.src)} sizes="(max-width: 860px) 50vw, 25vw" alt={o.data.image.alt[lang]} width="800" height="600" loading="lazy" decoding="async" /><span>{o.data.title[lang]}</span></a></li>
         ))}
       </ul>
     </section>

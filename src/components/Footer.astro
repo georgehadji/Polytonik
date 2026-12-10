@@ -13,7 +13,7 @@ const flagships = (await getCollection('projects')).filter((p) => p.data.flagshi
   <p class="wordmark" aria-hidden="true">POLYTONIK</p>
   <div class="row grid">
     <ul class="places">
-      <li><a href={`mailto:${site.email}`}>{site.email}</a></li>
+      <li><a href={`mailto:${site.email}?subject=${encodeURIComponent(s.contact.subject)}`}>{site.email}</a></li>
       <li><a href={site.linkedin}>LinkedIn</a></li>
     </ul>
     <div class="cols">

@@ -1,4 +1,5 @@
 ---
+import { srcset } from '../srcset';
 import { getCollection } from 'astro:content';
 import Layout from '../layouts/Layout.astro';
 import Nav from './Nav.astro';
@@ -75,7 +76,7 @@ const tokens = (p: (typeof passages)[number]) => {
           <a class="link" href="#work">{s.nav.work}</a>
         </div>
       </div>
-      <figure class="frame"><img class="drift" src={intro} alt={s.story.intro.img} width="1600" height="2259" fetchpriority="high" decoding="async" /></figure>
+      <figure class="frame"><img class="drift" src={intro} srcset={srcset(intro)} sizes="(max-width: 860px) 100vw, 50vw" alt={s.story.intro.img} width="1600" height="2259" fetchpriority="high" decoding="async" /></figure>
     </section>
     <!-- Phones and flow layout: a small copy of the name stays at the top, its lit mark naming the panel on screen. -->
     <p class="mini" aria-hidden="true">{[...poly, ...tonik].map((l) => <span class="ch">{l.ch}{l.accs.map((a) => <span class="acc" data-a={a.area} style={`--x:${a.x}`}>{a.mark}</span>)}</span>)}</p>
@@ -115,7 +116,7 @@ const tokens = (p: (typeof passages)[number]) => {
           <p data-reveal style="--r:1">{s.story[k].p}</p>
           <p class="more" data-reveal style="--r:2"><a class="link" href={href(lang, `/work/${shots[k].id}/`)}>{s.story[k].more}</a></p>
         </div>
-        <figure class={`frame ${shots[k].fit}`} data-reveal style="--r:1"><img src={shots[k].src} alt={s.story[k].img} width={shots[k].w} height={shots[k].h} loading="lazy" decoding="async" /></figure>
+        <figure class={`frame ${shots[k].fit}`} data-reveal style="--r:1"><img src={shots[k].src} srcset={srcset(shots[k].src)} sizes="(max-width: 860px) 100vw, 50vw" alt={s.story[k].img} width={shots[k].w} height={shots[k].h} loading="lazy" decoding="async" /></figure>
       </section>
     ))}
       </div>
@@ -174,7 +175,7 @@ const tokens = (p: (typeof passages)[number]) => {
         </div>
         <div class="reel-window"><ol class="reel-track">
           {reel.map((p) => (
-            <li class="reel-card"><a href={href(lang, `/work/${p.id}/`)}><div class:list={['f', { svg: p.data.image.src.endsWith('.svg') }]}><img src={p.data.image.src} alt={p.data.image.alt[lang]} width="800" height="600" loading="lazy" decoding="async" /></div><span><span class="m" aria-hidden="true">{marks[p.data.area].char}</span>{p.data.title[lang]}</span></a></li>
+            <li class="reel-card"><a href={href(lang, `/work/${p.id}/`)}><div class:list={['f', { svg: p.data.image.src.endsWith('.svg') }]}><img src={p.data.image.src} srcset={srcset(p.data.image.src)} sizes="min(78vw, 30rem)" alt={p.data.image.alt[lang]} width="800" height="600" loading="lazy" decoding="async" /></div><span><span class="m" aria-hidden="true">{marks[p.data.area].char}</span>{p.data.title[lang]}</span></a></li>
           ))}
         </ol></div>
       </div>
