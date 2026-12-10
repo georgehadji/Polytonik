@@ -13,8 +13,9 @@ const s = strings[lang];
 const p = project.data;
 const all = (await getCollection('projects')).sort((a, b) => a.data.order - b.data.order);
 const at = all.findIndex((x) => x.id === project.id);
-const others = [1, 2, 3].map((k) => all[(at + k) % all.length]);
-const next = others[0];
+const next = all[(at + 1) % all.length];
+// The pictures of the projects that follow, skipping any whose picture is a demo it generated.
+const others = all.slice(at + 1).concat(all.slice(0, at)).filter((o) => !site.ownOutput.includes(o.id)).slice(0, 3);
 const ask = `mailto:${site.email}?subject=${encodeURIComponent(`${p.title.en} · POLYTONIK`)}`;
 const isSvg = p.image.src.endsWith('.svg');
 // Long names (or one long word, as in Greek) drop a size so they stay within two lines and the screen.

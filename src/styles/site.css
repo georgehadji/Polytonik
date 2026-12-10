@@ -373,6 +373,7 @@ p { text-wrap: pretty; }
 @media (max-width: 860px) {
   .p-more, .p-shots { grid-template-columns: 1fr; }
   .p-others { grid-template-columns: 1fr 1fr; }
+  .p-next { padding-bottom: 72px; }
   .p-others li:first-child { grid-column: 1 / -1; grid-row: auto; }
 }
 
