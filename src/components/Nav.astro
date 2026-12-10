@@ -2,8 +2,8 @@
 import { strings, href, otherLangPath, type Lang } from '../i18n/util';
 import { site } from '../data/site';
 
-interface Props { lang: Lang }
-const { lang } = Astro.props;
+interface Props { lang: Lang; alt?: string }
+const { lang, alt } = Astro.props;
 const s = strings[lang];
 const other = lang === 'en' ? 'el' : 'en';
 const mail = `mailto:${site.email}?subject=${encodeURIComponent(s.contact.subject)}`;
@@ -12,7 +12,7 @@ const mail = `mailto:${site.email}?subject=${encodeURIComponent(s.contact.subjec
   <a class="mono" href={href(lang, '/')}><svg viewBox="0 0 100 84" aria-hidden="true" focusable="false"><clipPath id="p-logo"><path d="M0 0H58A42 42 0 0 1 58 84H0Z"/></clipPath><g clip-path="url(#p-logo)" fill="currentColor"><rect width="100" height="24"/><rect x="66" y="24" width="34" height="8"/><rect y="32" width="100" height="12"/><rect y="47" width="100" height="5"/><rect y="55" width="100" height="5"/><rect y="63" width="100" height="5"/><rect y="71" width="100" height="5"/><rect y="79" width="100" height="5"/></g></svg>POLYTONIK</a>
   <ul>
     <li class="hide-s"><a href={href(lang, '/#work')}>{s.nav.work}</a></li>
-    <li><a href={otherLangPath(lang, Astro.url.pathname)} hreflang={other} lang={other}>{s.nav.lang}</a></li>
+    <li><a href={alt ?? otherLangPath(lang, Astro.url.pathname)} hreflang={other} lang={other}>{s.nav.lang}</a></li>
     <li><button class="theme-toggle" type="button" aria-pressed="false" aria-label={s.nav.theme} data-theme-toggle><svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1"/></svg><svg class="moon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5Z"/></svg></button></li>
     <li><a class="btn" href={mail}>{s.hero.cta}</a></li>
   </ul>

@@ -342,7 +342,7 @@
   area: web
   order: 15
   years: "2026"
-  status: { en: Near launch, el: Κοντά στην κυκλοφορία }
+  status: { en: Live, el: Σε λειτουργία }
   summary:
     en: A tutoring website for maths, physics and computing, with interactive simulations for Greek secondary school.
     el: Ιστότοπος ιδιαίτερων μαθημάτων μαθηματικών, φυσικής και πληροφορικής, με διαδραστικές προσομοιώσεις για το γυμνάσιο.
@@ -356,6 +356,7 @@
   facts:
     - { value: "107", label: { en: commits, el: commits } }
   repo: https://github.com/georgehadji/stemteacher
+  live: https://stemteacher.gr/
   repoPublic: false
   image: { src: /images/stemteacher-og.webp, alt: { en: STEMTeacher title card with a parabola, el: Κάρτα τίτλου του STEMTeacher με μια παραβολή } }
 
@@ -674,3 +675,82 @@
   repo: https://github.com/georgehadji/Berb
   repoPublic: true
   image: { src: /images/berb-pipeline.webp, alt: { en: "Berb’s 23 stages in eight phases, from scoping to citation checking", el: "Τα 23 στάδια του Berb σε οκτώ φάσεις, από τον καθορισμό ως τον έλεγχο παραπομπών" } }
+
+- id: palaiologue
+  title: { en: Palaiologue, el: Palaiologue }
+  area: web
+  order: 30
+  years: "2022–2026"
+  status: { en: Live, el: Σε λειτουργία }
+  summary:
+    en: Online shop for a Thessaloniki clothing label that reworks Greek traditional dress.
+    el: Ηλεκτρονικό κατάστημα για ετικέτα ρούχων της Θεσσαλονίκης που αποδίδει με σύγχρονο τρόπο την ελληνική παραδοσιακή ενδυμασία.
+  problem:
+    en: Each collection draws on one region, Pontos, Attica, Skopelos or Crete, and every piece is made by hand in small batches. Buyers need to see the collection and its story together before they buy.
+    el: Κάθε συλλογή αντλεί από έναν τόπο, τον Πόντο, την Αττική, τη Σκόπελο ή την Κρήτη, και κάθε κομμάτι φτιάχνεται στο χέρι σε μικρές παρτίδες. Ο αγοραστής θέλει να δει τη συλλογή και την ιστορία της μαζί πριν αγοράσει.
+  built:
+    en: A WooCommerce shop in English with the current collection up front, product pages by category, an archive of past collections, wishlist, customer accounts and a newsletter sign-up.
+    el: Κατάστημα WooCommerce στα αγγλικά με την τρέχουσα συλλογή μπροστά, σελίδες προϊόντων ανά κατηγορία, αρχείο προηγούμενων συλλογών, λίστα επιθυμιών, λογαριασμούς πελατών και εγγραφή στο newsletter.
+  stack: [WordPress, WooCommerce, Elementor]
+  live: https://palaiologue.com/
+  image: { src: /images/palaiologue.webp, alt: { en: "Palaiologue home page with the Pontos 2026 collection", el: "Η αρχική σελίδα του Palaiologue με τη συλλογή Pontos 2026" } }
+
+- id: empiria
+  title: { en: Empiria Learning, el: Empiria Learning }
+  area: web
+  order: 31
+  years: "2020–2022"
+  status: { en: Live, el: Σε λειτουργία }
+  summary:
+    en: Website for internships and academic programmes in Greece and Cyprus.
+    el: Ιστότοπος για πρακτική άσκηση και ακαδημαϊκά προγράμματα στην Ελλάδα και την Κύπρο.
+  problem:
+    en: Students abroad choose a field and a city before they apply, and they want to read what earlier interns did.
+    el: Οι φοιτητές από το εξωτερικό διαλέγουν πεδίο και πόλη πριν κάνουν αίτηση, και θέλουν να διαβάσουν τι έκαναν όσοι πήγαν πριν από αυτούς.
+  built:
+    en: An English site with internships in eleven fields, pages for Athens, Thessaloniki, Crete and Nicosia, pre-college and summer programmes, information for applicants, an FAQ and testimonials from past interns.
+    el: Ιστότοπος στα αγγλικά με πρακτική σε έντεκα πεδία, σελίδες για Αθήνα, Θεσσαλονίκη, Κρήτη και Λευκωσία, προγράμματα για μαθητές και θερινά προγράμματα, πληροφορίες για υποψηφίους, συχνές ερωτήσεις και μαρτυρίες ασκούμενων.
+  stack: [WordPress, Elementor]
+  facts:
+    - { value: "11", label: { en: internship fields, el: πεδία πρακτικής } }
+    - { value: "4", label: { en: "locations: Athens, Thessaloniki, Crete, Nicosia", el: "τόποι: Αθήνα, Θεσσαλονίκη, Κρήτη, Λευκωσία" } }
+  live: https://empiriainternships.com/
+  image: { src: /images/empiria.webp, alt: { en: "Empiria Learning home page: internships and academic programmes in the Mediterranean", el: "Η αρχική σελίδα του Empiria Learning: πρακτική άσκηση και ακαδημαϊκά προγράμματα στη Μεσόγειο" } }
+
+- id: hellasnewdialogue21
+  title: { en: "The Greek World in the 21st Century", el: "Ο Ελληνικός Κόσμος στον 21ο Αιώνα" }
+  area: web
+  order: 32
+  years: "2024"
+  status: { en: Live, el: Σε λειτουργία }
+  summary:
+    en: Website for a Greek public-dialogue initiative, with its texts, news and videos.
+    el: Ιστότοπος για μια πρωτοβουλία νέου δημόσιου διαλόγου, με τα κείμενα, τα νέα και τα βίντεό της.
+  problem:
+    en: An initiative that publishes texts and holds discussions needs one place where people read them and sign up.
+    el: Μια πρωτοβουλία που δημοσιεύει κείμενα και οργανώνει συζητήσεις χρειάζεται ένα σημείο όπου ο κόσμος τα διαβάζει και εγγράφεται.
+  built:
+    en: A Greek site with the initiative’s identity, news and announcements, texts, video and a registration page.
+    el: Ελληνικός ιστότοπος με την ταυτότητα της πρωτοβουλίας, νέα και ανακοινώσεις, κείμενα, βίντεο και σελίδα εγγραφής.
+  stack: [WordPress, Elementor]
+  live: https://hellasnewdialogue21.gr/
+  image: { src: /images/hellasnewdialogue21.webp, alt: { en: "Home page of The Greek World in the 21st Century, New Public Dialogue", el: "Η αρχική σελίδα του ιστότοπου Ο Ελληνικός Κόσμος στον 21ο Αιώνα, Νέος Δημόσιος Διάλογος" } }
+
+- id: elpidazois
+  title: { en: Elpida Zois, el: Ελπίδα Ζωής }
+  area: web
+  order: 33
+  years: "2023–2024"
+  status: { en: Live, el: Σε λειτουργία }
+  summary:
+    en: Website for a Greek association of blood donors and recipients.
+    el: Ιστότοπος για σωματείο αιμοδοτών και αιμοληπτών.
+  problem:
+    en: A newly founded association needs to introduce itself, explain how donation works and sign up members.
+    el: Ένα νεοσύστατο σωματείο χρειάζεται να συστηθεί, να εξηγήσει πώς γίνεται η αιμοδοσία και να εγγράψει μέλη.
+  built:
+    en: A Greek site with the association’s presentation, information pages on blood, blood groups and compatibility, an archive, membership registration and a contact form.
+    el: Ελληνικός ιστότοπος με την παρουσίαση του σωματείου, ενημερωτικές σελίδες για το αίμα, τις ομάδες αίματος και τη συμβατότητα, αρχείο, εγγραφή μελών και φόρμα επικοινωνίας.
+  stack: [WordPress, Elementor]
+  live: https://elpidazois.com/
+  image: { src: /images/elpidazois.webp, alt: { en: "Elpida Zois home page", el: "Η αρχική σελίδα του σωματείου Ελπίδα Ζωής" } }

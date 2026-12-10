@@ -3,8 +3,8 @@ import { getCollection } from 'astro:content';
 import { strings, href, areas, otherLangPath, type Lang } from '../i18n/util';
 import { site } from '../data/site';
 
-interface Props { lang: Lang }
-const { lang } = Astro.props;
+interface Props { lang: Lang; alt?: string }
+const { lang, alt } = Astro.props;
 const s = strings[lang];
 const other = lang === 'en' ? 'el' : 'en';
 const flagships = (await getCollection('projects')).filter((p) => p.data.flagship).sort((a, b) => a.data.order - b.data.order);
@@ -25,7 +25,8 @@ const flagships = (await getCollection('projects')).filter((p) => p.data.flagshi
         <h2>{s.footer.site}</h2>
         <ul>
           {flagships.map((p) => <li><a href={href(lang, `/work/${p.id}/`)}>{p.data.title[lang]}</a></li>)}
-          <li><a href={otherLangPath(lang, Astro.url.pathname)} hreflang={other} lang={other}>{s.nav.lang}</a></li>
+          {lang === 'el' && <li><a href="/el/stoudio-logismikou/">Τι φτιάχνει το στούντιο</a></li>}
+          <li><a href={alt ?? otherLangPath(lang, Astro.url.pathname)} hreflang={other} lang={other}>{s.nav.lang}</a></li>
         </ul>
       </div>
     </div>

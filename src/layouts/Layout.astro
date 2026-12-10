@@ -2,8 +2,8 @@
 import '../styles/site.css';
 import { strings, otherLangPath, type Lang } from '../i18n/util';
 
-interface Props { lang: Lang; title?: string; description?: string; image?: string; noindex?: boolean; jsonld?: object }
-const { lang, title, description, image = '/images/specimen-asolani.webp', noindex = false, jsonld } = Astro.props;
+interface Props { lang: Lang; title?: string; description?: string; image?: string; noindex?: boolean; jsonld?: object; single?: boolean }
+const { lang, title, description, image = '/images/specimen-asolani.webp', noindex = false, jsonld, single = false } = Astro.props;
 const s = strings[lang];
 const pageTitle = title ?? s.meta.title;
 const desc = description ?? s.meta.description;
@@ -20,8 +20,9 @@ const alt = new URL(otherLangPath(lang, Astro.url.pathname), Astro.site);
     {noindex && <meta name="robots" content="noindex" />}
     <link rel="canonical" href={canonical} />
     <link rel="alternate" hreflang={lang} href={canonical} />
-    <link rel="alternate" hreflang={lang === 'en' ? 'el' : 'en'} href={alt} />
-    <link rel="alternate" hreflang="x-default" href={lang === 'en' ? canonical : alt} />
+    {/* single: a page with no version in the other language */}
+    {!single && <link rel="alternate" hreflang={lang === 'en' ? 'el' : 'en'} href={alt} />}
+    {!single && <link rel="alternate" hreflang="x-default" href={lang === 'en' ? canonical : alt} />}
     <meta property="og:title" content={pageTitle} />
     <meta property="og:description" content={desc} />
     <meta property="og:image" content={new URL(image, Astro.site)} />
