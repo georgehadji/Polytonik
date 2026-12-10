@@ -71,7 +71,7 @@
   }
 
   // Progress rail: a map of the page, not a second scrollbar. The four marks sit at even steps; the line
-  // fills between them in proportion to the scroll between their panels, and each mark turns mint once passed.
+  // fills between them in proportion to the scroll between their panels, and each mark lights up once passed.
   const rail = document.querySelector('.rail');
   if (rail) {
     const fill = rail.querySelector('.fill');
