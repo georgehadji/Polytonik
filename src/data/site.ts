@@ -7,5 +7,5 @@ export const site = {
   // Cloudflare Web Analytics site token (cookieless). Empty: no analytics script on the pages.
   analytics: '03e597c684464a809ce41982ea31b8c1',
   // Cloudflare Turnstile site key for the contact form (public). Empty: the contact page shows the address instead of the form.
-  turnstile: '',
+  turnstile: '0x4AAAAAAGq_L_KgIDrGxVVr',
 };
