@@ -593,9 +593,9 @@
     en: The Synaxaristis is written in katharevousa with polytonic accents. No text-to-speech voice reads it acceptably, so the text never reaches people who would listen to it.
     el: Ο Συναξαριστής είναι γραμμένος σε καθαρεύουσα με πολυτονικό. Καμία φωνή μηχανής δεν τον διαβάζει αποδεκτά, οπότε το κείμενο δεν φτάνει σε όσους θα τον άκουγαν.
   built:
-    en: "A pipeline in stages, one saint’s entry at a time. The text is collected, then rendered into demotic Greek, keeping names, meaning and scripture quotations; titles never pass through the model. Voices were compared by ear on the same passages before choosing. Reading, video and a publishing step that waits for approval come next."
-    el: "Μια ροή σε στάδια, μία εγγραφή αγίου τη φορά. Το κείμενο συλλέγεται και μετά αποδίδεται σε δημοτική, με τα ονόματα, το νόημα και τα αγιογραφικά χωρία να μένουν· οι τίτλοι δεν περνούν ποτέ από το μοντέλο. Οι φωνές συγκρίθηκαν με ακρόαση στα ίδια αποσπάσματα πριν από την επιλογή. Ακολουθούν η ανάγνωση, το βίντεο και ένα βήμα δημοσίευσης που περιμένει έγκριση."
-  stack: [Python, Gemini, text-to-speech]
+    en: "A pipeline in stages, one saint’s entry at a time. The text is collected, then rendered into demotic Greek, keeping names, meaning and scripture quotations; titles never pass through the model. Voices were compared by ear on the same passages before choosing. The reading stage is built: one day, 17 January, has been read aloud with OmniVoice, about 2 hours 33 minutes of audio, and waits to be checked by ear. Video and a publishing step that waits for approval come next."
+    el: "Μια ροή σε στάδια, μία εγγραφή αγίου τη φορά. Το κείμενο συλλέγεται και μετά αποδίδεται σε δημοτική, με τα ονόματα, το νόημα και τα αγιογραφικά χωρία να μένουν· οι τίτλοι δεν περνούν ποτέ από το μοντέλο. Οι φωνές συγκρίθηκαν με ακρόαση στα ίδια αποσπάσματα πριν από την επιλογή. Το στάδιο της ανάγνωσης είναι έτοιμο: μία ημέρα, η 17η Ιανουαρίου, διαβάστηκε με το OmniVoice, περίπου 2 ώρες και 33 λεπτά ήχου, και περιμένει έλεγχο με ακρόαση. Ακολουθούν το βίντεο και ένα βήμα δημοσίευσης που περιμένει έγκριση."
+  stack: [Python, Gemini, OmniVoice]
   facts:
     - { value: "2,510", label: { en: entries collected, el: εγγραφές συλλέχθηκαν } }
     - { value: "5", label: { en: stages, each checked by a person, el: στάδια, το καθένα με ανθρώπινο έλεγχο } }
