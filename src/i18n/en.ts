@@ -67,7 +67,7 @@ export default {
       sum: 'From OCR for printed Greek to a reasoning engine that labels its own claims.',
       builtH: 'How the checking works',
       built:
-        'Reasoner labels every claim as verified, hypothesis or unresolved, and Weebot records every step for a person to inspect. Editta writes a structured report and leaves the verdict to the editor. In Mathiteia one model writes each set of exercises and a second checks it. Jobber tells you plainly when not to apply.',
+        'Reasoner labels every claim as verified, hypothesis or unresolved, and Weebot records every step for a person to inspect. Editta writes a structured report and leaves the verdict to the editor. In Mathiteia one model writes each set of exercises and a second checks it. Jobber, a fork of the open-source career-ops, tells you plainly when not to apply.',
       listH: 'AI apps by the studio',
     },
   },

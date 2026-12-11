@@ -608,20 +608,20 @@
   area: ai
   order: 26
   years: "2026"
-  status: { en: "Working tool, v1.24", el: "Λειτουργικό εργαλείο, έκδοση 1.24" }
+  status: { en: "Working tool, v1.25.1", el: "Λειτουργικό εργαλείο, έκδοση 1.25.1" }
   summary:
-    en: A job-search assistant that scores each offer against your real CV and tells you plainly when not to apply.
-    el: Βοηθός αναζήτησης εργασίας που βαθμολογεί κάθε αγγελία απέναντι στο πραγματικό σας βιογραφικό και σας λέει καθαρά πότε να μην κάνετε αίτηση.
+    en: A fork of career-ops, Santiago Fernández de Valderrama's open-source job-search assistant, made safer, better tested and wider in its job sources.
+    el: Παράγωγο (fork) του career-ops, του ανοιχτού βοηθού αναζήτησης εργασίας του Santiago Fernández de Valderrama, πιο ασφαλές, καλύτερα ελεγμένο και με περισσότερες πηγές αγγελιών.
   problem:
-    en: Job seekers spend hours on postings that were never a fit, or that are scams and ghost jobs. Mass-apply tools make it worse by sending the same CV everywhere.
-    el: Όσοι ψάχνουν δουλειά χάνουν ώρες σε αγγελίες που δεν τους ταίριαζαν ποτέ, ή που είναι απάτες και αγγελίες-φαντάσματα. Τα εργαλεία μαζικών αιτήσεων το κάνουν χειρότερο, στέλνοντας το ίδιο βιογραφικό παντού.
+    en: career-ops scores each job offer against your real CV and never applies on its own. A close audit of its code turned up quiet failures, such as test files that never ran and safety checks that reported a pass without checking anything.
+    el: Το career-ops βαθμολογεί κάθε αγγελία απέναντι στο πραγματικό σας βιογραφικό και δεν κάνει ποτέ αίτηση μόνο του. Ένας προσεκτικός έλεγχος του κώδικά του βρήκε σιωπηλές αστοχίες, όπως αρχεία ελέγχων που δεν έτρεχαν ποτέ και ελέγχους ασφαλείας που ανέφεραν επιτυχία χωρίς να ελέγχουν τίποτα.
   built:
-    en: "Jobber runs inside an AI coding CLI or as a web page. It scores the fit against what the CV really says, checks the posting for scams, writes a CV tailored to the role as a PDF, scans company portals and tracks every application. It advises against anything below 4.0 out of 5, and it never applies or sends anything on its own."
-    el: "Το Jobber τρέχει μέσα σε ένα AI coding CLI ή ως ιστοσελίδα. Βαθμολογεί την καταλληλότητα με βάση όσα λέει πραγματικά το βιογραφικό, ελέγχει την αγγελία για απάτη, γράφει βιογραφικό προσαρμοσμένο στη θέση σε PDF, σαρώνει πύλες εταιρειών και καταγράφει κάθε αίτηση. Συνιστά να μη γίνει αίτηση σε ό,τι βαθμολογείται κάτω από 4,0 στα 5, και δεν κάνει ποτέ μόνο του αίτηση ούτε στέλνει τίποτα."
+    en: "The starting point is version 1.24, under the MIT licence, renamed Jobber. The fork adds defect hunts that fixed the test runner, checks that could never fail and an apply driver that could miss icon-only submit buttons; a locked-down local web server that answers only this computer and checks Host and Origin; 42 applicant-tracking systems and the French, Swedish and EU public job boards as job sources; and three checks adapted from the open-source ai-job-search, also MIT: robots.txt rules, a language check and a check of the text inside each generated PDF. It still advises against anything below 4.0 out of 5, and it never applies or sends anything on its own."
+    el: "Αφετηρία είναι η έκδοση 1.24, με άδεια MIT, μετονομασμένη σε Jobber. Το fork προσθέτει έρευνες σφαλμάτων που διόρθωσαν τον εκτελεστή των ελέγχων, ελέγχους που δεν μπορούσαν ποτέ να αποτύχουν και έναν οδηγό αιτήσεων που μπορούσε να μη δει κουμπιά υποβολής με μόνο εικονίδιο· έναν κλειδωμένο τοπικό διακομιστή ιστού που απαντά μόνο στον ίδιο υπολογιστή και ελέγχει Host και Origin· 42 συστήματα παρακολούθησης υποψηφίων και τις δημόσιες πύλες εργασίας της Γαλλίας, της Σουηδίας και της ΕΕ ως πηγές αγγελιών· και τρεις ελέγχους προσαρμοσμένους από το ανοιχτό ai-job-search, επίσης με άδεια MIT: τους κανόνες του robots.txt, έναν έλεγχο γλώσσας και έλεγχο του κειμένου μέσα σε κάθε PDF που παράγεται. Εξακολουθεί να προτείνει να μη γίνει αίτηση κάτω από 4,0 στα 5 και δεν κάνει ποτέ αίτηση ούτε στέλνει τίποτα μόνο του."
   stack: [Node.js, Playwright, Claude Code, Go]
   facts:
-    - { value: "4.0/5", label: { en: the score below which it advises not to apply, el: η βαθμολογία κάτω από την οποία προτείνει να μη γίνει αίτηση } }
-    - { value: "0", label: { en: applications sent on your behalf, el: αιτήσεις που στέλνει για λογαριασμό σας } }
+    - { value: "112", label: { en: "test files that run, where 104 were silently skipped before", el: "αρχεία ελέγχων που τρέχουν, ενώ πριν παραλείπονταν σιωπηλά τα 104" } }
+    - { value: "42", label: { en: "applicant-tracking systems added as job sources", el: "συστήματα παρακολούθησης υποψηφίων που προστέθηκαν ως πηγές αγγελιών" } }
   repo: https://github.com/georgehadji/Jobber
   repoPublic: true
   image: { src: /images/jobber.webp, alt: { en: "Jobber’s web page: upload a CV, paste a job and check the fit", el: "Η ιστοσελίδα του Jobber: ανεβάζετε βιογραφικό, επικολλάτε αγγελία και ελέγχετε την καταλληλότητα" } }
