@@ -664,11 +664,11 @@
     en: A news site on WordPress with page builders gets slow and is a target for attacks on its login and its API. Readers leave before an article loads.
     el: Ένας ειδησεογραφικός ιστότοπος σε WordPress με page builders γίνεται αργός και στόχος επιθέσεων στη σύνδεση και στο API του. Οι αναγνώστες φεύγουν πριν φορτώσει το άρθρο.
   built:
-    en: "A child theme for a clean news layout with a dark mode, and two plugins of its own, each with a self-test. One locks down the REST API, rate-limits logins and sets security headers. The other unloads the page builder’s scripts and styles on every page that does not use them."
-    el: "Ένα child theme για καθαρή ειδησεογραφική διάταξη με σκούρο θέμα, και δύο δικά του plugins, το καθένα με αυτοέλεγχο. Το ένα κλειδώνει το REST API, περιορίζει τις προσπάθειες σύνδεσης και ορίζει κεφαλίδες ασφαλείας. Το άλλο αφαιρεί τα scripts και τα styles του page builder από κάθε σελίδα που δεν τα χρησιμοποιεί."
-  stack: [WordPress, PHP]
+    en: "A child theme for a clean news layout with a dark mode, and four plugins, each with a self-test. The feed plugin reads Turkish news feeds every six hours, keeps the stories that concern Greece and writes a Greek summary with a paragraph of context, using a language model that also rates how much each story matters. The social plugin shares each new post on the site’s Facebook Page, Telegram channel and Threads, but skips the automatic stories rated least important. Linchpin hides usernames, rate-limits logins, locks down the REST API, blocks automated comment spam and sets security headers. The fourth plugin, cut down from the third-party Neural Optimizer Pro, unloads the page builder’s scripts and styles on every page that does not use them."
+    el: "Ένα child theme για καθαρή ειδησεογραφική διάταξη με σκούρο θέμα, και τέσσερα plugins, το καθένα με αυτοέλεγχο. Το plugin της ροής διαβάζει κάθε έξι ώρες τουρκικές ειδησεογραφικές ροές, κρατά τις ειδήσεις που αφορούν την Ελλάδα και γράφει ελληνική περίληψη με μια παράγραφο πλαισίου, με ένα γλωσσικό μοντέλο που κρίνει επίσης πόσο σημαντική είναι κάθε είδηση. Το plugin κοινοποίησης μοιράζεται κάθε νέα ανάρτηση στη σελίδα Facebook, στο κανάλι Telegram και στο Threads του ιστότοπου, εκτός από τις αυτόματες ειδήσεις με τη χαμηλότερη σημασία. Το Linchpin κρύβει τα ονόματα χρηστών, περιορίζει τις προσπάθειες σύνδεσης, κλειδώνει το REST API, μπλοκάρει τα αυτόματα σχόλια spam και ορίζει κεφαλίδες ασφαλείας. Το τέταρτο plugin, περικομμένη εκδοχή του Neural Optimizer Pro τρίτου κατασκευαστή, αφαιρεί τα scripts και τα στυλ του page builder από κάθε σελίδα που δεν τα χρησιμοποιεί."
+  stack: [WordPress, PHP, OpenRouter]
   facts:
-    - { value: "2", label: { en: own plugins, each with a self-test, el: δικά του plugins, το καθένα με αυτοέλεγχο } }
+    - { value: "4", label: { en: "plugins, each with a self-test", el: "plugins, το καθένα με αυτοέλεγχο" } }
   repo: https://github.com/georgehadji/Tourkika
   repoPublic: true
   live: https://tourkikanea.gr/
