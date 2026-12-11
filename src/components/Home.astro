@@ -26,8 +26,9 @@ const h2a = s.work.h2a.replace('{n}', count);
 
 // The pinned story: one panel per area.
 const panels = ['ai', 'apps', 'android', 'web', 'science'] as const;
+// The AI apps panel: tabs swap the picture, the one-line description and the link to the app's page.
+const aiApps = ['reasoner', 'editta', 'lessons', 'jobber', 'weebot', 'synaxaristis'].map((id) => projects.find((p) => p.id === id)!);
 const shots = {
-  ai: { id: 'reasoner', src: '/images/reasoner-ui.webp', w: 1440, h: 900, fit: 'left' },
   android: { id: 'antoine', src: '/images/antoine-android.webp', w: 1440, h: 1000, fit: 'phones' },
   web: { id: 'papadakis-vet', src: '/images/ktiniatreio-papadaki.webp', w: 1440, h: 1000, fit: 'top' },
   science: { id: 'kohortes', src: '/images/demo-pyramid.webp', w: 706, h: 562, fit: 'contain' },
@@ -71,7 +72,26 @@ const tokens = (p: (typeof passages)[number]) => {
       <figure class="frame"><img class="drift" src={intro} srcset={srcset(intro)} sizes="(max-width: 860px) 100vw, 50vw" alt={s.story.intro.img} width="1600" height="2259" fetchpriority="high" decoding="async" /></figure>
     </section>
 
-    {panels.map((k) => k === 'apps' ? (
+    {panels.map((k) => k === 'ai' ? (
+      <section class="step" data-step="ai" aria-labelledby="st-ai">
+        <div class="say">
+          <h2 id="st-ai" data-reveal>{s.work.areas.ai}</h2>
+          <p data-reveal style="--r:1">{s.story.ai.p}</p>
+          <div class="tabs" role="group" aria-label={s.work.areas.ai} data-reveal style="--r:2">
+            {aiApps.map((p, n) => <button type="button" aria-pressed={n === 0 ? 'true' : 'false'} data-ai-tab={p.id}>{p.data.title[lang]}</button>)}
+          </div>
+          {aiApps.map((p, n) => (
+            <div class="ai-pane" data-ai-pane={p.id} hidden={n !== 0}>
+              <p data-reveal style="--r:3">{p.data.summary[lang]}</p>
+              <p class="more" data-reveal style="--r:4"><a class="btn line" href={href(lang, `/work/${p.id}/`)}>{s.story.ai.more}</a><a class="btn line" href={href(lang, '/ai-apps/')}>{s.story.ai.all}</a></p>
+            </div>
+          ))}
+        </div>
+        <figure class="frame left" data-reveal style="--r:1">
+          {aiApps.map((p, n) => <img data-ai-pane={p.id} hidden={n !== 0} src={p.data.image.src} srcset={srcset(p.data.image.src)} sizes="(max-width: 860px) 100vw, 50vw" alt={p.data.image.alt[lang]} width="1440" height="900" loading={n === 0 ? 'lazy' : undefined} decoding="async" />)}
+        </figure>
+      </section>
+    ) : k === 'apps' ? (
       <section class="step" data-step="apps" id="polytone" aria-labelledby="st-apps">
         <div class="say">
           <h2 id="st-apps" data-reveal>{s.work.areas.apps}</h2>

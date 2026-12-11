@@ -70,6 +70,7 @@ body {
   font-kerning: normal; text-rendering: optimizeLegibility;
 }
 img, svg { display: block; max-width: 100%; }
+img[hidden] { display: none; }
 a { color: inherit; text-decoration-thickness: 1px; text-underline-offset: 0.18em; }
 h1, h2, h3, p, ul, ol, dl, dd, figure, blockquote { margin: 0; }
 ul, ol { padding: 0; list-style: none; }
@@ -140,6 +141,8 @@ html:not(.js) :is(.tabs, .toggles, .filters) { display: none; }
 }
 .step .say { grid-column: 1 / 7; padding-right: var(--gap); }
 .step .say > p:not(.more) { max-width: 40ch; }
+.ai-pane > p:not(.more) { max-width: 40ch; margin-top: 24px; }
+.ai-pane > .more { margin-top: 24px; }
 .step h2 { font-size: var(--step-head); }
 .step .say > p { margin-top: 24px; }
 .step .more { font-size: var(--step-small); }
@@ -351,6 +354,24 @@ html:not(.js) :is(.tabs, .toggles, .filters) { display: none; }
 .p-shots a { display: block; text-decoration: none; }
 .p-shots img { width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; object-position: left top; background: var(--surface); }
 .p-shots span { display: block; font-size: var(--step-small); margin-top: 12px; }
+/* AI apps page: the lead app's picture beside the title, then one section per app. */
+.p-head.split > div { grid-column: 1 / 7; align-self: center; }
+.p-head.split h1.long { font-size: clamp(1.875rem, 4.6vw, 4.75rem); }
+.lead-fig { grid-column: 7 / -1; }
+.lead-fig img, .p-app img { width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: contain; background: var(--surface); }
+.lead-fig figcaption { font-size: var(--step-small); margin-top: 12px; max-width: 60ch; }
+.p-app { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gap); align-items: center; padding: calc(var(--section) / 2) var(--margin) 0; }
+.p-app .t { grid-column: 1 / 6; }
+.p-app figure { grid-column: 6 / -1; }
+.p-app.rev .t { grid-column: 8 / -1; grid-row: 1; }
+.p-app.rev figure { grid-column: 1 / 8; grid-row: 1; }
+.p-app h2 { font-size: var(--step-head); line-height: 1.12; }
+.p-app .t > p { margin-top: 20px; max-width: 40ch; }
+.p-app .t > .more { max-width: none; font-size: var(--step-small); }
+.p-app .st { font-size: var(--step-small); color: var(--muted); }
+.p-app + .p-galley, .p-head.split + .p-galley { margin-top: calc(var(--section) / 2); }
+.p-galley.bare.duo { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); padding-bottom: var(--section); }
+.p-galley.bare.duo .p-text { position: static; }
 .p-spec.list { font-size: var(--step-body); }
 .p-spec.list div { grid-template-columns: 9em 1fr; }
 .p-more { padding: var(--section) var(--margin) 0; display: grid; grid-template-columns: 1fr 1fr; gap: var(--gap); }
@@ -378,6 +399,9 @@ html:not(.js) :is(.tabs, .toggles, .filters) { display: none; }
 }
 @media (max-width: 860px) {
   .p-more, .p-shots { grid-template-columns: 1fr; }
+  .p-head.split > div, .lead-fig, .p-app .t, .p-app figure, .p-app.rev .t, .p-app.rev figure { grid-column: 1 / -1; grid-row: auto; }
+  .lead-fig { margin-top: 32px; }
+  .p-app .t { margin-bottom: 24px; }
   .p-others { grid-template-columns: 1fr 1fr; }
   .p-next { padding-bottom: 72px; }
   .p-others li:first-child { grid-column: 1 / -1; grid-row: auto; }

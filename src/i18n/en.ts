@@ -32,7 +32,7 @@ export default {
   story: {
     caption: 'From the studio',
     intro: { img: 'A polytonic page from a book on the Byzantine monuments of Thessaloniki, as OmniOCR reads it' },
-    ai: { p: 'Reasoner puts a hard question to rival models and labels every claim verified, hypothesis or unresolved, so you can decide what to trust.', more: 'About Reasoner', img: 'Reasoner: an answer whose claims each carry a label' },
+    ai: { p: 'Apps where a person can check the machine: labelled claims, recorded steps and a human verdict. Pick one.', more: 'About this app', all: 'All AI apps' },
     android: { p: 'Antoine saves videos from over 1,800 sites. The Windows app is out now. The Android app, shown here, is not out yet.', more: 'About Antoine', get: 'Download Antoine', img: 'Antoine on an Android phone: the link screen and the mobile-data settings' },
     web: { p: 'The vet’s website shows whether the clinic is open right now, and one tap calls it. The studio has also built sites for a dermatologist, a speech therapist, a clothing shop and an armwrestling tournament.', more: 'The vet clinic site', img: 'Home page of the Papadakis veterinary clinic website' },
     science: { p: 'Kohortes sets Greece’s population against Europe’s. The build fails when a number cannot be traced to its source.', more: 'About Kohortes', img: 'Kohortes: the population pyramid of Greece, 2024 against 2001' },

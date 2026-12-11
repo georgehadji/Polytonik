@@ -175,6 +175,13 @@
     });
   }
 
+  // AI apps panel: tabs swap the picture, description and links.
+  const ai = document.querySelector('[data-step="ai"]');
+  if (ai) for (const tab of $$('[data-ai-tab]', ai)) tab.addEventListener('click', () => {
+    for (const t of $$('[data-ai-tab]', ai)) t.setAttribute('aria-pressed', String(t === tab));
+    for (const el of $$('[data-ai-pane]', ai)) el.hidden = el.dataset.aiPane !== tab.dataset.aiTab;
+  });
+
   // Work index: filter by area mark, preview the hovered project.
   const work = document.getElementById('work');
   if (work) {
