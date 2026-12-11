@@ -4,6 +4,7 @@ import { getCollection, type CollectionEntry } from 'astro:content';
 import Layout from '../layouts/Layout.astro';
 import Nav from './Nav.astro';
 import Footer from './Footer.astro';
+import PolytoneDemo from './PolytoneDemo.astro';
 import { strings, href, type Lang } from '../i18n/util';
 import { site } from '../data/site';
 
@@ -105,6 +106,8 @@ const title = full.length > 60 ? `${p.title[lang]} · POLYTONIK` : full;
         </dl>
       </div>
     </div>
+
+    {project.id === 'polytone' && <PolytoneDemo lang={lang} />}
 
     {p.more.length > 0 && (
       <div class={`p-more${p.more.length === 1 ? ' one' : ''}`}>

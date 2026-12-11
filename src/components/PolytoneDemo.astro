@@ -1,0 +1,49 @@
+---
+// The Polytone demo: real engine output for a few passages, switchable between monotonic and polytonic.
+import passages from '../data/passages.json';
+import { strings, type Lang } from '../i18n/util';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const s = strings[lang];
+
+// Split a Polytone result into word spans that carry both spellings.
+const tokens = (p: (typeof passages)[number]) => {
+  const out: { t: string; mono?: string; flag?: boolean }[] = [];
+  let rest = p.polytonic;
+  for (const w of p.words) {
+    const at = rest.indexOf(w.out);
+    if (at > 0) out.push({ t: rest.slice(0, at) });
+    out.push({ t: w.out, mono: w.word, flag: w.status !== 'ok' });
+    rest = rest.slice(at + w.out.length);
+  }
+  if (rest) out.push({ t: rest });
+  return out;
+};
+---
+<section class="p-demo dark" id="polytone" aria-labelledby="demo-h">
+  <div class="say">
+    <h2 id="demo-h" data-reveal>{s.demo.h2}</h2>
+    <p data-reveal style="--r:1">{s.demo.intro}</p>
+    <div class="tabs" role="group" aria-label={s.demo.h2} data-reveal style="--r:2">
+      {passages.map((p, n) => <button type="button" aria-pressed={n === 0 ? 'true' : 'false'} data-tab={p.id}>{p.author[lang].split(',')[0]}</button>)}
+    </div>
+    <div class="toggles" data-reveal style="--r:3">
+      <button type="button" data-show="mono" aria-pressed="false">{s.demo.mono}</button>
+      <button type="button" data-show="poly" aria-pressed="true">{s.demo.poly}</button>
+    </div>
+  </div>
+  <figure class="plate" data-reveal style="--r:1">
+    <div aria-live="polite">
+      {passages.map((p, n) => (
+        <div class="passage" data-passage={p.id} hidden={n !== 0}>
+          <p class="greek" lang="el">{tokens(p).map((t, i) => t.mono
+            ? <span class={t.flag ? 'w flag' : 'w'} data-mono={t.mono} data-poly={t.t} style={`--k:${i}`}>{t.t}</span>
+            : t.t)}</p>
+          <p class="src">{p.author[lang]}</p>
+        </div>
+      ))}
+    </div>
+    <p class="key"><i aria-hidden="true"></i>{s.demo.flagged}</p>
+  </figure>
+</section>

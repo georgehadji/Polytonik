@@ -193,7 +193,13 @@ html:not(.js) :is(.tabs, .toggles) { display: none; }
   .js:not(.kbd) .story .track > div:last-child { height: 100svh; }
 }
 
-/* Polytone, live: the plate is the frame of the apps panel. */
+/* Polytone, live, on its project page: text and switches beside the plate. */
+.p-demo { margin-top: var(--section); padding: clamp(56px, 8vw, 120px) var(--margin); display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); column-gap: clamp(24px, 4vw, 72px); align-items: center; }
+.p-demo h2 { font-size: var(--step-head); }
+.p-demo .say > p { margin-top: 24px; max-width: 40ch; }
+.p-demo .plate { background: var(--bg); min-height: clamp(320px, 50vh, 560px); }
+@media (max-width: 860px) { .p-demo { grid-template-columns: 1fr; row-gap: 32px; } .p-demo .plate { min-height: 0; } }
+/* The plate holds the Polytone passages. */
 .plate { color: var(--ink); --accent: var(--ink); --accent-ink: var(--bg); padding: clamp(20px, 3vw, 48px); display: flex; flex-direction: column; justify-content: center; gap: 16px; overflow: auto; }
 .plate .greek { font-size: var(--step-lead); line-height: 1.45; }
 .plate .greek .w { display: inline-block; }
