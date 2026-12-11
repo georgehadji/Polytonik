@@ -513,8 +513,8 @@
   years: "2026"
   status: { en: Live, el: Σε λειτουργία }
   summary:
-    en: Maps of Greek election results, down to the single polling station.
-    el: Χάρτες των αποτελεσμάτων των ελληνικών εκλογών, μέχρι το κάθε εκλογικό τμήμα.
+    en: Maps of Greek election results, down to the local community.
+    el: Χάρτες των αποτελεσμάτων των ελληνικών εκλογών, μέχρι την κάθε κοινότητα.
   problem:
     en: The ministry publishes results as tables per polling station. Nobody can see from a table where a candidate’s preference votes came from.
     el: Το υπουργείο δημοσιεύει τα αποτελέσματα σε πίνακες ανά εκλογικό τμήμα. Από έναν πίνακα δεν φαίνεται από πού ήρθαν οι σταυροί ενός υποψηφίου.
@@ -529,6 +529,8 @@
   repoPublic: true
   live: https://elector-eight.vercel.app/
   image: { src: /images/elector-map.webp, alt: { en: "Map of Drama, May 2023: one candidate’s share of the party vote, community by community", el: "Χάρτης της Δράμας, Μάιος 2023: το ποσοστό ενός υποψηφίου επί των ψήφων του κόμματος, ανά κοινότητα" } }
+  more:
+    - { src: /images/elector-compare.webp, alt: { en: "The comparison page: New Democracy's share in June 2023 across all of Greece, community by community", el: "Η σελίδα σύγκρισης: το ποσοστό της Νέας Δημοκρατίας τον Ιούνιο του 2023 σε όλη την Ελλάδα, κοινότητα προς κοινότητα" } }
 
 - id: paper-search
   title: { en: Semantic paper search, el: Σημασιολογική αναζήτηση άρθρων }
