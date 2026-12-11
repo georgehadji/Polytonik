@@ -13,12 +13,10 @@ const { lang, kind } = Astro.props;
 const s = strings[lang];
 const t = s.services[kind];
 const list = (await getCollection('projects')).filter((p) => p.data.area === kind).sort((a, b) => a.data.order - b.data.order);
-// The first four with a screenshot (not a drawing) show the work before the list names it.
-const shots = list.filter((p) => !p.data.image.src.endsWith('.svg') && !site.ownOutput.includes(p.id)).slice(0, 4);
-// The AI apps and research pages open on its lead app's picture and then gives every app its own section.
-const lead = kind === 'ai' ? list.find((x) => x.id === 'reasoner') : kind === 'science' ? list.find((x) => x.id === 'elector') : undefined;
-const more = s.story[kind === 'science' ? 'science' : 'ai'].more;
-const apps = lead ? list.filter((x) => x.id !== lead.id) : [];
+// Each page opens on its lead project's picture, then gives every other project its own section.
+const lead = list.find((x) => x.id === { ai: 'reasoner', science: 'elector', web: 'papadakis-vet' }[kind])!;
+const more = s.story[kind].more;
+const apps = list.filter((x) => x.id !== lead.id);
 const mail = `mailto:${site.email}?subject=${encodeURIComponent(s.contact.subject)}`;
 const jsonld = {
   '@type': 'Service', name: t.h1, description: t.description, url: new URL(Astro.url.pathname, Astro.site).href,
@@ -34,7 +32,7 @@ const jsonld = {
         <p class="sum" data-reveal style="--r:1">{t.sum}</p>
         <div class="act" data-reveal style="--r:2">
           <a class="btn" href={mail}>{s.hero.cta}</a>
-          <a class="btn line" href={href(lang, `/?area=${kind}#work`)}>{s.project.back}</a>
+          <a class="btn line" href={href(lang, '/')}>{s.project.back}</a>
         </div>
       </div>
   {lead && (
@@ -44,12 +42,6 @@ const jsonld = {
     </figure>
   )}
     </header>
-
-    {!lead && <ul class="p-shots">
-      {shots.map((p, i) => (
-        <li data-reveal style={`--r:${i}`}><a href={href(lang, `/work/${p.id}/`)}><img src={p.data.image.src} srcset={srcset(p.data.image.src)} sizes="(max-width: 860px) 100vw, 50vw" alt={p.data.image.alt[lang]} width="1200" height="900" loading={i < 2 ? undefined : 'lazy'} decoding="async" /><span>{p.data.title[lang]}</span></a></li>
-      ))}
-    </ul>}
 
     {apps.map((a, i) => (
       <section class={i % 2 ? 'p-app rev' : 'p-app'} aria-labelledby={`app-${a.id}`}>
@@ -63,35 +55,15 @@ const jsonld = {
       </section>
     ))}
 
-    <div class={lead ? 'p-galley bare duo' : 'p-galley bare'}>
-      {lead ? (<>
-        <div class="p-text" data-reveal>
-          <h2>{t.builtH}</h2>
-          <p>{t.built}</p>
-        </div>
-        <div class="p-text" data-reveal style="--r:1">
-          <h2>{s.services.startH}</h2>
-          <p>{s.contact.lead} <a class="link" href={mail}>{site.email}</a></p>
-        </div>
-      </>) : (<>
+    <div class="p-galley bare duo">
       <div class="p-text" data-reveal>
         <h2>{t.builtH}</h2>
         <p>{t.built}</p>
+      </div>
+      <div class="p-text" data-reveal style="--r:1">
         <h2>{s.services.startH}</h2>
         <p>{s.contact.lead} <a class="link" href={mail}>{site.email}</a></p>
       </div>
-      <div class="p-plate" data-reveal style="--r:1">
-        <h2 class="sr-only">{t.listH}</h2>
-        <dl class="p-spec list">
-          {list.map((p) => (
-            <div>
-              <dt><a class="link" href={href(lang, `/work/${p.id}/`)}>{p.data.title[lang]}</a></dt>
-              <dd>{p.data.summary[lang]} {p.data.live && <a class="link" href={p.data.live}>{s.project.live}</a>}</dd>
-            </div>
-          ))}
-        </dl>
-      </div>
-      </>)}
     </div>
   </main>
   <Footer lang={lang} />

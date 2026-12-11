@@ -182,47 +182,87 @@
     for (const el of $$('[data-pane]', step)) el.hidden = el.dataset.pane !== tab.dataset.ptab;
   });
 
-  // Work index: filter by area mark, preview the hovered project.
-  const work = document.getElementById('work');
-  if (work) {
-    const img = document.getElementById('work-img');
-    const cap = document.getElementById('work-cap');
-    const status = work.querySelector('[data-shown]');
-    const filter = (area) => {
-      for (const b of $$('.filters button', work)) b.setAttribute('aria-pressed', String(b.dataset.area === area));
-      let prev = null, k = 0;
-      for (const li of $$('.rows li', work)) {
-        li.hidden = area !== 'all' && li.dataset.area !== area;
-        li.classList.remove('in');
-        if (!li.hidden) {
-          li.classList.toggle('grp', prev !== null && prev !== li.dataset.area); prev = li.dataset.area;
-          li.style.setProperty('--k', k++); void li.offsetWidth; li.classList.add('in');
-        }
-      }
-      // Tell screen readers how many projects the filter left.
-      if (status) status.textContent = status.dataset.shown.replace('{n}', $$('.rows li:not([hidden])', work).length);
+  // Contact form: a signed form token from the server, Cloudflare's bot check, then the message.
+  const form = document.querySelector('[data-contact]');
+  if (form) {
+    const msg = JSON.parse(form.dataset.msg);
+    const f = form.elements;
+    const send = form.querySelector('[type=submit]');
+    const label = send.textContent;
+    const status = form.querySelector('[data-status]');
+    const done = document.querySelector('[data-done]');
+    let widget;
+    const say = (text = '') => { status.textContent = text; };
+    const mark = (name, text = '') => {
+      const err = document.getElementById(`cp-${name}-err`);
+      err.textContent = text;
+      err.hidden = !text;
+      for (const el of $$(`[name=${name}]`, form)) text ? el.setAttribute('aria-invalid', 'true') : el.removeAttribute('aria-invalid');
     };
-    for (const b of $$('.filters button', work)) b.addEventListener('click', () => filter(b.dataset.area));
-    const q = new URLSearchParams(location.search).get('area');
-    if (q && work.querySelector(`.filters [data-area="${q}"]`)) filter(q);
-    const preview = (a) => {
-      if (img.getAttribute('src') === a.dataset.img) return;
-      img.style.opacity = '0';
-      const next = new Image();
-      next.src = a.dataset.img;
-      next.decode().catch(() => {}).finally(() => {
-        img.src = a.dataset.img; img.alt = a.dataset.alt; cap.textContent = a.dataset.title; img.style.opacity = '1';
+    // Marks the named fields (all by default) and returns the names that fail.
+    const check = (only) => {
+      const email = f.email.value.trim();
+      const text = f.message.value.trim();
+      const errors = {
+        name: f.name.value.trim() ? '' : msg.required,
+        email: !email ? msg.required : f.email.validity.typeMismatch ? msg.email : '',
+        kind: form.querySelector('[name=kind]:checked') ? '' : msg.kind,
+        message: !text ? msg.required : text.length < 10 ? msg.short : '',
+      };
+      for (const n of only || Object.keys(errors)) mark(n, errors[n]);
+      return Object.keys(errors).filter((n) => errors[n]);
+    };
+    const token = async () => {
+      f.token.value = '';
+      try {
+        const j = await (await fetch(form.action)).json();
+        if (j.ok) f.token.value = j.token; else say(msg[j.error] || msg.down);
+      } catch { say(msg.down); }
+    };
+    const render = () => {
+      widget = window.turnstile.render(form.querySelector('[data-turnstile]'), {
+        sitekey: form.dataset.sitekey, action: 'contact', language: root.lang, theme: 'light', appearance: 'interaction-only', size: 'flexible',
       });
     };
-    for (const a of $$('.rows a', work)) { a.addEventListener('mouseenter', () => preview(a)); a.addEventListener('focus', () => preview(a)); }
+    const api = document.getElementById('cf-api');
+    if (window.turnstile) render();
+    else { api?.addEventListener('load', render); api?.addEventListener('error', () => say(msg.down)); }
+    token();
+
+    // A field marked wrong is checked again as soon as it changes.
+    form.addEventListener('input', (e) => { if (e.target.getAttribute('aria-invalid')) check([e.target.name]); });
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      say();
+      const bad = check();
+      if (bad.length) { form.querySelector(`[name=${bad[0]}]`).focus(); return; }
+      const human = widget === undefined ? '' : window.turnstile.getResponse(widget);
+      if (!human) { say(msg.wait); return; }
+      if (!f.token.value) await token();
+      send.disabled = true;
+      send.textContent = msg.sending;
+      let j = { error: 'down' };
+      try { j = await (await fetch(form.action, { method: 'POST', body: new FormData(form) })).json(); } catch {}
+      send.disabled = false;
+      send.textContent = label;
+      if (j.ok) {
+        form.hidden = true;
+        done.hidden = false;
+        done.focus();
+        return;
+      }
+      for (const n of j.fields || []) mark(n, { email: msg.email, kind: msg.kind, message: msg.short }[n] || msg.required);
+      say(msg[j.error] || msg.down);
+      window.turnstile.reset(widget);
+      token();
+    });
   }
 
   // Page transitions: the clicked project's picture becomes the next page's hero (where the browser supports it).
   document.addEventListener('click', (e) => {
     const a = e.target.closest && e.target.closest('a[href*="/work/"]');
     if (!a) return;
-    const shown = document.getElementById('work-img');
-    const pic = a.querySelector('img') || (shown && a.dataset.img === shown.getAttribute('src') ? shown : null);
+    const pic = a.querySelector('img');
     if (!pic) return;
     for (const h of $$('.p-hero img')) h.style.viewTransitionName = 'none';
     pic.style.viewTransitionName = 'shot';

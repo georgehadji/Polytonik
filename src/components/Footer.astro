@@ -13,12 +13,13 @@ const flagships = (await getCollection('projects')).filter((p) => p.data.flagshi
   <p class="wordmark" aria-hidden="true">POLYTONIK</p>
   <div class="row grid">
     <ul class="places">
-      <li><a href={`mailto:${site.email}?subject=${encodeURIComponent(s.contact.subject)}`}>{site.email}</a></li>    </ul>
+      <li><a href={`mailto:${site.email}?subject=${encodeURIComponent(s.contact.subject)}`}>{site.email}</a></li>
+      <li class="more"><a href={href(lang, '/contact/')}>{s.nav.contact}</a></li>    </ul>
     <div class="cols">
       <div>
         <h2>{s.footer.areas}</h2>
         <ul>
-          {areas.map((a) => <li><a href={href(lang, a === 'web' ? '/websites/' : a === 'ai' ? '/ai-apps/' : a === 'science' ? '/research/' : `/?area=${a}#work`)}>{s.work.areas[a]}</a></li>)}
+          {areas.map((a) => <li><a href={href(lang, a === 'web' ? '/websites/' : a === 'ai' ? '/ai-apps/' : a === 'science' ? '/research/' : a === 'apps' ? '/work/polytone/' : '/work/antoine/')}>{s.work.areas[a]}</a></li>)}
         </ul>
       </div>
       <div>

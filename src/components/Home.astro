@@ -4,7 +4,7 @@ import { getCollection } from 'astro:content';
 import Layout from '../layouts/Layout.astro';
 import Nav from './Nav.astro';
 import Footer from './Footer.astro';
-import { strings, href, areas, type Lang } from '../i18n/util';
+import { strings, href, type Lang } from '../i18n/util';
 import { site } from '../data/site';
 import passages from '../data/passages.json';
 
@@ -12,27 +12,22 @@ interface Props { lang: Lang }
 const { lang } = Astro.props;
 const s = strings[lang];
 const projects = (await getCollection('projects')).sort((a, b) => a.data.order - b.data.order);
-const byArea = areas.flatMap((a) => projects.filter((p) => p.data.area === a));
-// The work index opens on a picture the story has not just shown.
-const intro = '/images/ocr-scan.webp';
-const first = (byArea.find((p) => p.data.image.src !== intro) ?? byArea[0]).data;
 // The reel: six pictures that read at a glance.
 const reel = ['chaoslab', 'elector', 'isbn-barcodes', 'papadakis-vet', 'salonica-cup', 'pn-typefaces']
   .map((id) => projects.find((p) => p.id === id)!);
 const mail = `mailto:${site.email}?subject=${encodeURIComponent(s.contact.subject)}`;
 const [user, domain] = site.email.split('@');
-const count = String(projects.length);
-const h2a = s.work.h2a.replace('{n}', count);
 
 // The pinned story: one panel per area.
+const intro = '/images/ocr-scan.webp';
 const panels = ['ai', 'apps', 'android', 'web', 'science'] as const;
 // The AI apps panel: tabs swap the picture, the one-line description and the link to the app's page.
 const aiApps = ['reasoner', 'editta', 'lessons', 'jobber', 'weebot', 'synaxaristis'].map((id) => projects.find((p) => p.id === id)!);
 // The research panel works the same way.
-const tabbed = { ai: { items: aiApps, all: '/ai-apps/' }, science: { items: ['kohortes', 'chaoslab', 'elector', 'paper-search', 'berb'].map((id) => projects.find((p) => p.id === id)!), all: '/research/' } } as const;
+const tabbed = { ai: { items: aiApps, all: '/ai-apps/' }, science: { items: ['kohortes', 'chaoslab', 'elector', 'paper-search', 'berb'].map((id) => projects.find((p) => p.id === id)!), all: '/research/' }, web: { items: ['papadakis-vet', 'dermatologos', 'logotherapy', 'palaiologue', 'salonica-cup', 'tourkikanea'].map((id) => projects.find((p) => p.id === id)!), all: '/websites/' } } as const;
+const fits = { ai: 'frame left', science: 'frame left fit', web: 'frame top' } as const;
 const shots = {
   android: { id: 'antoine', src: '/images/antoine-android.webp', w: 1440, h: 1000, fit: 'phones' },
-  web: { id: 'papadakis-vet', src: '/images/ktiniatreio-papadaki.webp', w: 1440, h: 1000, fit: 'top' },
 };
 // Split a Polytone result into word spans that carry both spellings.
 const tokens = (p: (typeof passages)[number]) => {
@@ -61,19 +56,17 @@ const tokens = (p: (typeof passages)[number]) => {
         <span class="sr-only">{s.hero.h1.replace('POLYTONIK', '')}</span>
       </h1>
       <div class="panels">
-    <section class="step" data-step="all" aria-label={s.hero.motto}>
+    <section class="step" data-step="all" aria-label={s.hero.h1}>
       <div class="say" data-hero-after>
-        <p class="motto">{s.hero.motto}</p>
         <p class="line-s">{s.hero.line}</p>
         <div class="act">
           <a class="btn" href={mail}>{s.hero.cta}</a>
-          <a class="btn line" href="#work">{s.nav.work}</a>
         </div>
       </div>
       <figure class="frame"><img class="drift" src={intro} srcset={srcset(intro)} sizes="(max-width: 860px) 100vw, 50vw" alt={s.story.intro.img} width="1600" height="2259" fetchpriority="high" decoding="async" /></figure>
     </section>
 
-    {panels.map((k) => k === 'ai' || k === 'science' ? (
+    {panels.map((k) => k === 'ai' || k === 'science' || k === 'web' ? (
       <section class="step" data-step={k} aria-labelledby={`st-${k}`}>
         <div class="say" data-tabs>
           <h2 id={`st-${k}`} data-reveal>{s.work.areas[k]}</h2>
@@ -88,7 +81,7 @@ const tokens = (p: (typeof passages)[number]) => {
             </div>
           ))}
         </div>
-        <figure class={k === 'science' ? 'frame left fit' : 'frame left'} data-reveal style="--r:1">
+        <figure class={fits[k]} data-reveal style="--r:1">
           {tabbed[k].items.map((p, n) => <img data-pane={p.id} hidden={n !== 0} src={p.data.image.src} srcset={srcset(p.data.image.src)} sizes="(max-width: 860px) 100vw, 50vw" alt={p.data.image.alt[lang]} width="1440" height="900" loading={n === 0 ? 'lazy' : undefined} decoding="async" />)}
         </figure>
       </section>
@@ -139,40 +132,12 @@ const tokens = (p: (typeof passages)[number]) => {
   <div class="rail" aria-hidden="true"><i class="fill"></i>{panels.map((k, i) => <span class="rm" data-a={k} style={`--i:${i + 1};--n:${panels.length + 1}`}></span>)}</div>
 
   <main id="main">
-    <section class="work dark" id="work" aria-labelledby="work-h">
-      <h2 id="work-h" data-reveal>{h2a},<br />{s.work.h2b}</h2>
-      <p class="work-intro" data-reveal>{s.work.intro} <a class="link" href={href(lang, '/websites/')}>{s.services.web.link}</a> · <a class="link" href={href(lang, '/ai-apps/')}>{s.services.ai.link}</a> · <a class="link" href={href(lang, '/research/')}>{s.services.science.link}</a></p>
-      <div class="work-body grid">
-        <figure class="work-figure" data-reveal>
-          <img id="work-img" src={first.image.src} alt={first.image.alt[lang]} width="800" height="600" loading="lazy" decoding="async" />
-          <figcaption id="work-cap">{first.title[lang]}</figcaption>
-        </figure>
-        <div class="work-index">
-          <div class="filters" role="group" aria-label={s.work.filter} data-reveal>
-            <button type="button" data-area="all" aria-pressed="true">{s.work.all}</button>
-            {areas.map((a) => <button type="button" data-area={a} aria-pressed="false">{s.work.areas[a]}</button>)}
-          </div>
-          <p class="sr-only" role="status" data-shown={s.work.shown}></p>
-          <ul class="rows">
-            {byArea.map((p, i) => (
-              <li class={i > 0 && byArea[i - 1].data.area !== p.data.area ? 'grp' : undefined} data-area={p.data.area}>
-                <a href={href(lang, `/work/${p.id}/`)} data-img={p.data.image.src} data-alt={p.data.image.alt[lang]} data-title={p.data.title[lang]}>
-                  <span class="t">{p.data.title[lang]}</span>
-                  <span class="y">{p.data.status[lang]}</span>
-                </a>
-              </li>
-            ))}
-          </ul>
-        </div>
-      </div>
-    </section>
 
 
     <section class="reel tone" data-reel aria-labelledby="gal-h">
       <div class="reel-pin">
         <div class="reel-intro">
           <h2 id="gal-h">{s.gallery.h2}</h2>
-          <p class="more"><a class="btn line" href="#work">{s.gallery.all.replace('{n}', count)}</a></p>
         </div>
         <div class="reel-window"><ol class="reel-track">
           {reel.map((p) => (

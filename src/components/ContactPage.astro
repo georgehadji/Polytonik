@@ -1,0 +1,93 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Nav from './Nav.astro';
+import Footer from './Footer.astro';
+import { strings, type Lang } from '../i18n/util';
+import { site } from '../data/site';
+
+// The contact page: a form that posts to /api/contact.php (PHP on the host), behind a Cloudflare Turnstile check.
+// Without a Turnstile key, or without JavaScript, the page gives the address instead.
+// After each field sits a hidden trap field (.cp-trap): people never see them, bots fill them.
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const s = strings[lang];
+const c = s.contact.page;
+const mail = `mailto:${site.email}?subject=${encodeURIComponent(s.contact.subject)}`;
+const msg = Object.fromEntries(Object.entries(c.msg).map(([k, v]) => [k, v.replace('{email}', site.email)]));
+const [altA, altB] = c.alt.split('{email}');
+const jsonld = {
+  '@type': 'ContactPage', name: c.title, description: c.description, url: new URL(Astro.url.pathname, Astro.site).href,
+  about: { '@type': 'Organization', name: 'POLYTONIK', url: new URL('/', Astro.site).href },
+};
+---
+<Layout lang={lang} title={`${c.title} · POLYTONIK`} description={c.description} jsonld={jsonld}>
+  <Nav lang={lang} />
+  <main id="main">
+    <header class="p-head">
+      <div>
+        <h1 class="long" data-reveal>{c.h1}</h1>
+        <p class="sum" data-reveal style="--r:1">{c.sum}</p>
+      </div>
+    </header>
+
+    {site.turnstile ? (
+      <section class="cp-form">
+        <form data-contact action="/api/contact.php" method="post" novalidate aria-label={c.form} data-msg={JSON.stringify(msg)} data-sitekey={site.turnstile} data-reveal>
+          <div class="cp-row">
+            <div class="cp-field">
+              <label for="cp-name">{c.name}</label>
+              <input id="cp-name" name="name" type="text" autocomplete="name" required maxlength="100" aria-describedby="cp-name-err" />
+              <p class="cp-err" id="cp-name-err" hidden></p>
+            </div>
+              <div class="cp-trap" aria-hidden="true"><label for="cp-nickname">Nickname</label><input id="cp-nickname" name="nickname" type="text" tabindex="-1" autocomplete="off" /></div>
+            <div class="cp-field">
+              <label for="cp-email">{c.email}</label>
+              <input id="cp-email" name="email" type="email" autocomplete="email" spellcheck="false" required maxlength="254" aria-describedby="cp-email-err" />
+              <p class="cp-err" id="cp-email-err" hidden></p>
+            </div>
+            <div class="cp-trap" aria-hidden="true"><label for="cp-reference">Reference</label><input id="cp-reference" name="reference" type="text" tabindex="-1" autocomplete="off" /></div>
+          </div>
+          <fieldset class="cp-field" aria-describedby="cp-kind-err">
+            <legend>{c.kind}</legend>
+            <div class="cp-kinds">
+              {c.topics.map((t, i) => <label><input type="radio" name="kind" value={i} required /><span>{t}</span></label>)}
+            </div>
+            <p class="cp-err" id="cp-kind-err" hidden></p>
+          </fieldset>
+          <div class="cp-trap" aria-hidden="true"><label for="cp-homepage">Homepage</label><input id="cp-homepage" name="homepage" type="text" tabindex="-1" autocomplete="off" /></div>
+          <div class="cp-field">
+            <label for="cp-message">{c.message}</label>
+            <p class="cp-hint" id="cp-message-hint">{c.hint}</p>
+            <textarea id="cp-message" name="message" rows="8" required minlength="10" maxlength="5000" aria-describedby="cp-message-hint cp-message-err"></textarea>
+            <p class="cp-err" id="cp-message-err" hidden></p>
+          </div>
+          <div class="cp-trap" aria-hidden="true"><label for="cp-website">Website</label><input id="cp-website" name="website" type="text" tabindex="-1" autocomplete="off" /></div>
+          <input type="hidden" name="token" />
+          <input type="hidden" name="lang" value={lang} />
+          <div class="cp-send">
+            <div class="cp-check" data-turnstile></div>
+            <button class="btn ink" type="submit">{c.send}</button>
+            <p class="cp-status" role="status" data-status></p>
+          </div>
+        </form>
+        <p class="cp-nojs">{altA}<a class="link" href={mail}>{site.email}</a>{altB}</p>
+        <div class="cp-done" tabindex="-1" hidden data-done>
+          <h2>{c.doneH}</h2>
+          <p>{c.done}</p>
+        </div>
+        <aside data-reveal style="--r:1">
+          <h2>{c.safeH}</h2>
+          <p>{c.safe}</p>
+          <h2>{c.altH}</h2>
+          <p>{altA}<a class="link" href={mail}>{site.email}</a>{altB}</p>
+        </aside>
+        <script is:inline id="cf-api" src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit" async defer></script>
+      </section>
+    ) : (
+      <section class="cp-form">
+        <p class="cp-off">{altA}<a class="link" href={mail}>{site.email}</a>{altB}</p>
+      </section>
+    )}
+  </main>
+  <Footer lang={lang} />
+</Layout>
