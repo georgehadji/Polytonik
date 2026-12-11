@@ -648,6 +648,8 @@
   repo: https://github.com/georgehadji/spacesraper
   repoPublic: false
   image: { src: /images/spacescraper-pipeline.webp, alt: { en: "One job through Spacescraper: API, queue, browser workers, processor, AI enrichment, reporter", el: "Μια δουλειά μέσα στο Spacescraper: API, ουρά, workers με browser, επεξεργαστής, εμπλουτισμός με AI, αναφορές" } }
+  more:
+    - { src: /images/spacescraper-record.webp, alt: { en: "Spacescraper extracting this page: the record it finds in the page's structured data, with some fields left out", el: "Το Spacescraper εξάγει αυτή τη σελίδα: η εγγραφή που βρίσκει στα δομημένα δεδομένα της, χωρίς κάποια πεδία" } }
 
 - id: tourkikanea
   title: { en: tourkikanea.gr, el: tourkikanea.gr }
