@@ -361,6 +361,9 @@
   live: https://stemteacher.gr/
   repoPublic: false
   image: { src: /images/stemteacher-og.webp, alt: { en: STEMTeacher title card with a parabola, el: Κάρτα τίτλου του STEMTeacher με μια παραβολή } }
+  more:
+    - { src: /images/stemteacher-field-lines.webp, alt: { en: "The field lines simulation: the lines between a positive and a negative charge, which the student can move", el: "Η προσομοίωση των δυναμικών γραμμών: οι γραμμές ανάμεσα σε ένα θετικό και ένα αρνητικό φορτίο, που ο μαθητής μπορεί να μετακινήσει" } }
+    - { src: /images/stemteacher-spring.webp, alt: { en: "The spring simulation: a 200 g weight stretches the spring by 2 cm, and the measurement goes into the force graph", el: "Η προσομοίωση του ελατηρίου: ένα βάρος 200 g επιμηκύνει το ελατήριο κατά 2 cm και η μέτρηση μπαίνει στο γράφημα της δύναμης" } }
 
 - id: papadakis-vet
   title: { en: Papadakis veterinary clinic, el: Κτηνιατρείο Παπαδάκη }
