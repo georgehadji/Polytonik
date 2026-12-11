@@ -577,6 +577,8 @@
   repo: https://github.com/georgehadji/Lessons
   repoPublic: false
   image: { src: /images/lessons-form.webp, alt: { en: "Mathiteia’s form for new material, with a sample student: topic, prerequisites, kind, difficulty and the independent check", el: "Η φόρμα νέου υλικού της Μαθητείας, με δείγμα μαθητή: θέμα, προαπαιτούμενα, είδος, δυσκολία και ο ανεξάρτητος έλεγχος" } }
+  more:
+    - { src: /images/lessons-preview.webp, alt: { en: "The preview of what goes to the model for a sample student: first name, class, interests, ideas for linking them to the topic, and the topic itself", el: "Η προεπισκόπηση του τι στέλνεται στο μοντέλο για έναν μαθητή-δείγμα: μικρό όνομα, τάξη, ενδιαφέροντα, ιδέες σύνδεσής τους με το θέμα και το ίδιο το θέμα" } }
 
 - id: synaxaristis
   title: { en: Synaxaristis, el: Συναξαριστής }
