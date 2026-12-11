@@ -408,6 +408,8 @@
   repoPublic: false
   live: https://dermatologos.vercel.app/
   image: { src: /images/dermatologos.webp, alt: { en: Home page of the dermatology practice website, el: Αρχική σελίδα του ιστοτόπου του δερματολογικού ιατρείου } }
+  more:
+    - { src: /images/dermatologos-phone.webp, alt: { en: "The site on a phone: the doctor's credentials, the notice of when the practice opens today, and the button that calls it", el: "Ο ιστότοπος σε κινητό: οι τίτλοι του γιατρού, η ένδειξη για το πότε ανοίγει σήμερα το ιατρείο και το κουμπί που το καλεί" } }
 
 - id: logotherapy
   title: { en: Speech therapy centre, el: Κέντρο λογοθεραπείας }
