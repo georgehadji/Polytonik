@@ -429,8 +429,10 @@
   stack: [TypeScript, Vercel]
   repo: https://github.com/georgehadji/Logotherapy
   repoPublic: false
-  live: https://logotherapeia-mpatsikosta.vercel.app/
+  live: https://logotherapeia-dimitriou.vercel.app/
   image: { src: /images/logotherapeia-dimitriou.webp, alt: { en: Home page of the speech therapy website, el: Αρχική σελίδα του ιστοτόπου λογοθεραπείας } }
+  more:
+    - { src: /images/logotherapeia-signs.webp, alt: { en: "The site on a phone: the list of everyday signs a parent may notice, each leading to the page that explains it", el: "Ο ιστότοπος σε κινητό: η λίστα με τα καθημερινά σημάδια που μπορεί να προσέξει ένας γονιός, το καθένα οδηγεί στη σελίδα που το εξηγεί" } }
 
 - id: salonica-cup
   title: { en: Salonica Armwrestling Cup 2026, el: Salonica Armwrestling Cup 2026 }
