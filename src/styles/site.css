@@ -153,6 +153,7 @@ html:not(.js) :is(.tabs, .toggles, .filters) { display: none; }
 .frame img { width: 100%; height: 100%; object-fit: cover; object-position: center; }
 .frame.top img { object-position: center top; }
 .frame.left img { object-position: left center; }
+.frame.fit { background: var(--dark-raise); } .frame.fit img { object-fit: contain; object-position: center; }
 .frame.contain { background: #f4f0e7; } .frame.contain img { object-fit: contain; padding: 16px; }
 .frame.phones { background: var(--surface); } .frame.phones img { object-fit: contain; }
 .step[data-step='all'] .frame { position: relative; }

@@ -35,7 +35,7 @@ export default {
     ai: { p: 'Apps where a person can check the machine: labelled claims, recorded steps and a human verdict. Pick one.', more: 'About this app', all: 'All AI apps' },
     android: { p: 'Antoine saves videos from over 1,800 sites. The Windows app is out now. The Android app, shown here, is not out yet.', more: 'About Antoine', get: 'Download Antoine', img: 'Antoine on an Android phone: the link screen and the mobile-data settings' },
     web: { p: 'The vet’s website shows whether the clinic is open right now, and one tap calls it. The studio has also built sites for a dermatologist, a speech therapist, a clothing shop and an armwrestling tournament.', more: 'The vet clinic site', img: 'Home page of the Papadakis veterinary clinic website' },
-    science: { p: 'Kohortes sets Greece’s population against Europe’s. The build fails when a number cannot be traced to its source.', more: 'About Kohortes', img: 'Kohortes: the population pyramid of Greece, 2024 against 2001' },
+    science: { p: 'Studies and tools where each number or answer points back to its source. Pick one.', more: 'About this project', all: 'All research tools' },
   },
   gallery: { h2: 'Made here', all: 'All {n} in the index' },
   contact: {
@@ -69,6 +69,18 @@ export default {
       built:
         'Reasoner labels every claim as verified, hypothesis or unresolved, and Weebot records every step for a person to inspect. Editta writes a structured report and leaves the verdict to the editor. In Mathiteia one model writes each set of exercises and every solution is checked separately. Jobber, a fork of the open-source career-ops, tells you plainly when not to apply.',
       listH: 'AI apps by the studio',
+    },
+    science: {
+      link: 'Research tools with sources',
+      title: 'Research tools where every number has a source',
+      description:
+        'POLYTONIK builds research tools where every number traces to a source: a study of Greece’s population, election maps, a chaos library and semantic paper search.',
+      h1: 'Research tools with sources',
+      sum: 'Studies and tools where each number or answer points back to its source.',
+      builtH: 'How the sources are kept',
+      built:
+        'Kohortes fails its build when a number cannot be traced to its source. Chaoslab records whether each number can be trusted. Vote maps show four elections down to the local community, from Ministry of Interior data. Semantic paper search answers with citations to its sources. Berb takes a research idea through literature, experiments and writing to a paper ready for review.',
+      listH: 'Research tools by the studio',
     },
   },
   notFound: {

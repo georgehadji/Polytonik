@@ -175,11 +175,11 @@
     });
   }
 
-  // AI apps panel: tabs swap the picture, description and links.
-  const ai = document.querySelector('[data-step="ai"]');
-  if (ai) for (const tab of $$('[data-ai-tab]', ai)) tab.addEventListener('click', () => {
-    for (const t of $$('[data-ai-tab]', ai)) t.setAttribute('aria-pressed', String(t === tab));
-    for (const el of $$('[data-ai-pane]', ai)) el.hidden = el.dataset.aiPane !== tab.dataset.aiTab;
+  // Tabbed panels (AI apps, research): tabs swap the picture, description and links.
+  for (const box of $$('[data-tabs]')) for (const tab of $$('[data-ptab]', box)) tab.addEventListener('click', () => {
+    const step = box.closest('.step');
+    for (const t of $$('[data-ptab]', box)) t.setAttribute('aria-pressed', String(t === tab));
+    for (const el of $$('[data-pane]', step)) el.hidden = el.dataset.pane !== tab.dataset.ptab;
   });
 
   // Work index: filter by area mark, preview the hovered project.

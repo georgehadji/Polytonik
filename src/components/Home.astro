@@ -28,10 +28,11 @@ const h2a = s.work.h2a.replace('{n}', count);
 const panels = ['ai', 'apps', 'android', 'web', 'science'] as const;
 // The AI apps panel: tabs swap the picture, the one-line description and the link to the app's page.
 const aiApps = ['reasoner', 'editta', 'lessons', 'jobber', 'weebot', 'synaxaristis'].map((id) => projects.find((p) => p.id === id)!);
+// The research panel works the same way.
+const tabbed = { ai: { items: aiApps, all: '/ai-apps/' }, science: { items: ['kohortes', 'chaoslab', 'elector', 'paper-search', 'berb'].map((id) => projects.find((p) => p.id === id)!), all: '/research/' } } as const;
 const shots = {
   android: { id: 'antoine', src: '/images/antoine-android.webp', w: 1440, h: 1000, fit: 'phones' },
   web: { id: 'papadakis-vet', src: '/images/ktiniatreio-papadaki.webp', w: 1440, h: 1000, fit: 'top' },
-  science: { id: 'kohortes', src: '/images/demo-pyramid.webp', w: 706, h: 562, fit: 'contain' },
 };
 // Split a Polytone result into word spans that carry both spellings.
 const tokens = (p: (typeof passages)[number]) => {
@@ -72,23 +73,23 @@ const tokens = (p: (typeof passages)[number]) => {
       <figure class="frame"><img class="drift" src={intro} srcset={srcset(intro)} sizes="(max-width: 860px) 100vw, 50vw" alt={s.story.intro.img} width="1600" height="2259" fetchpriority="high" decoding="async" /></figure>
     </section>
 
-    {panels.map((k) => k === 'ai' ? (
-      <section class="step" data-step="ai" aria-labelledby="st-ai">
-        <div class="say">
-          <h2 id="st-ai" data-reveal>{s.work.areas.ai}</h2>
-          <p data-reveal style="--r:1">{s.story.ai.p}</p>
-          <div class="tabs" role="group" aria-label={s.work.areas.ai} data-reveal style="--r:2">
-            {aiApps.map((p, n) => <button type="button" aria-pressed={n === 0 ? 'true' : 'false'} data-ai-tab={p.id}>{p.data.title[lang]}</button>)}
+    {panels.map((k) => k === 'ai' || k === 'science' ? (
+      <section class="step" data-step={k} aria-labelledby={`st-${k}`}>
+        <div class="say" data-tabs>
+          <h2 id={`st-${k}`} data-reveal>{s.work.areas[k]}</h2>
+          <p data-reveal style="--r:1">{s.story[k].p}</p>
+          <div class="tabs" role="group" aria-label={s.work.areas[k]} data-reveal style="--r:2">
+            {tabbed[k].items.map((p, n) => <button type="button" aria-pressed={n === 0 ? 'true' : 'false'} data-ptab={p.id}>{p.data.title[lang]}</button>)}
           </div>
-          {aiApps.map((p, n) => (
-            <div class="ai-pane" data-ai-pane={p.id} hidden={n !== 0}>
+          {tabbed[k].items.map((p, n) => (
+            <div class="ai-pane" data-pane={p.id} hidden={n !== 0}>
               <p data-reveal style="--r:3">{p.data.summary[lang]}</p>
-              <p class="more" data-reveal style="--r:4"><a class="btn line" href={href(lang, `/work/${p.id}/`)}>{s.story.ai.more}</a><a class="btn line" href={href(lang, '/ai-apps/')}>{s.story.ai.all}</a></p>
+              <p class="more" data-reveal style="--r:4"><a class="btn line" href={href(lang, `/work/${p.id}/`)}>{s.story[k].more}</a><a class="btn line" href={href(lang, tabbed[k].all)}>{s.story[k].all}</a></p>
             </div>
           ))}
         </div>
-        <figure class="frame left" data-reveal style="--r:1">
-          {aiApps.map((p, n) => <img data-ai-pane={p.id} hidden={n !== 0} src={p.data.image.src} srcset={srcset(p.data.image.src)} sizes="(max-width: 860px) 100vw, 50vw" alt={p.data.image.alt[lang]} width="1440" height="900" loading={n === 0 ? 'lazy' : undefined} decoding="async" />)}
+        <figure class={k === 'science' ? 'frame left fit' : 'frame left'} data-reveal style="--r:1">
+          {tabbed[k].items.map((p, n) => <img data-pane={p.id} hidden={n !== 0} src={p.data.image.src} srcset={srcset(p.data.image.src)} sizes="(max-width: 860px) 100vw, 50vw" alt={p.data.image.alt[lang]} width="1440" height="900" loading={n === 0 ? 'lazy' : undefined} decoding="async" />)}
         </figure>
       </section>
     ) : k === 'apps' ? (
@@ -140,7 +141,7 @@ const tokens = (p: (typeof passages)[number]) => {
   <main id="main">
     <section class="work dark" id="work" aria-labelledby="work-h">
       <h2 id="work-h" data-reveal>{h2a},<br />{s.work.h2b}</h2>
-      <p class="work-intro" data-reveal>{s.work.intro} <a class="link" href={href(lang, '/websites/')}>{s.services.web.link}</a> · <a class="link" href={href(lang, '/ai-apps/')}>{s.services.ai.link}</a></p>
+      <p class="work-intro" data-reveal>{s.work.intro} <a class="link" href={href(lang, '/websites/')}>{s.services.web.link}</a> · <a class="link" href={href(lang, '/ai-apps/')}>{s.services.ai.link}</a> · <a class="link" href={href(lang, '/research/')}>{s.services.science.link}</a></p>
       <div class="work-body grid">
         <figure class="work-figure" data-reveal>
           <img id="work-img" src={first.image.src} alt={first.image.alt[lang]} width="800" height="600" loading="lazy" decoding="async" />

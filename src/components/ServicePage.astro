@@ -8,15 +8,16 @@ import { strings, href, type Lang } from '../i18n/util';
 import { site } from '../data/site';
 
 // A page for one kind of work: what the studio builds, and every project of that kind as the proof.
-interface Props { lang: Lang; kind: 'web' | 'ai' }
+interface Props { lang: Lang; kind: 'web' | 'ai' | 'science' }
 const { lang, kind } = Astro.props;
 const s = strings[lang];
 const t = s.services[kind];
 const list = (await getCollection('projects')).filter((p) => p.data.area === kind).sort((a, b) => a.data.order - b.data.order);
 // The first four with a screenshot (not a drawing) show the work before the list names it.
 const shots = list.filter((p) => !p.data.image.src.endsWith('.svg') && !site.ownOutput.includes(p.id)).slice(0, 4);
-// The AI apps page opens on its lead app's picture and then gives every app its own section.
-const lead = kind === 'ai' ? list.find((x) => x.id === 'reasoner') : undefined;
+// The AI apps and research pages open on its lead app's picture and then gives every app its own section.
+const lead = kind === 'ai' ? list.find((x) => x.id === 'reasoner') : kind === 'science' ? list.find((x) => x.id === 'elector') : undefined;
+const more = s.story[kind === 'science' ? 'science' : 'ai'].more;
 const apps = lead ? list.filter((x) => x.id !== lead.id) : [];
 const mail = `mailto:${site.email}?subject=${encodeURIComponent(s.contact.subject)}`;
 const jsonld = {
@@ -39,7 +40,7 @@ const jsonld = {
   {lead && (
     <figure class="lead-fig" data-reveal style="--r:1">
       <a href={href(lang, `/work/${lead.id}/`)}><img src={lead.data.image.src} srcset={srcset(lead.data.image.src)} sizes="(max-width: 860px) 100vw, 50vw" alt={lead.data.image.alt[lang]} width="1200" height="900" decoding="async" fetchpriority="high" /></a>
-      <figcaption><strong>{lead.data.title[lang]}.</strong> {lead.data.summary[lang]} <a class="link" href={href(lang, `/work/${lead.id}/`)}>{s.story.ai.more}</a></figcaption>
+      <figcaption><strong>{lead.data.title[lang]}.</strong> {lead.data.summary[lang]} <a class="link" href={href(lang, `/work/${lead.id}/`)}>{more}</a></figcaption>
     </figure>
   )}
     </header>
@@ -56,7 +57,7 @@ const jsonld = {
           <h2 id={`app-${a.id}`}>{a.data.title[lang]}</h2>
           <p>{a.data.summary[lang]}</p>
           <p class="st">{a.data.status[lang]} · {a.data.years}</p>
-          <p class="more"><a class="btn line" href={href(lang, `/work/${a.id}/`)}>{s.story.ai.more}</a>{a.data.live && <a class="btn line" href={a.data.live}>{s.project.live}</a>}</p>
+          <p class="more"><a class="btn line" href={href(lang, `/work/${a.id}/`)}>{more}</a>{a.data.live && <a class="btn line" href={a.data.live}>{s.project.live}</a>}</p>
         </div>
         <figure data-reveal style="--r:1"><a href={href(lang, `/work/${a.id}/`)}><img src={a.data.image.src} srcset={srcset(a.data.image.src)} sizes="(max-width: 860px) 100vw, 55vw" alt={a.data.image.alt[lang]} width="1200" height="900" loading="lazy" decoding="async" /></a></figure>
       </section>

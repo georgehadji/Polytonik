@@ -43,7 +43,7 @@ const sum = p.summary[lang];
 const desc = sum.length < 110 ? `${sum} ${s.project.by}: ${area}, ${p.years}.` : sum;
 const url = new URL(href(lang, `/work/${project.id}/`), Astro.site).href;
 const home = new URL(href(lang, '/'), Astro.site).href;
-const service = p.area === 'web' ? '/websites/' : p.area === 'ai' ? '/ai-apps/' : undefined;
+const service = p.area === 'web' ? '/websites/' : p.area === 'ai' ? '/ai-apps/' : p.area === 'science' ? '/research/' : undefined;
 const crumbs = [
   { name: 'POLYTONIK', item: home },
   ...(service ? [{ name: area, item: new URL(href(lang, service), Astro.site).href }] : []),

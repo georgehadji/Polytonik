@@ -26,6 +26,7 @@ export const GET: APIRoute = async ({ site }) => {
     '',
     `- [${s.services.web.title}](${url('/websites/')}): ${s.services.web.description}`,
     `- [${s.services.ai.title}](${url('/ai-apps/')}): ${s.services.ai.description}`,
+    `- [${s.services.science.title}](${url('/research/')}): ${s.services.science.description}`,
     '',
     ...areas.flatMap(([key, name]) => {
       const list = all.filter((p) => p.data.area === key);
