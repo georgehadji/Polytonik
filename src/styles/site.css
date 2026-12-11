@@ -154,8 +154,8 @@ html:not(.js) :is(.tabs, .toggles) { display: none; }
 .js .kinds a { opacity: 0.5; }
 .js .kinds a.on { opacity: 1; transform: translateX(10px); }
 .kind-pics { position: relative; }
-.kind-pics img { position: absolute; inset: 0; opacity: 0; transition: opacity 700ms var(--ease-out); }
-.kind-pics img.on { opacity: 1; }
+.kind-pics img { position: absolute; inset: 0; opacity: 0; transition: opacity 0s linear 450ms; }
+.kind-pics img.on { opacity: 1; z-index: 1; transition: opacity 450ms var(--ease-out); }
 .step .act { margin-top: 32px; display: flex; gap: 12px; align-items: center; flex-wrap: wrap; font-size: var(--step-small); }
 .frame { grid-column: 7 / 13; height: clamp(320px, 56vh, 620px); overflow: hidden; background: var(--surface); }
 .frame img { width: 100%; height: 100%; object-fit: cover; object-position: center; }
@@ -218,36 +218,40 @@ html:not(.js) :is(.tabs, .toggles) { display: none; }
 .tabs button:active { opacity: 1; transition-duration: 60ms; }
 @media (pointer: coarse) { .tabs button { min-height: 44px; } }
 .tabs button[aria-pressed='true'] { opacity: 1; transform: translateX(10px); }
-/* One marker travels to the lit name. While the section turns on its own it is a faint track that fills
-   until the next name; once a name is clicked it stays solid. Script places it (left, top, width). */
+/* One marker, a short upright bar in the gap the lit name moves into, travels to the lit name without
+   crossing the others. While the list turns on its own it is a faint track that fills top to bottom until
+   the next name; once a name is clicked it stays solid. Script places it (top, height). */
 .tabs { position: relative; }
-.tabs .mark { display: none; }
-.fade .tabs .mark {
-  display: block; position: absolute; left: 0; top: 0; height: 2px; width: var(--w, 0); pointer-events: none; color: var(--dark-ink);
-  transform: translate(var(--x, 0), var(--y, 0));
-  background: currentColor; transition: transform 420ms var(--ease-out), width 420ms var(--ease-out), background-color 200ms;
+:is(.tabs, .kinds) .mark { display: none; }
+.js .kinds { position: relative; --t: 3.5s; }
+:is(.fade .tabs, .js .kinds) .mark {
+  display: block; position: absolute; left: 0; top: 0; width: 2px; height: var(--h, 0); pointer-events: none; color: var(--dark-ink);
+  transform: translateY(var(--y, 0));
+  background: currentColor; transition: transform 420ms var(--ease-out), height 420ms var(--ease-out), background-color 200ms;
 }
-.fade .tabs.run .mark { background: color-mix(in srgb, currentColor 30%, transparent); }
-.fade .tabs .mark::after { content: ''; position: absolute; inset: 0; background: currentColor; transform-origin: left; transform: scaleX(0); }
-.fade .tabs.run .mark.tick::after { animation: tab-fill 4s linear forwards; }
-.fade .tabs.run.hold .mark::after { animation-play-state: paused; }
-.fade .tabs:not(.run) .mark::after { transform: scaleX(1); }
-.fade .tabs .mark.still { transition: none; }
-@keyframes tab-fill { to { transform: scaleX(1); } }
+:is(.fade .tabs, .js .kinds).run .mark { background: color-mix(in srgb, currentColor 30%, transparent); }
+:is(.fade .tabs, .js .kinds) .mark::after { content: ''; position: absolute; inset: 0; background: currentColor; transform-origin: top; transform: scaleY(0); }
+:is(.fade .tabs, .js .kinds).run .mark.tick::after { animation: tab-fill var(--t, 4s) linear forwards; }
+:is(.fade .tabs, .js .kinds).run.hold .mark::after { animation-play-state: paused; }
+:is(.fade .tabs, .js .kinds):not(.run) .mark::after { transform: scaleY(1); }
+:is(.fade .tabs, .js .kinds) .mark.still { transition: none; }
+.js .kinds .mark { color: inherit; }
+@keyframes tab-fill { to { transform: scaleY(1); } }
 /* All descriptions share one cell, as tall as the longest, so the buttons below never move;
-   the pictures stack in the frame. The new one fades in as the old one fades out. */
+   the pictures stack in the frame. The new one fades in over the old one. */
 .fade .panes { display: grid; }
 .fade .panes > [data-pane] { grid-area: 1 / 1; }
 .fade .panes > [data-pane], .fade .frame img[data-pane] { display: block; opacity: 0; visibility: hidden; transition: opacity 180ms var(--ease-out), transform 300ms var(--ease-out), visibility 0s 300ms; }
 .fade .panes > [data-pane] { transform: translateY(6px); display: flex; flex-direction: column; justify-content: space-between; }
 .fade .frame { position: relative; }
-.fade .frame img[data-pane] { position: absolute; inset: 0; transition-duration: 450ms, 0s, 0s; transition-delay: 0s, 0s, 450ms; }
+/* The old picture stays whole under the new one until the new one is in: the frame never shows through. */
+.fade .frame img[data-pane] { position: absolute; inset: 0; transition-duration: 0s, 0s, 0s; transition-delay: 450ms, 0s, 450ms; }
 .fade .panes > .on, .fade .frame img.on { opacity: 1; visibility: visible; transform: none; transition: opacity 320ms var(--ease-out) 80ms, transform 420ms var(--ease-out) 80ms, visibility 0s; }
 .fade .frame img.on { z-index: 1; transition: opacity 450ms var(--ease-out), visibility 0s; }
 @media (prefers-reduced-motion: reduce) {
   .fade .panes > [data-pane], .fade .panes > .on { transform: none; }
   .fade .panes > .on, .fade .frame img.on { transition: opacity 150ms linear, visibility 0s; }
-  .fade .tabs .mark { transition: none; }
+  :is(.fade .tabs, .js .kinds) .mark { transition: none; }
 }
 .toggles { display: grid; grid-template-columns: 1fr 1fr; margin-top: 16px; }
 .toggles button { min-height: 56px; font: inherit; border: 0; cursor: pointer; text-align: left; padding: 0 18px; background: var(--dark-raise); color: var(--dark-ink); transition: background-color 160ms, transform 160ms var(--ease-out); }

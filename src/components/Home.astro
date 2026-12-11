@@ -46,6 +46,7 @@ const shots = {
       <div class="say" data-hero-after>
         <ul class="kinds">
           {heroKinds.map((k) => <li><a href={href(lang, k.to)} data-kind={k.p.id}>{k.label}</a></li>)}
+          <li class="mark" aria-hidden="true"></li>
         </ul>
         <p class="line-s">{s.hero.line}</p>
       </div>

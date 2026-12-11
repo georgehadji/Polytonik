@@ -179,23 +179,43 @@
   // On its own it turns to the next kind every few seconds; pointing or focus holds it.
   const kinds = $$('[data-kind]');
   if (kinds.length) {
-    let at = 0, held = false;
-    const show = (n) => {
+    const list = kinds[0].closest('ul');
+    const mark = $$('.mark', list)[0];
+    let at = 0, wait;
+    // The marker travels to the lit name; its fill keeps the time (3.5s) and restarts on every change.
+    const place = (instant) => {
+      const a = kinds[at];
+      mark.classList.toggle('still', instant);
+      mark.style.setProperty('--y', `${a.offsetTop}px`);
+      mark.style.setProperty('--h', `${a.offsetHeight}px`);
+      mark.classList.remove('tick'); void mark.offsetWidth; mark.classList.add('tick');
+    };
+    const picture = () => {
+      for (const img of $$('[data-kind-img]')) img.classList.toggle('on', img.dataset.kindImg === kinds[at].dataset.kind);
+    };
+    const light = (n, instant = false) => {
       at = n;
       kinds.forEach((x, i) => x.classList.toggle('on', i === n));
-      for (const img of $$('[data-kind-img]')) img.classList.toggle('on', img.dataset.kindImg === kinds[n].dataset.kind);
+      place(instant);
     };
+    // The name lights at once; the picture follows only once the pointer rests (~90ms),
+    // so sweeping down the list does not flash every picture on the way.
     kinds.forEach((a, i) => {
-      const hold = () => { held = true; show(i); };
-      a.addEventListener('mouseenter', hold);
-      a.addEventListener('focus', hold);
+      a.addEventListener('mouseenter', () => { list.classList.add('hold'); light(i); clearTimeout(wait); wait = setTimeout(picture, 90); });
+      a.addEventListener('focus', () => { list.classList.add('hold'); light(i); picture(); });
     });
-    const list = kinds[0].closest('ul');
-    list.addEventListener('mouseleave', () => { held = false; });
-    list.addEventListener('focusout', () => { held = false; });
-    show(0);
+    const release = () => { list.classList.remove('hold'); clearTimeout(wait); picture(); place(false); };
+    list.addEventListener('mouseleave', release);
+    list.addEventListener('focusout', release);
+    light(0, true);
+    addEventListener('resize', () => place(true));
+    document.fonts?.ready.then(() => place(true));
     if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
-      setInterval(() => { if (!held && !document.hidden) show((at + 1) % kinds.length); }, 3500);
+      list.classList.add('run');
+      list.addEventListener('animationend', () => {
+        if (list.classList.contains('hold') || document.hidden) return place(false);
+        light((at + 1) % kinds.length); picture();
+      });
     }
   }
 
@@ -214,9 +234,8 @@
     let lit = tabs[0];
     const place = (instant) => {
       mark.classList.toggle('still', instant);
-      mark.style.setProperty('--x', `${lit.offsetLeft + 10}px`);
-      mark.style.setProperty('--y', `${lit.offsetTop + lit.offsetHeight - 3}px`);
-      mark.style.setProperty('--w', `${lit.offsetWidth}px`);
+      mark.style.setProperty('--y', `${lit.offsetTop}px`);
+      mark.style.setProperty('--h', `${lit.offsetHeight}px`);
       // Restart the fill under the new name.
       mark.classList.remove('tick'); void mark.offsetWidth; mark.classList.add('tick');
     };
