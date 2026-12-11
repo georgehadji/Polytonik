@@ -568,12 +568,12 @@
     en: A tutor knows that a student who plays football will follow a problem about football. Writing a fresh, correct set like that for every student and every lesson takes hours.
     el: Ο καθηγητής ξέρει ότι ένας μαθητής που παίζει ποδόσφαιρο θα παρακολουθήσει ένα πρόβλημα για το ποδόσφαιρο. Το να γράφει κάθε φορά ένα καινούριο, σωστό σετ για κάθε μαθητή και κάθε μάθημα θέλει ώρες.
   built:
-    en: "The tutor picks a topic from the curriculum, the kind of material and the difficulty; the app links it to the student’s interests, known mistakes and missing prerequisites. A model from another maker checks every solution separately. The tutor can see exactly what goes to the model, and approves each item before it is used."
-    el: "Ο καθηγητής διαλέγει θέμα από την ύλη, είδος υλικού και δυσκολία· η εφαρμογή το συνδέει με τα ενδιαφέροντα του μαθητή, τα γνωστά του λάθη και τα προαπαιτούμενα που λείπουν. Μοντέλο άλλου κατασκευαστή ελέγχει χωριστά κάθε λύση. Ο καθηγητής βλέπει ακριβώς τι στέλνεται στο μοντέλο και εγκρίνει κάθε στοιχείο πριν χρησιμοποιηθεί."
+    en: "The tutor picks a topic from the curriculum, the kind of material and the difficulty; the app links it to the student’s interests, known mistakes and missing prerequisites. Every solution is checked separately, by a model from another maker when the app runs through OpenRouter. The tutor can see exactly what goes to the model, and approves each item before it is used."
+    el: "Ο καθηγητής διαλέγει θέμα από την ύλη, είδος υλικού και δυσκολία· η εφαρμογή το συνδέει με τα ενδιαφέροντα του μαθητή, τα γνωστά του λάθη και τα προαπαιτούμενα που λείπουν. Κάθε λύση ελέγχεται χωριστά, από μοντέλο άλλου κατασκευαστή όταν η εφαρμογή τρέχει μέσω OpenRouter. Ο καθηγητής βλέπει ακριβώς τι στέλνεται στο μοντέλο και εγκρίνει κάθε στοιχείο πριν χρησιμοποιηθεί."
   stack: [TypeScript, Node.js, OpenRouter, Claude]
   facts:
     - { value: "3", label: { en: "school levels: primary, lower and upper secondary", el: "βαθμίδες: Δημοτικό, Γυμνάσιο, Λύκειο" } }
-    - { value: "2", label: { en: "models per set: one writes, another checks", el: "μοντέλα ανά σετ: ένα γράφει, άλλο ελέγχει" } }
+    - { value: "2", label: { en: "steps per set: one writes, one checks", el: "στάδια ανά σετ: το ένα γράφει, το άλλο ελέγχει" } }
   repo: https://github.com/georgehadji/Lessons
   repoPublic: false
   image: { src: /images/lessons-form.webp, alt: { en: "Mathiteia’s form for new material, with a sample student: topic, prerequisites, kind, difficulty and the independent check", el: "Η φόρμα νέου υλικού της Μαθητείας, με δείγμα μαθητή: θέμα, προαπαιτούμενα, είδος, δυσκολία και ο ανεξάρτητος έλεγχος" } }
