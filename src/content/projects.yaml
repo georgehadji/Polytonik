@@ -747,14 +747,14 @@
   years: "2024"
   status: { en: Live, el: Σε λειτουργία }
   summary:
-    en: Website for a Greek public-dialogue initiative, with its texts, news and videos.
-    el: Ιστότοπος για μια πρωτοβουλία νέου δημόσιου διαλόγου, με τα κείμενα, τα νέα και τα βίντεό της.
+    en: Website for a Greek public-dialogue initiative, with its news and videos.
+    el: Ιστότοπος για μια πρωτοβουλία νέου δημόσιου διαλόγου, με τα νέα και τα βίντεό της.
   problem:
-    en: An initiative that publishes texts and holds discussions needs one place where people read them and sign up.
-    el: Μια πρωτοβουλία που δημοσιεύει κείμενα και οργανώνει συζητήσεις χρειάζεται ένα σημείο όπου ο κόσμος τα διαβάζει και εγγράφεται.
+    en: An initiative that publishes texts and holds discussions needs one place where people follow it and sign up.
+    el: Μια πρωτοβουλία που δημοσιεύει κείμενα και οργανώνει συζητήσεις χρειάζεται ένα σημείο όπου ο κόσμος την παρακολουθεί και εγγράφεται.
   built:
-    en: A Greek site with the initiative’s identity, news and announcements, texts, video and a registration page.
-    el: Ελληνικός ιστότοπος με την ταυτότητα της πρωτοβουλίας, νέα και ανακοινώσεις, κείμενα, βίντεο και σελίδα εγγραφής.
+    en: A Greek site with the initiative’s identity, news and announcements, video and a registration page.
+    el: Ελληνικός ιστότοπος με την ταυτότητα της πρωτοβουλίας, νέα και ανακοινώσεις, βίντεο και σελίδα εγγραφής.
   stack: [WordPress, Elementor]
   live: https://hellasnewdialogue21.gr/
   image: { src: /images/hellasnewdialogue21.webp, alt: { en: "Home page of The Greek World in the 21st Century, New Public Dialogue", el: "Η αρχική σελίδα του ιστότοπου Ο Ελληνικός Κόσμος στον 21ο Αιώνα, Νέος Δημόσιος Διάλογος" } }
