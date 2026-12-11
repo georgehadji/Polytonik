@@ -175,12 +175,55 @@
     });
   }
 
-  // Tabbed panels (AI apps, research): tabs swap the picture, description and links.
-  for (const box of $$('[data-tabs]')) for (const tab of $$('[data-ptab]', box)) tab.addEventListener('click', () => {
+  // Hero: pointing at (or tabbing to) a kind of work shows a real project of that kind.
+  // On its own it turns to the next kind every few seconds; pointing or focus holds it.
+  const kinds = $$('[data-kind]');
+  if (kinds.length) {
+    let at = 0, held = false;
+    const show = (n) => {
+      at = n;
+      kinds.forEach((x, i) => x.classList.toggle('on', i === n));
+      for (const img of $$('[data-kind-img]')) img.classList.toggle('on', img.dataset.kindImg === kinds[n].dataset.kind);
+    };
+    kinds.forEach((a, i) => {
+      const hold = () => { held = true; show(i); };
+      a.addEventListener('mouseenter', hold);
+      a.addEventListener('focus', hold);
+    });
+    const list = kinds[0].closest('ul');
+    list.addEventListener('mouseleave', () => { held = false; });
+    list.addEventListener('focusout', () => { held = false; });
+    show(0);
+    if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      setInterval(() => { if (!held && !document.hidden) show((at + 1) % kinds.length); }, 3500);
+    }
+  }
+
+  // Tabbed panels (apps, AI apps, websites, research): tabs swap the picture, description and links.
+  // On their own they turn to the next tab every few seconds; pointing at or focusing the panel holds them, a click stops them.
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  for (const box of $$('[data-tabs]')) {
     const step = box.closest('.step');
-    for (const t of $$('[data-ptab]', box)) t.setAttribute('aria-pressed', String(t === tab));
-    for (const el of $$('[data-pane]', step)) el.hidden = el.dataset.pane !== tab.dataset.ptab;
-  });
+    const tabs = $$('[data-ptab]', box);
+    const pick = (tab) => {
+      for (const t of tabs) t.setAttribute('aria-pressed', String(t === tab));
+      for (const el of $$('[data-pane]', step)) el.hidden = el.dataset.pane !== tab.dataset.ptab;
+    };
+    // The bar's animation keeps the time: when it ends, the next tab is lit.
+    const list = tabs[0].parentElement;
+    list.classList.toggle('run', !still);
+    for (const tab of tabs) tab.addEventListener('click', () => { list.classList.remove('run'); pick(tab); });
+    const hold = (on) => () => list.classList.toggle('hold', on);
+    step.addEventListener('mouseenter', hold(true));
+    step.addEventListener('mouseleave', hold(false));
+    step.addEventListener('focusin', hold(true));
+    step.addEventListener('focusout', hold(false));
+    list.addEventListener('animationend', () => {
+      if (!list.classList.contains('run')) return;
+      const at = tabs.findIndex((t) => t.getAttribute('aria-pressed') === 'true');
+      pick(tabs[(at + 1) % tabs.length]);
+    });
+  }
 
   // Contact form: a signed form token from the server, Cloudflare's bot check, then the message.
   const form = document.querySelector('[data-contact]');
@@ -221,7 +264,7 @@
     };
     const render = () => {
       widget = window.turnstile.render(form.querySelector('[data-turnstile]'), {
-        sitekey: form.dataset.sitekey, action: 'contact', language: root.lang, theme: 'light', appearance: 'interaction-only', size: 'flexible',
+        sitekey: form.dataset.sitekey, action: 'contact', language: root.lang, theme: root.dataset.theme === 'light' ? 'light' : 'dark', appearance: 'interaction-only', size: 'flexible',
       });
     };
     const api = document.getElementById('cf-api');

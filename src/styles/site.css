@@ -147,6 +147,15 @@ html:not(.js) :is(.tabs, .toggles) { display: none; }
 .step .say > p { margin-top: 24px; }
 .step .more { font-size: var(--step-small); }
 .step .say > .line-s { font-size: var(--step-lead); line-height: 1.4; max-width: 36ch; }
+/* Hero: the five kinds of work set large; pointing at one shows a real project of that kind. */
+.kinds { list-style: none; margin: 0; padding: 0; }
+.kinds a { display: block; width: fit-content; padding: 2px 0; font-size: clamp(1.75rem, min(3.4vw, 4svh), 3.25rem); line-height: 1.15; letter-spacing: -0.02em; text-decoration: none; transition: opacity 300ms var(--ease-out), transform 300ms var(--ease-out); }
+/* With script the pictures take turns, and the kind on show is the one lit. */
+.js .kinds a { opacity: 0.5; }
+.js .kinds a.on { opacity: 1; transform: translateX(10px); }
+.kind-pics { position: relative; }
+.kind-pics img { position: absolute; inset: 0; opacity: 0; transition: opacity 700ms var(--ease-out); }
+.kind-pics img.on { opacity: 1; }
 .step .act { margin-top: 32px; display: flex; gap: 12px; align-items: center; flex-wrap: wrap; font-size: var(--step-small); }
 .frame { grid-column: 7 / 13; height: clamp(320px, 56vh, 620px); overflow: hidden; background: var(--surface); }
 .frame img { width: 100%; height: 100%; object-fit: cover; object-position: center; }
@@ -155,7 +164,6 @@ html:not(.js) :is(.tabs, .toggles) { display: none; }
 .frame.fit { background: var(--dark-raise); } .frame.fit img { object-fit: contain; object-position: center; }
 .frame.contain { background: #f4f0e7; } .frame.contain img { object-fit: contain; padding: 16px; }
 .frame.phones { background: var(--surface); } .frame.phones img { object-fit: contain; }
-.step[data-step='all'] .frame { position: relative; }
 .p-hero img { view-transition-name: shot; }
 .track { display: none; }
 
@@ -164,6 +172,8 @@ html:not(.js) :is(.tabs, .toggles) { display: none; }
   .js:not(.kbd) .story .pin { position: sticky; top: 0; height: 100svh; padding: 0; overflow: hidden; }
   .js:not(.kbd) .story .monument { position: absolute; inset: 0; padding: 0; pointer-events: none; transition: opacity 450ms var(--ease-out); }
   .js:not(.kbd) .pin:not([data-on='all']) .monument { opacity: 0; }
+  /* After the hero the name is hidden, so the other sections take its space above and below. */
+  .js:not(.kbd) .story .step:not([data-step='all']) { inset: calc(var(--box) * -1) 0 calc(var(--box) * -1 + 8px); }
   .js:not(.kbd) .story .monument .line { position: absolute; margin: 0; }
   .js:not(.kbd) .story .monument .l1 { left: var(--margin); top: var(--navh); }
   .js:not(.kbd) .story .monument .l2 { right: var(--margin); bottom: 16px; }
@@ -191,11 +201,23 @@ html:not(.js) :is(.tabs, .toggles) { display: none; }
 .plate .src { font-size: var(--step-small); font-style: italic; margin-top: 14px; }
 .plate .key { margin-top: 32px; font-size: var(--step-small); display: flex; gap: 10px; align-items: center; }
 .plate .key i { display: inline-block; width: 1.4em; height: 0.9em; background: var(--accent); flex: none; }
-.tabs { display: flex; flex-wrap: wrap; gap: 4px 22px; margin-top: 24px; }
-.tabs button { font: inherit; font-size: var(--step-small); background: none; border: 0; padding: 8px 0; min-height: 44px; color: var(--dark-muted); cursor: pointer; text-decoration: underline 2px transparent; text-underline-offset: 0.35em; transition: color 160ms, text-decoration-color 160ms; }
-@media (max-width: 480px) { .tabs { gap: 4px 14px; } .tabs button { font-size: calc(var(--step-small) * 0.92); } }
-.tabs button:hover { color: var(--dark-ink); }
-.tabs button[aria-pressed='true'] { color: var(--dark-ink); text-decoration-color: var(--accent-text); }
+.tabs { display: flex; flex-direction: column; align-items: flex-start; margin-top: 24px; }
+/* The section's projects as a list, like the hero's: the one on show is lit and moved in. */
+.tabs button {
+  position: relative; font: inherit; font-size: clamp(1.0625rem, min(1.6vw, 2.5svh), 1.5rem); line-height: 1.2; letter-spacing: -0.01em; text-align: left;
+  background: none; border: 0; padding: 3px 0 6px; min-height: 30px; color: var(--dark-ink); opacity: 0.6; cursor: pointer;
+  transition: opacity 200ms var(--ease-out), transform 300ms var(--ease-out);
+}
+.tabs button:hover { opacity: 0.85; }
+@media (pointer: coarse) { .tabs button { min-height: 44px; } }
+.tabs button[aria-pressed='true'] { opacity: 1; transform: translateX(10px); }
+/* While the section turns on its own, a bar under the lit name fills until the next one. */
+.tabs.run button[aria-pressed='true']::after {
+  content: ''; position: absolute; left: 0; right: 0; bottom: 2px; height: 2px; background: currentColor;
+  transform-origin: left; transform: scaleX(0); animation: tab-fill 4s linear forwards;
+}
+.tabs.run.hold button[aria-pressed='true']::after { animation-play-state: paused; }
+@keyframes tab-fill { to { transform: scaleX(1); } }
 .toggles { display: grid; grid-template-columns: 1fr 1fr; margin-top: 16px; }
 .toggles button { min-height: 56px; font: inherit; border: 0; cursor: pointer; text-align: left; padding: 0 18px; background: var(--dark-raise); color: var(--dark-ink); transition: background-color 160ms, transform 160ms var(--ease-out); }
 .toggles button:hover { background: var(--dark-raise-hover); }
@@ -238,20 +260,11 @@ html:not(.js) :is(.tabs, .toggles) { display: none; }
   .js:not(.kbd) .reel-card { flex: none; width: clamp(20rem, 34vw, 36rem); }
 }
 
-/* ---------- Contact: the email as display type ---------- */
-.contact { padding: var(--section) var(--margin); }
-.contact h2 { font-size: var(--step-lead); letter-spacing: 0; }
-.contact .lead { font-size: var(--step-lead); color: var(--dark-muted); max-width: 30ch; margin-top: 6px; line-height: 1.4; }
-.contact .email {
-  display: block; font-size: clamp(2.25rem, 9vw, 10rem); line-height: 1; letter-spacing: -0.04em;
-  text-decoration: none; margin-top: clamp(56px, 10vh, 120px); width: fit-content;
-}
-@media (max-width: 720px) { .contact .email { font-size: 11.5vw; } .contact .email .at { display: block; } }
 
 /* ---------- Contact page: the address, then one email per kind of work ---------- */
-/* Contact form: the form on the left, where the message goes on the right. Fields are boxes in the ink colour
-   (form fields keep their lines); a chosen kind of work fills with ink. */
-.cp-form { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gap); row-gap: 64px; align-items: start; padding: clamp(24px, 4vw, 56px) var(--margin) var(--section); }
+/* Contact form: a dark band that follows the theme, the form on the left, where the message goes on the right.
+   Fields are boxes in the text colour (form fields keep their lines); a chosen kind of work fills with it. */
+.cp-form { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gap); row-gap: 64px; align-items: start; padding: clamp(48px, 6vw, 96px) var(--margin) var(--section); }
 .cp-form > :is(form, .cp-done, .cp-nojs, .cp-off) { grid-column: 1 / span 7; }
 .cp-form > aside { grid-column: 9 / span 4; }
 .cp-form form:not([hidden]) { display: grid; gap: 36px; }
@@ -271,8 +284,8 @@ fieldset.cp-field { display: block; }
 .cp-kinds input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
 .cp-kinds span { display: flex; align-items: center; height: 100%; min-height: 52px; padding: 10px 16px; line-height: 1.3; transition: background-color 160ms var(--ease-out), color 160ms var(--ease-out), box-shadow 160ms var(--ease-out); }
 .cp-kinds label:hover span { box-shadow: inset 0 0 0 1px currentColor; }
-.cp-kinds input:checked + span { background: var(--ink); color: var(--bg); }
-.cp-kinds input:focus-visible + span { outline: 3px solid var(--ink); outline-offset: 3px; }
+.cp-kinds input:checked + span { background: var(--accent); color: var(--accent-ink); }
+.cp-kinds input:focus-visible + span { outline: 3px solid currentColor; outline-offset: 3px; }
 .cp-trap { position: absolute; left: -10000px; width: 1px; height: 1px; overflow: hidden; }
 .cp-send { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 24px; }
 /* Cloudflare's check takes no room unless it has to ask the visitor something. */
@@ -419,38 +432,27 @@ fieldset.cp-field { display: block; }
   .js [data-reveal] { opacity: 0; transform: translateY(24px); transition: opacity 700ms var(--ease-out), transform 900ms var(--ease-out); transition-delay: calc(var(--r, 0) * 80ms); }
   .js [data-reveal].is-in { opacity: 1; transform: none; }
   .plate .greek.morph .w { animation: word-in 460ms var(--ease-out) both; animation-delay: calc(var(--k) * 40ms); }
-  .drift { animation: drift 22s ease-in-out infinite alternate; }
-  /* The scan is read once, top to bottom, as OmniOCR reads it. */
-  .js .step[data-step='all'] .frame::after {
-    content: ''; position: absolute; inset: 0; pointer-events: none; transform: translateY(-100%);
-    border-bottom: 3px solid var(--ink);
-    animation: read 2600ms ease-in-out 900ms forwards;
-  }
   /* Between pages: a short cross-fade; the clicked picture grows into the next page's hero. */
   @view-transition { navigation: auto; }
   ::view-transition-group(shot) { animation-duration: 450ms; animation-timing-function: var(--ease-out); }
 }
 /* Micro-interactions. Underlines draw in from the left instead of blinking on. */
-.nav a:not(.btn):not(.mono), .footer .places a, .footer .cols a, .p-others span, .contact .email {
+.nav a:not(.btn):not(.mono), .footer .places a, .footer .cols a, .p-others span {
   text-decoration: none; background: linear-gradient(currentColor, currentColor) 0 100% / 0 1px no-repeat; /* taste-skill-ignore: one-colour underline line, not a gradient fill */
   -webkit-box-decoration-break: clone; box-decoration-break: clone; transition: background-size 300ms var(--ease-out);
 }
 .p-others span { width: fit-content; }
-.contact .email { background-size: 0 0.04em; }
 .nav a:not(.btn):not(.mono):hover, .nav a:not(.btn):not(.mono):focus-visible, .footer .places a:hover, .footer .cols a:hover,
 .p-others a:hover span, .p-others a:focus-visible span { background-size: 100% 1px; }
-.contact .email:hover, .contact .email:focus-visible { background-size: 100% 0.04em; }
 @media (prefers-reduced-motion: no-preference) {
   /* The theme switch spreads out from the button. */
   html.theming::view-transition-old(root), html.theming::view-transition-new(root) { animation: none; mix-blend-mode: normal; }
   html.theming::view-transition-new(root) { animation: theme-in 550ms var(--ease-out); }
 }
 @keyframes theme-in { from { clip-path: circle(0 at var(--vx, 50%) var(--vy, 0)); } to { clip-path: circle(150vmax at var(--vx, 50%) var(--vy, 0)); } }
-@keyframes read { from { transform: translateY(-100%); opacity: 1; } 88% { transform: translateY(0); opacity: 1; } to { transform: translateY(0); opacity: 0; } }
 @keyframes line-up { to { transform: none; } }
 @keyframes fade-up { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: none; } }
 @keyframes word-in { from { opacity: 0.2; transform: translateY(-0.2em); } to { opacity: 1; transform: none; } }
-@keyframes drift { from { transform: scale(1); } to { transform: scale(1.07); } }
 
 /* Touch screens: links get a thumb-sized target. */
 @media (pointer: coarse) {

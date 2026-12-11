@@ -9,8 +9,8 @@ import { srcset } from '../../srcset';
 
 // A Greek-only article about the studio: no English version, so the language links go to the English home.
 const s = strings.el;
-const title = 'Τι φτιάχνει το POLYTONIK: ιστότοποι, ΤΝ, ελληνικό κείμενο';
-const description = 'Το POLYTONIK φτιάχνει ιστότοπους για ιατρεία, εφαρμογές τεχνητής νοημοσύνης που ελέγχει ο άνθρωπος και εργαλεία για ελληνικό και πολυτονικό κείμενο.';
+const title = 'Τι φτιάχνει το POLYTONIK: ιστοσελίδες, ΤΝ, ελληνικό κείμενο';
+const description = 'Το POLYTONIK φτιάχνει ιστοσελίδες για ιατρεία, εφαρμογές τεχνητής νοημοσύνης που ελέγχει ο άνθρωπος και εργαλεία για ελληνικό και πολυτονικό κείμενο.';
 const mail = `mailto:${site.email}?subject=${encodeURIComponent(s.contact.subject)}`;
 const w = (id: string) => `/el/work/${id}/`;
 const jsonld = {
@@ -31,9 +31,8 @@ const featured = ['omniocr', 'polytone', 'publisher', 'reasoner', 'kohortes', 'e
     <header class="p-head">
       <div>
         <h1 class="long" data-reveal>Τι φτιάχνει το POLYTONIK</h1>
-        <p class="sum" data-reveal style="--r:1">Ιστότοποι, εφαρμογές ΤΝ και εργαλεία για ελληνικό κείμενο.</p>
+        <p class="sum" data-reveal style="--r:1">Ιστοσελίδες, εφαρμογές ΤΝ και εργαλεία για ελληνικό κείμενο.</p>
         <div class="act" data-reveal style="--r:2">
-          <a class="btn" href={mail}>{s.hero.cta}</a>
           <a class="btn line" href="/el/">{s.project.back}</a>
         </div>
       </div>
@@ -47,24 +46,24 @@ const featured = ['omniocr', 'polytone', 'publisher', 'reasoner', 'kohortes', 'e
 
     <div class="p-galley bare">
       <article class="p-text essay">
-        <p>Το POLYTONIK είναι ανεξάρτητο στούντιο λογισμικού. Μέχρι σήμερα έχει φτιάξει {projects.length} έργα σε πέντε είδη: ιστότοπους, εφαρμογές τεχνητής νοημοσύνης, εφαρμογές Android, λογισμικό για ελληνικό κείμενο και βιβλία, και εργαλεία έρευνας. Σε όλα ισχύει η ίδια αρχή: η μηχανή δείχνει τη δουλειά της και ο άνθρωπος αποφασίζει.</p>
+        <p>Το POLYTONIK είναι ανεξάρτητο στούντιο λογισμικού. Μέχρι σήμερα έχει φτιάξει {projects.length} έργα σε πέντε είδη: ιστοσελίδες, εφαρμογές τεχνητής νοημοσύνης, εφαρμογές Android, λογισμικό για ελληνικό κείμενο και βιβλία, και εργαλεία έρευνας. Σε όλα ισχύει η ίδια αρχή: η μηχανή δείχνει τη δουλειά της και ο άνθρωπος αποφασίζει.</p>
 
-        <h2>Ιστότοποι για ιατρεία και κτηνιατρεία</h2>
+        <h2>Ιστοσελίδες για ιατρεία και κτηνιατρεία</h2>
         <p>Όποιος ψάχνει γιατρό ή κτηνίατρο ψάχνει συνήθως από το κινητό, συχνά βιαστικά. Θέλει να μάθει αν το ιατρείο είναι ανοιχτό, πού βρίσκεται και πώς θα τηλεφωνήσει.</p>
-        <p>Το <a class="link" href={w('papadakis-vet')}>κτηνιατρείο μικρών ζώων</a> στην Περαία και στον Τρίλοφο έχει δύο ιατρεία, με ωράριο που αλλάζει ανά μέρα. Ο ιστότοπός του δείχνει σε πραγματικό χρόνο αν είναι ανοιχτό ή κλειστό, και η κλήση γίνεται με ένα πάτημα. Ο ιστότοπος του <a class="link" href={w('dermatologos')}>δερματολογικού ιατρείου</a> στην Περαία έχει το προφίλ του ιατρού, τις παθήσεις, ένδειξη ωραρίου και άμεση κλήση.</p>
-        <p>Η <a class="link" href={w('logotherapy')}>λογοθεραπεύτρια</a> στην Καλαμαριά δουλεύει με βρέφη, παιδιά και εφήβους. Οι γονείς φτάνουν με ένα σύμπτωμα, όχι με διάγνωση, γι’ αυτό ο ιστότοπος ξεκινά από την ανησυχία τους: μια λίστα με καθημερινά σημάδια, όπου το καθένα οδηγεί στη σελίδα που το εξηγεί.</p>
+        <p>Το <a class="link" href={w('papadakis-vet')}>κτηνιατρείο μικρών ζώων</a> στην Περαία και στον Τρίλοφο έχει δύο ιατρεία, με ωράριο που αλλάζει ανά μέρα. Η ιστοσελίδα του δείχνει σε πραγματικό χρόνο αν είναι ανοιχτό ή κλειστό, και η κλήση γίνεται με ένα πάτημα. Η ιστοσελίδα του <a class="link" href={w('dermatologos')}>δερματολογικού ιατρείου</a> στην Περαία έχει το προφίλ του ιατρού, τις παθήσεις, ένδειξη ωραρίου και άμεση κλήση.</p>
+        <p>Η <a class="link" href={w('logotherapy')}>λογοθεραπεύτρια</a> στην Καλαμαριά δουλεύει με βρέφη, παιδιά και εφήβους. Οι γονείς φτάνουν με ένα σύμπτωμα, όχι με διάγνωση, γι’ αυτό η ιστοσελίδα ξεκινά από την ανησυχία τους: μια λίστα με καθημερινά σημάδια, όπου το καθένα οδηγεί στη σελίδα που το εξηγεί.</p>
         <figure class="essay-fig" data-reveal><a href={w('logotherapy')}><img src={figs['logotherapy'].data.image.src} srcset={srcset(figs['logotherapy'].data.image.src)} sizes="(max-width: 860px) 100vw, 40rem" alt={figs['logotherapy'].data.image.alt.el} width="1200" height="900" loading="lazy" decoding="async" /></a><figcaption>{figs['logotherapy'].data.title.el}</figcaption></figure>
         <p>Το στούντιο έφτιαξε επίσης:</p>
         <ul>
-          <li>τον δίγλωσσο ιστότοπο ενός <a class="link" href={w('salonica-cup')}>τουρνουά χειροπάλης</a> στη Θεσσαλονίκη·</li>
-          <li>το <a class="link" href={w('tourkikanea')}>tourkikanea.gr</a>, έναν ειδησεογραφικό ιστότοπο σε WordPress που μεταφράζει όσα γράφει ο τουρκικός Τύπος για την Ελλάδα. Ένα plugin διαβάζει κάθε έξι ώρες τον τουρκικό Τύπο και γράφει ελληνικές περιλήψεις με γλωσσικό μοντέλο, και άλλα τρία μοιράζονται τις αναρτήσεις, κλειδώνουν τη σύνδεση και το REST API και αφαιρούν από κάθε σελίδα τα scripts που δεν χρειάζεται·</li>
-          <li>τον ιστότοπο ιδιαίτερων μαθημάτων <a class="link" href={w('stemteacher')}>STEMTeacher</a>, με προσομοιώσεις φυσικής για τη Β΄ και Γ΄ Γυμνασίου, που είναι πλέον σε λειτουργία·</li>
+          <li>τη δίγλωσση ιστοσελίδα ενός <a class="link" href={w('salonica-cup')}>τουρνουά χειροπάλης</a> στη Θεσσαλονίκη·</li>
+          <li>το <a class="link" href={w('tourkikanea')}>tourkikanea.gr</a>, μια ειδησεογραφική ιστοσελίδα σε WordPress που μεταφράζει όσα γράφει ο τουρκικός Τύπος για την Ελλάδα. Ένα plugin διαβάζει κάθε έξι ώρες τον τουρκικό Τύπο και γράφει ελληνικές περιλήψεις με γλωσσικό μοντέλο, και άλλα τρία μοιράζονται τις αναρτήσεις, κλειδώνουν τη σύνδεση και το REST API και αφαιρούν από κάθε σελίδα τα scripts που δεν χρειάζεται·</li>
+          <li>την ιστοσελίδα ιδιαίτερων μαθημάτων <a class="link" href={w('stemteacher')}>STEMTeacher</a>, με προσομοιώσεις φυσικής για τη Β΄ και Γ΄ Γυμνασίου, που είναι πλέον σε λειτουργία·</li>
           <li>το ηλεκτρονικό κατάστημα ρούχων <a class="link" href={w('palaiologue')}>Palaiologue</a>·</li>
-          <li>τον ιστότοπο πρακτικής άσκησης <a class="link" href={w('empiria')}>Empiria Learning</a>·</li>
-          <li>τον ιστότοπο της πρωτοβουλίας <a class="link" href={w('hellasnewdialogue21')}>Ο Ελληνικός Κόσμος στον 21ο Αιώνα</a>·</li>
-          <li>τον ιστότοπο του σωματείου αιμοδοτών <a class="link" href={w('elpidazois')}>Ελπίδα Ζωής</a>.</li>
+          <li>την ιστοσελίδα πρακτικής άσκησης <a class="link" href={w('empiria')}>Empiria Learning</a>·</li>
+          <li>την ιστοσελίδα της πρωτοβουλίας <a class="link" href={w('hellasnewdialogue21')}>Ο Ελληνικός Κόσμος στον 21ο Αιώνα</a>·</li>
+          <li>την ιστοσελίδα του σωματείου αιμοδοτών <a class="link" href={w('elpidazois')}>Ελπίδα Ζωής</a>.</li>
         </ul>
-        <p>Όλοι οι ιστότοποι βρίσκονται στη σελίδα <a class="link" href="/el/websites/">{s.services.web.link}</a>.</p>
+        <p>Όλες οι ιστοσελίδες βρίσκονται στη σελίδα <a class="link" href="/el/websites/">{s.services.web.link}</a>.</p>
 
         <h2>Τεχνητή νοημοσύνη που δείχνει τη δουλειά της</h2>
         <p>Ένα γλωσσικό μοντέλο απαντά με την ίδια ευφράδεια όταν ξέρει και όταν μαντεύει, και δεν λέει πού μαντεύει. Οι <a class="link" href="/el/ai-apps/">εφαρμογές ΤΝ του στούντιο</a> είναι φτιαγμένες ώστε αυτό να φαίνεται και η απόφαση να μένει στον άνθρωπο.</p>
@@ -86,7 +85,7 @@ const featured = ['omniocr', 'polytone', 'publisher', 'reasoner', 'kohortes', 'e
           <li>το <a class="link" href={w('publisher')}>Publisher</a>, που μετατρέπει ένα χειρόγραφο DOCX σε PDF έτοιμο για το τυπογραφείο, σε EPUB και σε μεταδεδομένα ONIX, χωρίς να αλλάξει λέξη·</li>
           <li>ένα <a class="link" href={w('greek-typesetting')}>script για το InDesign</a> με πάνω από δεκαπέντε κανόνες για ελληνικό κείμενο, όπως το τελικό σίγμα, τα λατινικά γράμματα που μοιάζουν ελληνικά και τα εισαγωγικά «»·</li>
           <li>ένα <a class="link" href={w('isbn-barcodes')}>script που σχεδιάζει γραμμωτούς κώδικες</a> ISBN και ISMN έτοιμους για εκτύπωση·</li>
-          <li>οι <a class="link" href={w('pn-typefaces')}>γραμματοσειρές PN</a>, ανοιχτές ελληνικές οικογένειες με νέο kerning. Ο ιστότοπος του στούντιο είναι στοιχειοθετημένος σε μία από αυτές, την PN Syngramma.</li>
+          <li>οι <a class="link" href={w('pn-typefaces')}>γραμματοσειρές PN</a>, ανοιχτές ελληνικές οικογένειες με νέο kerning. Η ιστοσελίδα του στούντιο είναι στοιχειοθετημένη σε μία από αυτές, την PN Syngramma.</li>
         </ul>
 
         <h2>Έρευνα όπου κάθε αριθμός έχει πηγή</h2>
@@ -95,7 +94,7 @@ const featured = ['omniocr', 'polytone', 'publisher', 'reasoner', 'kohortes', 'e
         <figure class="essay-fig" data-reveal><a href={w('elector')}><img src={figs['elector'].data.image.src} srcset={srcset(figs['elector'].data.image.src)} sizes="(max-width: 860px) 100vw, 40rem" alt={figs['elector'].data.image.alt.el} width="1200" height="900" loading="lazy" decoding="async" /></a><figcaption>{figs['elector'].data.title.el}</figcaption></figure>
 
         <h2>Πώς ξεκινάμε</h2>
-        <p>Αν χρειάζεστε ιστότοπο για το ιατρείο σας, εργαλείο για τα βιβλία σας ή εφαρμογή ΤΝ που μπορείτε να ελέγξετε, γράψτε στο <a class="link" href={mail}>{site.email}</a>. Πείτε τι χρειάζεστε, για ποιον και ως πότε. Όλα τα έργα, μαζί με τους ζωντανούς ιστότοπους, βρίσκονται στην <a class="link" href="/el/">αρχική σελίδα</a>.</p>
+        <p>Αν χρειάζεστε ιστοσελίδα για το ιατρείο σας, εργαλείο για τα βιβλία σας ή εφαρμογή ΤΝ που μπορείτε να ελέγξετε, γράψτε στο <a class="link" href={mail}>{site.email}</a>. Πείτε τι χρειάζεστε, για ποιον και ως πότε. Όλα τα έργα, μαζί με τις ζωντανές ιστοσελίδες, βρίσκονται στην <a class="link" href="/el/">αρχική σελίδα</a>.</p>
       </article>
       <div class="p-plate">
         <h2 class="sr-only">Έργα στο άρθρο</h2>

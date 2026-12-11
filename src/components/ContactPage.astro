@@ -26,12 +26,12 @@ const jsonld = {
     <header class="p-head">
       <div>
         <h1 class="long" data-reveal>{c.h1}</h1>
-        <p class="sum" data-reveal style="--r:1">{c.sum}</p>
+        <p class="sum" data-reveal style="--r:1">{c.sum.split('\n').map((line, i) => i ? [<br />, line] : line)}</p>
       </div>
     </header>
 
     {site.turnstile ? (
-      <section class="cp-form">
+      <section class="cp-form dark">
         <form data-contact action="/api/contact.php" method="post" novalidate aria-label={c.form} data-msg={JSON.stringify(msg)} data-sitekey={site.turnstile} data-reveal>
           <div class="cp-row">
             <div class="cp-field">
@@ -66,7 +66,7 @@ const jsonld = {
           <input type="hidden" name="lang" value={lang} />
           <div class="cp-send">
             <div class="cp-check" data-turnstile></div>
-            <button class="btn ink" type="submit">{c.send}</button>
+            <button class="btn" type="submit">{c.send}</button>
             <p class="cp-status" role="status" data-status></p>
           </div>
         </form>
@@ -84,7 +84,7 @@ const jsonld = {
         <script is:inline id="cf-api" src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit" async defer></script>
       </section>
     ) : (
-      <section class="cp-form">
+      <section class="cp-form dark">
         <p class="cp-off">{altA}<a class="link" href={mail}>{site.email}</a>{altB}</p>
       </section>
     )}
