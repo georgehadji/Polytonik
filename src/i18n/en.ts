@@ -30,7 +30,7 @@ export default {
     caption: 'From the studio',
     ai: { p: 'Apps where a person can check the machine: labelled claims, recorded steps and a human verdict. Pick one.', more: 'About this app', all: 'All AI apps' },
     apps: { p: 'Desktop apps, InDesign scripts and tools for Greek text and books. Pick one.', more: 'About this app', all: '' },
-    android: { p: 'Antoine saves videos from over 1,800 sites. The Windows app is out now. The Android app, shown here, is not out yet.', more: 'About Antoine', get: 'Download Antoine', img: 'Antoine on an Android phone: the link screen and the mobile-data settings' },
+    android: { p: 'Antoine saves videos to your phone from YouTube, X, Instagram, TikTok and over 1,800 other sites. Paste or share a link and it downloads on the phone itself, with no ad-filled websites. On mobile data it asks before large downloads. The Windows app is out now; the Android app, shown here, is not out yet.', more: 'About Antoine', get: 'Download Antoine', img: 'Antoine on an Android phone: the link screen and the mobile-data settings' },
     web: { p: 'Websites for clinics, a clothing shop, a news site and an event, all live. Pick one.', more: 'About this site', all: 'All websites' },
     science: { p: 'Studies and tools where each number or answer points back to its source. Pick one.', more: 'About this project', all: 'All research tools' },
   },
