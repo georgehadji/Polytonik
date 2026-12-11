@@ -503,6 +503,8 @@
   repo: https://github.com/georgehadji/Snorty
   repoPublic: true
   image: { src: /images/snorty-overview.webp, alt: { en: "Snorty overview page: sensor, detection engine, alert counts and rule status", el: "Η σελίδα επισκόπησης του Snorty: αισθητήρας, μηχανή ανίχνευσης, πλήθος ειδοποιήσεων και κατάσταση κανόνων" } }
+  more:
+    - { src: /images/snorty-lab.webp, alt: { en: "The rule lab: a test rule run against a sample capture, with its one match, on a copy of the config that leaves the live sensor alone", el: "Το εργαστήριο κανόνων: ένας δοκιμαστικός κανόνας τρέχει πάνω σε ένα δείγμα καταγραφής και βρίσκει ένα ταίριασμα, σε αντίγραφο των ρυθμίσεων που αφήνει τον ζωντανό αισθητήρα ανέγγιχτο" } }
 
 - id: elector
   title: { en: Vote maps, el: Χάρτες Ψήφων }
