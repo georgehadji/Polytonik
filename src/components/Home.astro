@@ -60,13 +60,16 @@ const shots = {
           <h2 id={`st-${k}`} data-reveal>{s.work.areas[k]}</h2>
           <div class="tabs" role="group" aria-label={s.work.areas[k]} data-reveal style="--r:2">
             {tabbed[k].items.map((p, n) => <button type="button" aria-pressed={n === 0 ? 'true' : 'false'} data-ptab={p.id}>{p.data.title[lang]}</button>)}
+            <i class="mark" aria-hidden="true"></i>
           </div>
-          {tabbed[k].items.map((p, n) => (
-            <div class="ai-pane" data-pane={p.id} hidden={n !== 0}>
-              <p data-reveal style="--r:3">{p.data.summary[lang]}</p>
-              <p class="more" data-reveal style="--r:4"><a class="btn line" href={href(lang, `/work/${p.id}/`)}>{s.story[k].more}</a>{tabbed[k].all && <a class="btn line" href={href(lang, tabbed[k].all)}>{s.story[k].all}</a>}</p>
-            </div>
-          ))}
+          <div class="panes">
+            {tabbed[k].items.map((p, n) => (
+              <div class="ai-pane" data-pane={p.id} hidden={n !== 0}>
+                <p data-reveal style="--r:3">{p.data.summary[lang]}</p>
+                <p class="more" data-reveal style="--r:4"><a class="btn line" href={href(lang, `/work/${p.id}/`)}>{s.story[k].more}</a>{tabbed[k].all && <a class="btn line" href={href(lang, tabbed[k].all)}>{s.story[k].all}</a>}</p>
+              </div>
+            ))}
+          </div>
         </div>
         <figure class={fits[k]} data-reveal style="--r:1">
           {tabbed[k].items.map((p, n) => <img data-pane={p.id} hidden={n !== 0} src={p.data.image.src} srcset={srcset(p.data.image.src)} sizes="(max-width: 860px) 100vw, 50vw" alt={p.data.image.alt[lang]} width="1440" height="900" loading={n === 0 ? 'lazy' : undefined} decoding="async" />)}

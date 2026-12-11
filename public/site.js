@@ -205,12 +205,31 @@
   for (const box of $$('[data-tabs]')) {
     const step = box.closest('.step');
     const tabs = $$('[data-ptab]', box);
-    const pick = (tab) => {
-      for (const t of tabs) t.setAttribute('aria-pressed', String(t === tab));
-      for (const el of $$('[data-pane]', step)) el.hidden = el.dataset.pane !== tab.dataset.ptab;
-    };
-    // The bar's animation keeps the time: when it ends, the next tab is lit.
     const list = tabs[0].parentElement;
+    const mark = $$('.mark', list)[0];
+    const panes = $$('[data-pane]', step);
+    // All panes stay in the page and crossfade by class (CSS); the marker travels to the lit name.
+    step.classList.add('fade');
+    for (const el of panes) el.hidden = false;
+    let lit = tabs[0];
+    const place = (instant) => {
+      mark.classList.toggle('still', instant);
+      mark.style.setProperty('--x', `${lit.offsetLeft + 10}px`);
+      mark.style.setProperty('--y', `${lit.offsetTop + lit.offsetHeight - 3}px`);
+      mark.style.setProperty('--w', `${lit.offsetWidth}px`);
+      // Restart the fill under the new name.
+      mark.classList.remove('tick'); void mark.offsetWidth; mark.classList.add('tick');
+    };
+    const pick = (tab, instant = false) => {
+      lit = tab;
+      for (const t of tabs) t.setAttribute('aria-pressed', String(t === tab));
+      for (const el of panes) el.classList.toggle('on', el.dataset.pane === tab.dataset.ptab);
+      place(instant);
+    };
+    pick(lit, true);
+    addEventListener('resize', () => place(true));
+    document.fonts?.ready.then(() => place(true));
+    // The fill's animation keeps the time: when it ends, the next tab is lit.
     list.classList.toggle('run', !still);
     for (const tab of tabs) tab.addEventListener('click', () => { list.classList.remove('run'); pick(tab); });
     const hold = (on) => () => list.classList.toggle('hold', on);

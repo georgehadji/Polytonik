@@ -215,15 +215,40 @@ html:not(.js) :is(.tabs, .toggles) { display: none; }
   transition: opacity 200ms var(--ease-out), transform 300ms var(--ease-out);
 }
 .tabs button:hover { opacity: 0.85; }
+.tabs button:active { opacity: 1; transition-duration: 60ms; }
 @media (pointer: coarse) { .tabs button { min-height: 44px; } }
 .tabs button[aria-pressed='true'] { opacity: 1; transform: translateX(10px); }
-/* While the section turns on its own, a bar under the lit name fills until the next one. */
-.tabs.run button[aria-pressed='true']::after {
-  content: ''; position: absolute; left: 0; right: 0; bottom: 2px; height: 2px; background: currentColor;
-  transform-origin: left; transform: scaleX(0); animation: tab-fill 4s linear forwards;
+/* One marker travels to the lit name. While the section turns on its own it is a faint track that fills
+   until the next name; once a name is clicked it stays solid. Script places it (left, top, width). */
+.tabs { position: relative; }
+.tabs .mark { display: none; }
+.fade .tabs .mark {
+  display: block; position: absolute; left: 0; top: 0; height: 2px; width: var(--w, 0); pointer-events: none; color: var(--dark-ink);
+  transform: translate(var(--x, 0), var(--y, 0));
+  background: currentColor; transition: transform 420ms var(--ease-out), width 420ms var(--ease-out), background-color 200ms;
 }
-.tabs.run.hold button[aria-pressed='true']::after { animation-play-state: paused; }
+.fade .tabs.run .mark { background: color-mix(in srgb, currentColor 30%, transparent); }
+.fade .tabs .mark::after { content: ''; position: absolute; inset: 0; background: currentColor; transform-origin: left; transform: scaleX(0); }
+.fade .tabs.run .mark.tick::after { animation: tab-fill 4s linear forwards; }
+.fade .tabs.run.hold .mark::after { animation-play-state: paused; }
+.fade .tabs:not(.run) .mark::after { transform: scaleX(1); }
+.fade .tabs .mark.still { transition: none; }
 @keyframes tab-fill { to { transform: scaleX(1); } }
+/* All descriptions share one cell, as tall as the longest, so the buttons below never move;
+   the pictures stack in the frame. The new one fades in as the old one fades out. */
+.fade .panes { display: grid; }
+.fade .panes > [data-pane] { grid-area: 1 / 1; }
+.fade .panes > [data-pane], .fade .frame img[data-pane] { display: block; opacity: 0; visibility: hidden; transition: opacity 180ms var(--ease-out), transform 300ms var(--ease-out), visibility 0s 300ms; }
+.fade .panes > [data-pane] { transform: translateY(6px); display: flex; flex-direction: column; justify-content: space-between; }
+.fade .frame { position: relative; }
+.fade .frame img[data-pane] { position: absolute; inset: 0; transition-duration: 450ms, 0s, 0s; transition-delay: 0s, 0s, 450ms; }
+.fade .panes > .on, .fade .frame img.on { opacity: 1; visibility: visible; transform: none; transition: opacity 320ms var(--ease-out) 80ms, transform 420ms var(--ease-out) 80ms, visibility 0s; }
+.fade .frame img.on { z-index: 1; transition: opacity 450ms var(--ease-out), visibility 0s; }
+@media (prefers-reduced-motion: reduce) {
+  .fade .panes > [data-pane], .fade .panes > .on { transform: none; }
+  .fade .panes > .on, .fade .frame img.on { transition: opacity 150ms linear, visibility 0s; }
+  .fade .tabs .mark { transition: none; }
+}
 .toggles { display: grid; grid-template-columns: 1fr 1fr; margin-top: 16px; }
 .toggles button { min-height: 56px; font: inherit; border: 0; cursor: pointer; text-align: left; padding: 0 18px; background: var(--dark-raise); color: var(--dark-ink); transition: background-color 160ms, transform 160ms var(--ease-out); }
 .toggles button:hover { background: var(--dark-raise-hover); }
