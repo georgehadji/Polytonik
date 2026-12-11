@@ -454,6 +454,8 @@
   repoPublic: false
   live: https://sac-2026.vercel.app/
   image: { src: /images/sac-2026.webp, alt: { en: Home page of the Salonica Armwrestling Cup 2026 website, el: Αρχική σελίδα του ιστοτόπου του Salonica Armwrestling Cup 2026 } }
+  more:
+    - { src: /images/sac-2026-weigh-in.webp, alt: { en: "The site on a phone: the Saturday weigh-in from 17:00 to 20:00, then the seminar with Plamen Dimitrov at 20:00", el: "Ο ιστότοπος σε κινητό: η ζύγιση του Σαββάτου από τις 17:00 έως τις 20:00 και μετά το σεμινάριο με τον Plamen Dimitrov στις 20:00" } }
 
 - id: antoine
   title: { en: Antoine, el: Antoine }
