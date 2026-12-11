@@ -14,8 +14,8 @@ const p = project.data;
 const all = (await getCollection('projects')).sort((a, b) => a.data.order - b.data.order);
 const at = all.findIndex((x) => x.id === project.id);
 const next = all[(at + 1) % all.length];
-// The pictures of the projects that follow, skipping any whose picture is a demo it generated.
-const others = all.slice(at + 1).concat(all.slice(0, at)).filter((o) => !site.ownOutput.includes(o.id)).slice(0, 3);
+// The pictures of the projects after the next one (which has its own block), skipping any whose picture is a demo it generated.
+const others = all.slice(at + 1).concat(all.slice(0, at)).filter((o) => o.id !== next.id && !site.ownOutput.includes(o.id)).slice(0, 3);
 const ask = `mailto:${site.email}?subject=${encodeURIComponent(`${p.title.en} · POLYTONIK`)}`;
 const isSvg = p.image.src.endsWith('.svg');
 // Long names (or one long word, as in Greek) drop a size so they stay within two lines and the screen.
@@ -64,7 +64,7 @@ const title = full.length > 60 ? `${p.title[lang]} · POLYTONIK` : full;
 <Layout lang={lang} title={title} description={desc} image={isSvg ? undefined : p.image.src} jsonld={jsonld}>
   <Nav lang={lang} />
   <main id="main">
-    <p class="p-slug"><span>{s.project.proof} · <b>{p.title[lang]}</b></span><span>{s.work.areas[p.area]}</span><span>{p.status[lang]}</span><span>{p.years}</span></p>
+    <p class="p-slug"><span>{s.project.proof} · <b>{p.title[lang]}</b></span></p>
 
     <header class="p-head">
       <div>

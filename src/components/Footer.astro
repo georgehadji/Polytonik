@@ -26,13 +26,13 @@ const flagships = (await getCollection('projects')).filter((p) => p.data.flagshi
         <ul>
           {flagships.map((p) => <li><a href={href(lang, `/work/${p.id}/`)}>{p.data.title[lang]}</a></li>)}
           {lang === 'el' && <li><a href="/el/stoudio-logismikou/">Τι φτιάχνει το στούντιο</a></li>}
-          <li><a href={alt ?? otherLangPath(lang, Astro.url.pathname)} hreflang={other} lang={other}>{s.nav.lang}</a></li>
         </ul>
       </div>
     </div>
   </div>
   <div class="legal">
     <p>© 2026 {s.footer.legal}</p>
+    <a href={alt ?? otherLangPath(lang, Astro.url.pathname)} hreflang={other} lang={other}>{s.nav.lang}</a>
     <a href="#top">{s.footer.top}</a>
   </div>
 </footer>

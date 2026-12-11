@@ -17,7 +17,7 @@ const byArea = areas.flatMap((a) => projects.filter((p) => p.data.area === a));
 const intro = '/images/ocr-scan.webp';
 const first = (byArea.find((p) => p.data.image.src !== intro) ?? byArea[0]).data;
 // The reel: six pictures that read at a glance.
-const reel = ['chaoslab', 'kohortes', 'isbn-barcodes', 'papadakis-vet', 'salonica-cup', 'pn-typefaces']
+const reel = ['chaoslab', 'elector', 'isbn-barcodes', 'papadakis-vet', 'salonica-cup', 'pn-typefaces']
   .map((id) => projects.find((p) => p.id === id)!);
 const mail = `mailto:${site.email}?subject=${encodeURIComponent(s.contact.subject)}`;
 const [user, domain] = site.email.split('@');
@@ -30,7 +30,7 @@ const shots = {
   ai: { id: 'reasoner', src: '/images/reasoner-ui.webp', w: 1440, h: 900, fit: 'left' },
   android: { id: 'antoine', src: '/images/antoine-android.webp', w: 1440, h: 1000, fit: 'phones' },
   web: { id: 'papadakis-vet', src: '/images/ktiniatreio-papadaki.webp', w: 1440, h: 1000, fit: 'top' },
-  science: { id: 'kohortes', src: '/images/demo-pyramid.webp', w: 706, h: 584, fit: 'contain' },
+  science: { id: 'kohortes', src: '/images/demo-pyramid.webp', w: 706, h: 562, fit: 'contain' },
 };
 // Split a Polytone result into word spans that carry both spellings.
 const tokens = (p: (typeof passages)[number]) => {
@@ -119,7 +119,7 @@ const tokens = (p: (typeof passages)[number]) => {
 
   <main id="main">
     <section class="work dark" id="work" aria-labelledby="work-h">
-      <h2 id="work-h" data-reveal><span class="ind">{h2a},</span><br />{s.work.h2b}</h2>
+      <h2 id="work-h" data-reveal>{h2a},<br />{s.work.h2b}</h2>
       <p class="work-intro" data-reveal>{s.work.intro} <a class="link" href={href(lang, '/websites/')}>{s.services.web.link}</a> · <a class="link" href={href(lang, '/ai-apps/')}>{s.services.ai.link}</a></p>
       <div class="work-body grid">
         <figure class="work-figure" data-reveal>
