@@ -715,6 +715,8 @@
   stack: [WordPress, WooCommerce, Elementor]
   live: https://palaiologue.com/
   image: { src: /images/palaiologue.webp, alt: { en: "Palaiologue home page with the Pontos 2026 collection", el: "Η αρχική σελίδα του Palaiologue με τη συλλογή Pontos 2026" } }
+  more:
+    - { src: /images/palaiologue-archive.webp, alt: { en: "The archive of past collections on the home page: Attiki 2023 and Skopelos 2022", el: "Το αρχείο των προηγούμενων συλλογών στην αρχική σελίδα: Attiki 2023 και Skopelos 2022" } }
 
 - id: empiria
   title: { en: Empiria Learning, el: Empiria Learning }
