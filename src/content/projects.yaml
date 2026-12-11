@@ -545,12 +545,12 @@
     en: Keyword search misses papers that use different words for the same idea. A chatbot answer is no use to a researcher unless every claim points to a paper.
     el: Η αναζήτηση με λέξεις-κλειδιά χάνει άρθρα που λένε το ίδιο με άλλες λέξεις. Μια απάντηση chatbot δεν χρησιμεύει σε ερευνητή, αν κάθε ισχυρισμός δεν παραπέμπει σε άρθρο.
   built:
-    en: "Each abstract becomes a 384-number vector with a local MiniLM model, and a BM25 keyword index sits beside it for comparison. A test of 20 queries measured both: semantic search reaches a precision@5 of 0.22 against 0.12 on plain-language questions, and BM25 is level or slightly ahead on technical terms. Answers come from Claude, only from the top five papers, cited as [1] to [5]."
-    el: "Κάθε περίληψη γίνεται διάνυσμα 384 αριθμών με τοπικό μοντέλο MiniLM, και δίπλα υπάρχει ευρετήριο λέξεων-κλειδιών BM25 για σύγκριση. Ένα τεστ 20 ερωτημάτων μέτρησε και τα δύο: η σημασιολογική αναζήτηση πετυχαίνει precision@5 0,22 έναντι 0,12 σε ερωτήσεις καθημερινής γλώσσας, ενώ στους τεχνικούς όρους το BM25 είναι ισόπαλο ή λίγο μπροστά. Οι απαντήσεις έρχονται από το Claude, μόνο από τα πέντε πρώτα άρθρα, με παραπομπές [1] έως [5]."
+    en: "Each abstract becomes a 384-number vector with a local MiniLM model, and a BM25 keyword index sits beside it for comparison. A test of 20 queries measured both: semantic search reaches a precision@5 of 0.22 against 0.12 on plain-language questions, and BM25 is level or slightly ahead on technical terms. Over all 20 queries the gap, 0.43 against 0.40, is not statistically significant (sign test, p = 0.51). Answers come from Claude, only from the top five papers, cited as [1] to [5]."
+    el: "Κάθε περίληψη γίνεται διάνυσμα 384 αριθμών με τοπικό μοντέλο MiniLM, και δίπλα υπάρχει ευρετήριο λέξεων-κλειδιών BM25 για σύγκριση. Ένα τεστ 20 ερωτημάτων μέτρησε και τα δύο: η σημασιολογική αναζήτηση πετυχαίνει precision@5 0,22 έναντι 0,12 σε ερωτήσεις καθημερινής γλώσσας, ενώ στους τεχνικούς όρους το BM25 είναι ισόπαλο ή λίγο μπροστά. Στο σύνολο των 20 ερωτημάτων η διαφορά, 0,43 έναντι 0,40, δεν είναι στατιστικά σημαντική (έλεγχος προσήμου, p = 0,51). Οι απαντήσεις έρχονται από το Claude, μόνο από τα πέντε πρώτα άρθρα, με παραπομπές [1] έως [5]."
   stack: [Python, sentence-transformers, BM25, Streamlit, Claude]
   facts:
     - { value: "3,000", label: { en: arXiv abstracts, el: περιλήψεις arXiv } }
-    - { value: "0.43 vs 0.40", label: { en: "precision@5, semantic vs BM25, 20 queries", el: "precision@5, σημασιολογική έναντι BM25, 20 ερωτήματα" } }
+    - { value: "0.22 vs 0.12", label: { en: "precision@5, semantic vs BM25, plain-language questions", el: "precision@5, σημασιολογική έναντι BM25, ερωτήσεις καθημερινής γλώσσας" } }
   repo: https://github.com/georgehadji/semantic-paper-search
   repoPublic: true
   image: { src: /images/paper-search.webp, alt: { en: "The same question answered by semantic search and by BM25, side by side", el: "Η ίδια ερώτηση απαντημένη από σημασιολογική αναζήτηση και από BM25, δίπλα δίπλα" } }
