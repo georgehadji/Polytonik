@@ -383,8 +383,10 @@
   stack: [TypeScript, Vercel]
   repo: https://github.com/georgehadji/Veterinarian
   repoPublic: false
-  live: https://ktiniatreio-vlachavas.vercel.app/
+  live: https://ktiniatreio-papadakis.vercel.app/
   image: { src: /images/ktiniatreio-papadaki.webp, alt: { en: Home page of the Papadakis veterinary clinic website, el: Αρχική σελίδα του ιστοτόπου του Κτηνιατρείου Παπαδάκη } }
+  more:
+    - { src: /images/ktiniatreio-papadaki-phone.webp, alt: { en: "The site on a phone: the open-now notice with today's closing time, and the button that calls the clinic", el: "Ο ιστότοπος σε κινητό: η ένδειξη «ανοιχτά τώρα» με την ώρα που κλείνει σήμερα και το κουμπί που καλεί το ιατρείο" } }
 
 - id: dermatologos
   title: { en: "Dermatology practice, Peraia", el: Δερματολογικό ιατρείο Περαίας }
