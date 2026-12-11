@@ -75,7 +75,8 @@
     // Keyboard visitors get the panels in normal flow, so every link and control is reachable.
     addEventListener('keydown', (e) => { if (e.key === 'Tab') document.documentElement.classList.add('kbd'); });
     // Screen readers can move focus into a panel without Tab; give them the flow layout too.
-    pin.addEventListener('focusin', () => document.documentElement.classList.add('kbd'));
+    // A mouse click also focuses a link, and unpinning then would move the button from under the pointer, so only keyboard-style focus counts.
+    pin.addEventListener('focusin', (e) => { if (e.target.matches(':focus-visible')) document.documentElement.classList.add('kbd'); });
     after(pick);
   }
 
