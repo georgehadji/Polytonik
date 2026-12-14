@@ -763,17 +763,19 @@
   title: { en: Elpida Zois, el: Ελπίδα Ζωής }
   area: web
   order: 33
-  years: "2023–2024"
+  years: "2023–2026"
   status: { en: Live, el: Σε λειτουργία }
   summary:
-    en: Website for a Greek association of blood donors and recipients.
-    el: Ιστοσελίδα για σωματείο αιμοδοτών και αιμοληπτών.
+    en: Website for an association of blood donors and recipients in Komotini.
+    el: Ιστοσελίδα για σωματείο αιμοδοτών και αιμοληπτών στην Κομοτηνή.
   problem:
     en: A newly founded association needs to introduce itself, explain how donation works and sign up members.
     el: Ένα νεοσύστατο σωματείο χρειάζεται να συστηθεί, να εξηγήσει πώς γίνεται η αιμοδοσία και να εγγράψει μέλη.
   built:
-    en: A Greek site with the association’s presentation, information pages on blood, blood groups and compatibility, an archive, membership registration and a contact form.
-    el: Ελληνική ιστοσελίδα με την παρουσίαση του σωματείου, ενημερωτικές σελίδες για το αίμα, τις ομάδες αίματος και τη συμβατότητα, αρχείο, εγγραφή μελών και φόρμα επικοινωνίας.
-  stack: [WordPress, Elementor]
+    en: A Greek site, rebuilt in 2026, with the association’s presentation, eleven short guides to blood, a picker that shows who can give red cells to whom, the association’s documents, the membership form to download, a newsletter and a dark theme.
+    el: Ελληνική ιστοσελίδα, ξαναχτισμένη το 2026, με την παρουσίαση του σωματείου, έντεκα σύντομους οδηγούς για το αίμα, έναν επιλογέα που δείχνει ποιος δίνει ερυθρά σε ποιον, τα έγγραφα του σωματείου, την αίτηση εγγραφής για λήψη, ενημερωτικό δελτίο και σκούρο θέμα.
+  stack: [Astro]
   live: https://elpidazois.com/
-  image: { src: /images/elpidazois.webp, alt: { en: "Elpida Zois home page", el: "Η αρχική σελίδα του σωματείου Ελπίδα Ζωής" } }
+  image: { src: /images/elpidazois.webp, alt: { en: "Elpida Zois home page: “We give blood. We give hope.”", el: "Η αρχική σελίδα του σωματείου Ελπίδα Ζωής: «Δίνουμε αίμα. Δίνουμε ελπίδα.»" } }
+  more:
+    - { src: /images/elpidazois-picker.webp, alt: { en: "The blood group picker: with A+ you give red cells to A+ and AB+, and receive from O−, O+, A− and A+", el: "Ο επιλογέας ομάδας αίματος: με A+ δίνετε ερυθρά σε A+ και AB+ και λαμβάνετε από O−, O+, A− και A+" } }
