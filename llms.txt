@@ -1,0 +1,65 @@
+# POLYTONIK
+
+> An independent studio building AI apps, Android apps, software for Greek text and books, websites and research tools. Greek and English.
+
+Every project below has its own page in English and in Greek (the Greek page is the same address under /el/). Contact: hello@polytonik.co.
+
+## Services
+
+- [Websites for clinics, practices and events](https://polytonik.co/websites/): POLYTONIK builds websites for clinics, medical practices and events. See the live sites for a vet, a dermatologist and a speech therapist in Thessaloniki.
+- [AI apps that people can check](https://polytonik.co/ai-apps/): POLYTONIK builds AI apps where a person can check the machine: labelled claims, recorded steps and a human verdict. See Reasoner, OmniOCR, Editta and more.
+- [Research tools where every number has a source](https://polytonik.co/research/): POLYTONIK builds research tools where every number traces to a source: a study of Greece’s population, election maps, a chaos library and semantic paper search.
+- [Contact the studio](https://polytonik.co/contact/): Send POLYTONIK a message, in Greek or English. Say what you need built, for whom and by when.
+
+## AI apps
+
+- [OmniOCR](https://polytonik.co/work/omniocr/): OCR for printed Greek in every form it was printed in, modern, polytonic, Ancient, Byzantine and Pontian. Status: Working tool, heading to product.
+- [Reasoner](https://polytonik.co/work/reasoner/): A multi-agent reasoning engine that returns answers with every claim labelled verified, hypothesis or unresolved. Status: Polished, v2.1.
+- [Editta](https://polytonik.co/work/editta/): An AI editorial assistant for publishing houses that writes a structured report and leaves the verdict to the editor. Status: Pre-launch.
+- [Multi-LLM Orchestrator](https://polytonik.co/work/orchestrator/): Turns a project spec into a task graph and builds it with many models, under a gate of lint, type, build and security checks. Status: Working.
+- [Weebot](https://polytonik.co/work/weebot/): An autonomous agent framework that plans, acts with sandboxed tools and records every step for a person to inspect. Status: Polished.
+- [Fane](https://polytonik.co/work/fane/): A headless command line and patches that turn a self-hosted AI search engine into a tool agents can call. Status: Working tool.
+- [Mathiteia](https://polytonik.co/work/lessons/): A teaching copilot for private tutors that writes examples and exercises fitted to each student, from primary school to the final year of secondary. Status: Working prototype.
+- [Synaxaristis](https://polytonik.co/work/synaxaristis/): Turns the Great Synaxaristis, the lives of the saints for each day of the year, into Greek reading videos. Status: In development.
+- [Jobber](https://polytonik.co/work/jobber/): A fork of career-ops, Santiago Fernández de Valderrama's open-source job-search assistant, made safer, better tested and wider in its job sources. Status: Working tool, v1.25.1.
+
+## Apps
+
+- [Polytone](https://polytonik.co/work/polytone/): Turns modern monotonic Greek into polytonic, offline, word by word, and says where it is unsure. Status: Working tool.
+- [PN typefaces](https://polytonik.co/work/pn-typefaces/): Open Greek type families revived, re-kerned and extended by the POLYTONIK foundry. This site is set in one of them. Status: Released under the SIL Open Font License.
+- [Publisher](https://polytonik.co/work/publisher/): A build system that turns a DOCX manuscript into a press-ready book PDF, EPUB and ONIX metadata, without changing a word. Status: Working.
+- [Greek Typesetting](https://polytonik.co/work/greek-typesetting/): An InDesign script that checks and fixes Greek text before it goes to print. Status: Prototype, v0.9.
+- [ISBN barcodes](https://polytonik.co/work/isbn-barcodes/): An InDesign script that draws print-ready ISBN-13 and ISMN-13 barcodes straight onto the page. Status: Finished tool. Live: https://polytonik.co/isbn/
+- [Typefaced](https://polytonik.co/work/typefaced/): A desktop font editor with a guided studio for beginners and a workbench for professionals. Status: Prototype, milestone M0.
+- [Snorty](https://polytonik.co/work/snorty/): A local dashboard for the Snort and Suricata intrusion detectors on a Windows PC. Status: Working tool.
+- [Spacescraper](https://polytonik.co/work/spacescraper/): A web extraction service that turns lists of URLs into clean, structured records. Status: Working service.
+
+## Android apps
+
+- [Antoine](https://polytonik.co/work/antoine/): Saves videos from YouTube, X, Instagram, TikTok and over 1,800 other sites. The Windows app is out; the Android app, shown here, is in development. Status: Windows app out; Android in development, v0.0.1. Live: https://polytonik.co/antoine/
+
+## Websites
+
+- [STEMTeacher](https://polytonik.co/work/stemteacher/): A tutoring website for maths, physics and computing, with interactive simulations for Greek secondary school. Status: Live. Live: https://stemteacher.gr/
+- [Papadakis veterinary clinic](https://polytonik.co/work/papadakis-vet/): Website for a small-animal veterinary clinic in Peraia and Trilofos, Thessaloniki. Status: Live. Live: https://ktiniatreio-papadakis.vercel.app/
+- [Dermatology practice, Peraia](https://polytonik.co/work/dermatologos/): Website for a dermatologist’s practice in Peraia, Thessaloniki. Status: Live. Live: https://dermatologos.vercel.app/
+- [Speech therapy centre](https://polytonik.co/work/logotherapy/): Website for a speech therapist for infants, children and teenagers in Kalamaria, Thessaloniki. Status: Live. Live: https://logotherapeia-dimitriou.vercel.app/
+- [Salonica Armwrestling Cup 2026](https://polytonik.co/work/salonica-cup/): Event website for an armwrestling tournament and training day in Thessaloniki. Status: Live. Live: https://sac-2026.vercel.app/
+- [tourkikanea.gr](https://polytonik.co/work/tourkikanea/): A Greek news site that translates what the Turkish press writes about Greece. Status: Live. Live: https://tourkikanea.gr/
+- [Palaiologue](https://polytonik.co/work/palaiologue/): Online shop for a Thessaloniki clothing label that reworks Greek traditional dress. Status: Live. Live: https://palaiologue.com/
+- [Empiria Learning](https://polytonik.co/work/empiria/): Website for internships and academic programmes in Greece and Cyprus. Status: Live. Live: https://empiriainternships.com/
+- [The Greek World in the 21st Century](https://polytonik.co/work/hellasnewdialogue21/): Website for a Greek public-dialogue initiative, with its news and videos. Status: Live. Live: https://hellasnewdialogue21.gr/
+- [Elpida Zois](https://polytonik.co/work/elpidazois/): Website for an association of blood donors and recipients in Komotini. Status: Live. Live: https://elpidazois.com/
+
+## Scientific research
+
+- [Chaoslab](https://polytonik.co/work/chaoslab/): A Julia library for Lyapunov exponents and chaos indicators that records whether each number can be trusted. Status: Working library, v0.2.
+- [Kohortes](https://polytonik.co/work/kohortes/): An open-data study of Greece’s population against Europe, where every number must trace to its source. Status: Pre-publication. Live: https://polytonik.co/demographics/
+- [Vote maps](https://polytonik.co/work/elector/): Maps of Greek election results, down to the local community. Status: Live. Live: https://elector-eight.vercel.app/
+- [Semantic paper search](https://polytonik.co/work/paper-search/): Search 3,000 recent exoplanet and planetary-science abstracts from arXiv by meaning, and get answers that cite their sources. Status: Working prototype.
+- [Berb](https://polytonik.co/work/berb/): A research pipeline that takes a research idea through literature, experiments and writing to a paper ready for review. Status: Beta.
+
+## Optional
+
+- [Τι φτιάχνει το POLYTONIK](https://polytonik.co/el/stoudio-logismikou/): the studio's work described in Greek.
+- [Sitemap](https://polytonik.co/sitemap.xml): every page in both languages.

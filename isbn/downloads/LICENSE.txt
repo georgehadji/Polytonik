@@ -1,0 +1,56 @@
+ISBN / ISMN Barcode Generator for Adobe InDesign
+Άδεια χρήσης / Licence
+
+© 2026 POLYTONIK.
+Με επιφύλαξη παντός δικαιώματος, εκτός από όσα παραχωρούνται παρακάτω.
+All rights reserved, except as granted below.
+
+────────────────────────────────────────
+
+ΕΛΛΗΝΙΚΑ
+
+1. Χρήση. Μπορείτε να κατεβάσετε, να εγκαταστήσετε και να χρησιμοποιείτε
+   το script δωρεάν, για προσωπική και επαγγελματική εργασία. Αυτό
+   περιλαμβάνει γραμμωτούς κώδικες για βιβλία και παρτιτούρες που εκδίδετε
+   εσείς ή που ετοιμάζετε για πελάτες σας.
+
+2. Οι κώδικες που φτιάχνετε είναι δικοί σας. Δεν χρειάζεται αναφορά στο
+   script πάνω στα τυπωμένα προϊόντα.
+
+3. Αλλαγές. Μπορείτε να τροποποιήσετε το script για δική σας χρήση.
+
+4. Δεν επιτρέπεται να πουλήσετε, να υποαδειοδοτήσετε ή να διανείμετε το
+   script, αυτούσιο ή τροποποιημένο, ούτε να το δημοσιεύσετε για λήψη σε
+   άλλο σημείο. Αντί γι' αυτό, δώστε σύνδεσμο προς την επίσημη σελίδα λήψης.
+
+5. Καμία εγγύηση. Το script παρέχεται «ως έχει». Ελέγχετε πάντα τον κώδικα
+   σε δοκίμιο με σαρωτή πριν από την εκτύπωση. Ο δημιουργός δεν ευθύνεται
+   για καμία ζημία από τη χρήση του, συμπεριλαμβανομένου του κόστους
+   εκτύπωσης.
+
+6. Οι αριθμοί ISBN και ISMN αποδίδονται από τους εθνικούς φορείς. Η άδεια
+   αυτή δεν δίνει κανένα δικαίωμα σε οποιονδήποτε αριθμό.
+
+────────────────────────────────────────
+
+ENGLISH
+
+1. Use. You may download, install and use the script free of charge, for
+   personal and commercial work. This includes barcodes for books and
+   printed music that you publish yourself or prepare for your clients.
+
+2. The barcodes you make are yours. No credit to the script is needed on
+   printed products.
+
+3. Changes. You may modify the script for your own use.
+
+4. You may not sell, sublicense or redistribute the script, unmodified or
+   modified, or publish it for download anywhere else. Link to the official
+   download page instead.
+
+5. No warranty. The script is provided "as is". Always check the barcode on
+   a proof with a scanner before printing. The author is not liable for any
+   loss arising from its use, including printing costs.
+
+6. ISBN and ISMN numbers are issued by national agencies. This licence
+   grants no rights to any number.
