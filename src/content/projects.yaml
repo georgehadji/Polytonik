@@ -672,7 +672,7 @@
   repo: https://github.com/georgehadji/Tourkika
   repoPublic: true
   live: https://tourkikanea.gr/
-  image: { src: /images/tourkikanea.webp, alt: { en: "An article page on tourkikanea.gr in its dark theme, with the latest-news column", el: "Σελίδα άρθρου στο tourkikanea.gr με το σκούρο θέμα και τη στήλη με τα τελευταία νέα" } }
+  image: { src: /images/tourkikanea.webp, alt: { en: "The tourkikanea.gr homepage: the lead story and the column of stories from the Turkish press", el: "Η αρχική σελίδα του tourkikanea.gr: το κύριο θέμα και η στήλη με τις ειδήσεις από τον τουρκικό Τύπο" } }
 
 - id: berb
   title: { en: Berb, el: Berb }
