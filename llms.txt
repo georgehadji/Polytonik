@@ -6,7 +6,7 @@ Every project below has its own page in English and in Greek (the Greek page is 
 
 ## Services
 
-- [Websites for clinics, practices and events](https://polytonik.co/websites/): POLYTONIK builds websites for clinics, medical practices and events. See the live sites for a vet, a dermatologist and a speech therapist in Thessaloniki.
+- [Websites for businesses and events](https://polytonik.co/websites/): POLYTONIK builds websites for businesses and events. See the live sites for a vet, a dermatologist and a speech therapist in Thessaloniki.
 - [AI apps that people can check](https://polytonik.co/ai-apps/): POLYTONIK builds AI apps where a person can check the machine: labelled claims, recorded steps and a human verdict. See Reasoner, OmniOCR, Editta and more.
 - [Research tools where every number has a source](https://polytonik.co/research/): POLYTONIK builds research tools where every number traces to a source: a study of Greece’s population, election maps, a chaos library and semantic paper search.
 - [Contact the studio](https://polytonik.co/contact/): Send POLYTONIK a message, in Greek or English. Say what you need built, for whom and by when.
