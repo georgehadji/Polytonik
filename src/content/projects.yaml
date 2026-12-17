@@ -793,8 +793,8 @@
     en: Coaches usually build their site on a paid platform, with a monthly fee and templates that all look alike. The site has to do the same work, pages, a newsletter with a free guide, bookings and payments, at almost no monthly cost and within GDPR.
     el: Οι coaches στήνουν συνήθως το site τους σε πλατφόρμα με μηνιαία συνδρομή και πρότυπα που μοιάζουν όλα μεταξύ τους. Το site πρέπει να κάνει την ίδια δουλειά, σελίδες, newsletter με δωρεάν οδηγό, κρατήσεις και πληρωμές, με σχεδόν μηδενικό μηνιαίο κόστος και σύμφωνα με τον GDPR.
   built:
-    en: A static bilingual site in Greek and English, with programmes and prices, testimonials, questions and answers, a newsletter with double opt-in and an eight-page PDF guide, booking through Cal.com and payment through Stripe Payment Links. In demo mode the form and the calendar send nothing to third parties.
-    el: Στατική δίγλωσση ιστοσελίδα, στα ελληνικά και στα αγγλικά, με προγράμματα και τιμές, μαρτυρίες, συχνές ερωτήσεις, newsletter με double opt-in και οκτασέλιδο οδηγό PDF, κράτηση μέσω Cal.com και πληρωμή μέσω Stripe Payment Links. Σε λειτουργία demo η φόρμα και το ημερολόγιο δεν στέλνουν τίποτα σε τρίτους.
+    en: A static bilingual site in Greek and English, with programmes and prices, testimonials, questions and answers, a newsletter with double opt-in and an eight-page PDF guide, booking through Cal.com and payment through Stripe Payment Links.
+    el: Στατική δίγλωσση ιστοσελίδα, στα ελληνικά και στα αγγλικά, με προγράμματα και τιμές, μαρτυρίες, συχνές ερωτήσεις, newsletter με double opt-in και οκτασέλιδο οδηγό PDF, κράτηση μέσω Cal.com και πληρωμή μέσω Stripe Payment Links.
   stack: [Astro, Brevo, Cal.com, Stripe, Typst]
   live: https://coach-eight-iota.vercel.app/
   image: { src: /images/coach.webp, alt: { en: "The concept site’s home page: the coach’s name across the page, the offer of a free first call and his portrait", el: "Η αρχική σελίδα του concept: το όνομα του coach σε όλο το πλάτος, η πρόταση για δωρεάν γνωριμία και το πορτρέτο του" } }
