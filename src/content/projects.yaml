@@ -779,3 +779,22 @@
   image: { src: /images/elpidazois.webp, alt: { en: "Elpida Zois home page: “We give blood. We give hope.”", el: "Η αρχική σελίδα του σωματείου Ελπίδα Ζωής: «Δίνουμε αίμα. Δίνουμε ελπίδα.»" } }
   more:
     - { src: /images/elpidazois-picker.webp, alt: { en: "The blood group picker: with A+ you give red cells to A+ and AB+, and receive from O−, O+, A− and A+", el: "Ο επιλογέας ομάδας αίματος: με A+ δίνετε ερυθρά σε A+ και AB+ και λαμβάνετε από O−, O+, A− και A+" } }
+
+- id: coach
+  title: { en: Life & career coach, el: Life & career coach }
+  area: web
+  order: 34
+  years: "2026"
+  status: { en: "Concept, live demo", el: "Concept, ζωντανό demo" }
+  summary:
+    en: A concept website for a life and career coach in Athens. The coach, prices and testimonials are fictional.
+    el: Ιστοσελίδα-concept για life & career coach στην Αθήνα. Ο coach, οι τιμές και οι μαρτυρίες είναι φανταστικά.
+  problem:
+    en: Coaches usually build their site on a paid platform, with a monthly fee and templates that all look alike. The site has to do the same work, pages, a newsletter with a free guide, bookings and payments, at almost no monthly cost and within GDPR.
+    el: Οι coaches στήνουν συνήθως το site τους σε πλατφόρμα με μηνιαία συνδρομή και πρότυπα που μοιάζουν όλα μεταξύ τους. Το site πρέπει να κάνει την ίδια δουλειά, σελίδες, newsletter με δωρεάν οδηγό, κρατήσεις και πληρωμές, με σχεδόν μηδενικό μηνιαίο κόστος και σύμφωνα με τον GDPR.
+  built:
+    en: A static bilingual site in Greek and English, with programmes and prices, testimonials, questions and answers, a newsletter with double opt-in and an eight-page PDF guide, booking through Cal.com and payment through Stripe Payment Links. In demo mode the form and the calendar send nothing to third parties.
+    el: Στατική δίγλωσση ιστοσελίδα, στα ελληνικά και στα αγγλικά, με προγράμματα και τιμές, μαρτυρίες, συχνές ερωτήσεις, newsletter με double opt-in και οκτασέλιδο οδηγό PDF, κράτηση μέσω Cal.com και πληρωμή μέσω Stripe Payment Links. Σε λειτουργία demo η φόρμα και το ημερολόγιο δεν στέλνουν τίποτα σε τρίτους.
+  stack: [Astro, Brevo, Cal.com, Stripe, Typst]
+  live: https://coach-eight-iota.vercel.app/
+  image: { src: /images/coach.webp, alt: { en: "The concept site’s home page: the coach’s name across the page, the offer of a free first call and his portrait", el: "Η αρχική σελίδα του concept: το όνομα του coach σε όλο το πλάτος, η πρόταση για δωρεάν γνωριμία και το πορτρέτο του" } }
