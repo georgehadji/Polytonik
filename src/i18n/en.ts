@@ -77,10 +77,10 @@ export default {
     startH: 'How to start',
     web: {
       link: 'Websites for clinics and practices',
-      title: 'Websites for clinics, practices and events',
+      title: 'Websites for businesses and events',
       description:
-        'POLYTONIK builds websites for clinics, medical practices and events. See the live sites for a vet, a dermatologist and a speech therapist in Thessaloniki.',
-      h1: 'Websites for clinics, practices and events',
+        'POLYTONIK builds websites for businesses and events. See the live sites for a vet, a dermatologist and a speech therapist in Thessaloniki.',
+      h1: 'Websites for businesses and events',
       sum: 'Opening hours, address and phone number, where patients look for them: on their phone.',
       builtH: 'What has been built',
       built:
