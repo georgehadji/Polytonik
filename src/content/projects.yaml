@@ -798,3 +798,21 @@
   stack: [Astro, Brevo, Cal.com, Stripe, Typst]
   live: https://coach-eight-iota.vercel.app/
   image: { src: /images/coach.webp, alt: { en: "The concept site’s home page: the coach’s name across the page, the offer of a free first call and his portrait", el: "Η αρχική σελίδα του concept: το όνομα του coach σε όλο το πλάτος, η πρόταση για δωρεάν γνωριμία και το πορτρέτο του" } }
+- id: dietitian
+  title: { en: Clinical dietitian, el: Κλινική διαιτολόγος }
+  area: web
+  order: 35
+  years: "2026"
+  status: { en: "Concept, live demo", el: "Concept, ζωντανό demo" }
+  summary:
+    en: A concept website for a clinical dietitian in Lamia. The dietitian, her practice, prices and contact details are fictional, and the photographs are AI-generated.
+    el: Ιστοσελίδα-concept για κλινική διαιτολόγο στη Λαμία. Η διαιτολόγος, το γραφείο, οι τιμές και τα στοιχεία επικοινωνίας είναι φανταστικά, και οι φωτογραφίες είναι φτιαγμένες με τεχνητή νοημοσύνη.
+  problem:
+    en: Many dietitians find clients through Instagram and referrals and have no site of their own, so people who search Google for a dietitian in their town do not find them. The site has to answer what a first visit involves and what it costs, and show that the advice rests on published research.
+    el: Πολλοί διαιτολόγοι βρίσκουν πελάτες από το Instagram και από συστάσεις, χωρίς δική τους ιστοσελίδα, και όποιος ψάχνει στο Google διαιτολόγο στην πόλη του δεν τους βρίσκει. Η ιστοσελίδα πρέπει να απαντά τι περιλαμβάνει η πρώτη επίσκεψη και πόσο κοστίζει, και να δείχνει ότι οι συμβουλές στηρίζονται σε δημοσιευμένη έρευνα.
+  built:
+    en: A static Greek site produced by a Node script, with services, the first visit, prices, questions and answers, the office and a booking form, plus six articles on nutrition with references. It carries structured data for search engines and an llms.txt for AI search.
+    el: Στατική ελληνική ιστοσελίδα που παράγεται από ένα script σε Node, με υπηρεσίες, την πρώτη επίσκεψη, τιμές, συχνές ερωτήσεις, το γραφείο και φόρμα ραντεβού, και έξι άρθρα διατροφής με βιβλιογραφία. Έχει δομημένα δεδομένα για τις μηχανές αναζήτησης και llms.txt για την αναζήτηση με τεχνητή νοημοσύνη.
+  stack: [HTML, CSS, JavaScript, Node.js]
+  live: https://myrto-kallergi.vercel.app/
+  image: { src: /images/dietitian.webp, alt: { en: "The concept site’s home page: the heading Nutrition and Dietetics, a booking button, the dietitian’s portrait at a kitchen table and three handwritten notes", el: "Η αρχική σελίδα του concept: ο τίτλος Διατροφή-Διαιτολογία, κουμπί για ραντεβού, το πορτρέτο της διαιτολόγου σε τραπέζι κουζίνας και τρεις χειρόγραφες σημειώσεις" } }
