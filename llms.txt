@@ -51,6 +51,7 @@ Every project below has its own page in English and in Greek (the Greek page is 
 - [The Greek World in the 21st Century](https://polytonik.co/work/hellasnewdialogue21/): Website for a Greek public-dialogue initiative, with its news and videos. Status: Live. Live: https://hellasnewdialogue21.gr/
 - [Elpida Zois](https://polytonik.co/work/elpidazois/): Website for an association of blood donors and recipients in Komotini. Status: Live. Live: https://elpidazois.com/
 - [Life & career coach](https://polytonik.co/work/coach/): A concept website for a life and career coach in Athens. The coach, prices and testimonials are fictional. Status: Concept, live demo. Live: https://coach-eight-iota.vercel.app/
+- [Clinical dietitian](https://polytonik.co/work/dietitian/): A concept website for a clinical dietitian in Lamia. The dietitian, her practice, prices and contact details are fictional, and the photographs are AI-generated. Status: Concept, live demo. Live: https://myrto-kallergi.vercel.app/
 
 ## Scientific research
 
