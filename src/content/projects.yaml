@@ -100,6 +100,25 @@
   repoPublic: true
   image: { src: /images/reasoner-ui.webp, alt: { en: Reasoner’s interface showing one run with verified and hypothesis labels, el: Το περιβάλλον του Reasoner με μία εκτέλεση και ετικέτες επαληθευμένο και υπόθεση } }
 
+- id: synapse
+  title: { en: Synapse, el: Synapse }
+  area: ai
+  order: 37
+  years: "2026"
+  status: { en: "Live demo", el: "Ζωντανό demo" }
+  summary:
+    en: A council of historical thinkers that weighs your dilemma and scores one another's answers to reach a verdict.
+    el: Ένα συμβούλιο ιστορικών στοχαστών που ζυγίζει το δίλημμά σου και βαθμολογεί τις απαντήσεις των άλλων μέχρι την ετυμηγορία.
+  problem:
+    en: Ask one model a hard decision and you get one voice and one confident answer, with nothing to show how the other options were weighed. Synapse puts the question to a council instead.
+    el: Αν ρωτήσεις ένα μοντέλο για μια δύσκολη απόφαση, παίρνεις μία φωνή και μία βέβαιη απάντηση, χωρίς να φαίνεται πώς ζυγίστηκαν οι άλλες επιλογές. Το Synapse βάζει την ερώτηση σε ένα συμβούλιο.
+  built:
+    en: A static single-page app with no build step. The visitor describes a dilemma and picks a council of historical thinkers. In Decide mode each thinker's model proposes an answer, the thinkers score one another's proposals as a jury, and a verdict follows, with an optional Socratic dialogue. In Brainstorm mode the council proposes ideas and the app draws them as an idea map. The interface is in English and Greek, the verdict exports to PDF, and it runs on the visitor's own OpenAI or OpenRouter key.
+    el: Στατική εφαρμογή μίας σελίδας, χωρίς βήμα build. Ο επισκέπτης περιγράφει ένα δίλημμα και διαλέγει ένα συμβούλιο ιστορικών στοχαστών. Στη λειτουργία Απόφαση το μοντέλο κάθε στοχαστή προτείνει απάντηση, οι στοχαστές βαθμολογούν ο ένας τις προτάσεις του άλλου σαν ένορκοι, και ακολουθεί η ετυμηγορία, με προαιρετικό σωκρατικό διάλογο. Στη λειτουργία Καταιγισμός ιδεών το συμβούλιο προτείνει ιδέες και η εφαρμογή τις σχεδιάζει σε χάρτη ιδεών. Το περιβάλλον είναι στα ελληνικά και στα αγγλικά, η ετυμηγορία εξάγεται σε PDF, και λειτουργεί με το δικό σου κλειδί OpenAI ή OpenRouter.
+  stack: [HTML, CSS, JavaScript, OpenAI API, OpenRouter]
+  live: https://synapse-beryl-nine.vercel.app/
+  image: { src: /images/synapse.webp, alt: { en: "Synapse’s start screen: the logo, a rounded question box with the mode menu set to Decide and a send button, and an optional sources line", el: "Η αρχική οθόνη του Synapse: το λογότυπο, ένα στρογγυλεμένο πλαίσιο ερώτησης με το μενού λειτουργίας στη θέση Απόφαση και κουμπί αποστολής, και μια προαιρετική γραμμή πηγών" } }
+
 - id: chaoslab
   title: { en: Chaoslab, el: Chaoslab }
   area: science
