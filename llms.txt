@@ -22,6 +22,7 @@ Every project below has its own page in English and in Greek (the Greek page is 
 - [Mathiteia](https://polytonik.co/work/lessons/): A teaching copilot for private tutors that writes examples and exercises fitted to each student, from primary school to the final year of secondary. Status: Working prototype.
 - [Synaxaristis](https://polytonik.co/work/synaxaristis/): Turns the Great Synaxaristis, the lives of the saints for each day of the year, into Greek reading videos. Status: In development.
 - [Jobber](https://polytonik.co/work/jobber/): A fork of career-ops, Santiago Fernández de Valderrama's open-source job-search assistant, made safer, better tested and wider in its job sources. Status: Working tool, v1.25.1.
+- [Synapse](https://polytonik.co/work/synapse/): A council of historical thinkers that weighs your dilemma and scores one another's answers to reach a verdict. Status: Live demo. Live: https://synapse-beryl-nine.vercel.app/
 
 ## Apps
 
