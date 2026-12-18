@@ -12,7 +12,7 @@ interface Props { lang: Lang; kind: 'web' | 'ai' | 'science' }
 const { lang, kind } = Astro.props;
 const s = strings[lang];
 const t = s.services[kind];
-const list = (await getCollection('projects')).filter((p) => p.data.area === kind).sort((a, b) => a.data.order - b.data.order);
+const list = (await getCollection('projects')).filter((p) => p.data.area === kind).sort((a, b) => (kind === 'web' ? b.data.order - a.data.order : a.data.order - b.data.order));
 // Each page opens on its lead project's picture, then gives every other project its own section.
 const lead = list.find((x) => x.id === { ai: 'reasoner', science: 'elector', web: 'papadakis-vet' }[kind])!;
 const more = s.story[kind].more;
