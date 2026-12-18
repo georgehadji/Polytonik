@@ -805,8 +805,8 @@
   years: "2026"
   status: { en: "Concept, live demo", el: "Concept, ζωντανό demo" }
   summary:
-    en: A concept website for a clinical dietitian in Lamia. The dietitian, her practice, prices and contact details are fictional, and the photographs are AI-generated.
-    el: Ιστοσελίδα-concept για κλινική διαιτολόγο στη Λαμία. Η διαιτολόγος, το γραφείο, οι τιμές και τα στοιχεία επικοινωνίας είναι φανταστικά, και οι φωτογραφίες είναι φτιαγμένες με τεχνητή νοημοσύνη.
+    en: A concept website for a clinical dietitian in Lamia.
+    el: Ιστοσελίδα-concept για κλινική διαιτολόγο στη Λαμία.
   problem:
     en: Many dietitians find clients through Instagram and referrals and have no site of their own, so people who search Google for a dietitian in their town do not find them. The site has to answer what a first visit involves and what it costs, and show that the advice rests on published research.
     el: Πολλοί διαιτολόγοι βρίσκουν πελάτες από το Instagram και από συστάσεις, χωρίς δική τους ιστοσελίδα, και όποιος ψάχνει στο Google διαιτολόγο στην πόλη του δεν τους βρίσκει. Η ιστοσελίδα πρέπει να απαντά τι περιλαμβάνει η πρώτη επίσκεψη και πόσο κοστίζει, και να δείχνει ότι οι συμβουλές στηρίζονται σε δημοσιευμένη έρευνα.
@@ -816,3 +816,22 @@
   stack: [HTML, CSS, JavaScript, Node.js]
   live: https://myrto-kallergi.vercel.app/
   image: { src: /images/dietitian.webp, alt: { en: "The concept site’s home page: the heading Nutrition and Dietetics, a booking button, the dietitian’s portrait at a kitchen table and three handwritten notes", el: "Η αρχική σελίδα του concept: ο τίτλος Διατροφή-Διαιτολογία, κουμπί για ραντεβού, το πορτρέτο της διαιτολόγου σε τραπέζι κουζίνας και τρεις χειρόγραφες σημειώσεις" } }
+
+- id: restaurant
+  title: { en: Six Pots restaurant, el: Εστιατόριο Έξι Κατσαρόλες }
+  area: web
+  order: 36
+  years: "2026"
+  status: { en: "Concept, live demo", el: "Concept, ζωντανό demo" }
+  summary:
+    en: A concept website for a lunch-only restaurant in Ano Poli, Thessaloniki, built as the daily sheet pinned at the door.
+    el: Ιστοσελίδα-concept για μαγειρείο μόνο για μεσημέρι στην Άνω Πόλη της Θεσσαλονίκης, φτιαγμένη σαν το φύλλο της ημέρας στην πόρτα.
+  problem:
+    en: A restaurant that cooks only six dishes a day cannot publish one fixed menu, and a page that hides today's dishes in a PDF loses the visitor. The site has to say what is cooked today, whether the kitchen is open now, and how to hold a portion before it runs out.
+    el: Ένα μαγειρείο που μαγειρεύει μόνο έξι φαγητά την ημέρα δεν μπορεί να δείχνει ένα σταθερό μενού, και μια σελίδα που κρύβει τα σημερινά πιάτα σε PDF χάνει τον επισκέπτη. Η ιστοσελίδα πρέπει να λέει τι μαγειρεύεται σήμερα, αν η κουζίνα είναι ανοιχτή τώρα και πώς κρατάς μια μερίδα πριν τελειώσει.
+  built:
+    en: A static Greek site with the week's menu and prices, a day picker that opens on today's six pots and says whether the kitchen is open, and a button that writes the request to hold portions as a phone call or an email. Nothing is sent to a third party. It has six drawn pots, a headline typeface with Greek letters served from the site itself, a strict content security policy, Restaurant structured data with the menu and opening hours, and an llms.txt for AI search.
+    el: Στατική ελληνική ιστοσελίδα με το μενού της εβδομάδας και τις τιμές, επιλογέα ημέρας που ανοίγει στις έξι κατσαρόλες της σημερινής μέρας και λέει αν η κουζίνα είναι ανοιχτή, και κουμπί που γράφει το αίτημα για κράτηση μερίδων ως τηλεφώνημα ή email. Δεν στέλνεται τίποτα σε τρίτους. Έχει έξι ζωγραφισμένες κατσαρόλες, γραμματοσειρά τίτλων με ελληνικά που σερβίρεται από το ίδιο το site, αυστηρή πολιτική περιεχομένου, δομημένα δεδομένα Restaurant με το μενού και το ωράριο, και llms.txt για την αναζήτηση με τεχνητή νοημοσύνη.
+  stack: [HTML, CSS, JavaScript, Node.js]
+  live: https://exi-katsarolles.vercel.app/
+  image: { src: /images/restaurant.webp, alt: { en: "The concept site’s first screen: a mustard-yellow page with a white sheet carrying six drawn pots, the name Six Pots in heavy letters, the hours, an open-now line, a booking button and today’s first dishes with prices", el: "Η πρώτη οθόνη του concept: κίτρινη σελίδα με λευκό φύλλο που έχει έξι ζωγραφισμένες κατσαρόλες, το όνομα Έξι Κατσαρόλες με βαριά γράμματα, το ωράριο, γραμμή ανοιχτό τώρα, κουμπί κράτησης και τα πρώτα σημερινά πιάτα με τιμές" } }
