@@ -19,7 +19,7 @@ const reel = ['chaoslab', 'elector', 'isbn-barcodes', 'papadakis-vet', 'salonica
 const panels = ['ai', 'apps', 'android', 'web', 'science'] as const;
 // The AI apps panel: tabs swap the picture, the one-line description and the link to the app's page.
 // Hero: the five kinds of work, each linking to its page and shown by the picture of one real project.
-const heroKinds = [['/websites/', 'papadakis-vet'], ['/ai-apps/', 'reasoner'], ['/work/antoine/', 'antoine'], ['/work/omniocr/', 'omniocr'], ['/research/', 'elector']]
+const heroKinds = [['/websites/', 'dietitian'], ['/ai-apps/', 'reasoner'], ['/work/antoine/', 'antoine'], ['/work/omniocr/', 'omniocr'], ['/research/', 'elector']]
   .map(([to, id], i) => ({ to, label: s.hero.kinds[i], p: projects.find((p) => p.id === id)! }));
 const aiApps = ['reasoner', 'editta', 'lessons', 'jobber', 'weebot', 'synaxaristis'].map((id) => projects.find((p) => p.id === id)!);
 // The research panel works the same way.

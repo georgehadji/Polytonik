@@ -14,7 +14,7 @@ const s = strings[lang];
 const t = s.services[kind];
 const list = (await getCollection('projects')).filter((p) => p.data.area === kind).sort((a, b) => (kind === 'web' ? b.data.order - a.data.order : a.data.order - b.data.order));
 // Each page opens on its lead project's picture, then gives every other project its own section.
-const lead = list.find((x) => x.id === { ai: 'reasoner', science: 'elector', web: 'papadakis-vet' }[kind])!;
+const lead = list.find((x) => x.id === { ai: 'reasoner', science: 'elector', web: 'dietitian' }[kind])!;
 const more = s.story[kind].more;
 const apps = list.filter((x) => x.id !== lead.id);
 const mail = `mailto:${site.email}?subject=${encodeURIComponent(s.contact.subject)}`;
